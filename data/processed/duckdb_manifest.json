@@ -1,0 +1,51 @@
+{
+  "duckdb_path": "data/processed/geoecon.duckdb",
+  "size_mb": 6.01,
+  "tables": [
+    {
+      "table_name": "tota_treaties",
+      "row_count": 450,
+      "column_count": 13
+    },
+    {
+      "table_name": "wb_dta_agreements",
+      "row_count": 400,
+      "column_count": 24
+    },
+    {
+      "table_name": "wb_dta_wto_plus_ac",
+      "row_count": 391,
+      "column_count": 17
+    },
+    {
+      "table_name": "wb_dta_wto_x_ac",
+      "row_count": 391,
+      "column_count": 41
+    },
+    {
+      "table_name": "wb_dta_bilateral",
+      "row_count": 294165,
+      "column_count": 9
+    },
+    {
+      "table_name": "desta_treaties",
+      "row_count": 1410,
+      "column_count": 12
+    },
+    {
+      "table_name": "desta_indices",
+      "row_count": 692,
+      "column_count": 18
+    },
+    {
+      "table_name": "desta_dyads",
+      "row_count": 20569,
+      "column_count": 16
+    },
+    {
+      "table_name": "wto_documents_meta",
+      "row_count": 16670,
+      "column_count": 8
+    }
+  ]
+}

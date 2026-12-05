@@ -1,0 +1,15 @@
+.DS_Store
+.env
+*_api_key.txt
+Key.docx
+.venv/
+__pycache__/
+*.pyc
+*.gguf
+*.safetensors
+*.bin
+data/raw/
+data/processed/rag_chunks.parquet
+data/processed/*.sqlite
+data/processed/lora/
+.ipynb_checkpoints/

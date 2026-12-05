@@ -1,0 +1,203 @@
+{
+  "total_scenarios": 5,
+  "seed": 42,
+  "judge_summary": {
+    "multi_agent_wins": 4,
+    "single_agent_wins": 1,
+    "ties": 0,
+    "multi_agent_win_rate": 0.8,
+    "avg_multi_scores": {
+      "faithfulness_grounding": 4.6,
+      "legal_data_specificity": 4.6,
+      "completeness": 4.7,
+      "actionability": 4.46
+    },
+    "avg_single_scores": {
+      "faithfulness_grounding": 3.6,
+      "legal_data_specificity": 3.5,
+      "completeness": 4.32,
+      "actionability": 4.3
+    }
+  },
+  "component_summary": {
+    "avg_citations": 8.0,
+    "wb_macro_success_rate": 1.0,
+    "mcp_db_success_rate": 1.0,
+    "lora_json_validity_rate": 1.0,
+    "avg_critic_faithfulness": 1.0,
+    "avg_multi_latency_ms": 27130.17,
+    "avg_single_latency_ms": 0.38
+  },
+  "scenarios": [
+    {
+      "scenario_id": "scn_01_idn_eu_tbt",
+      "title": "Indonesia ↔ EU: Hambatan Non-Tarif & Standar Lingkungan (TBT)",
+      "expected_wto_category": "TBT",
+      "component_metrics": {
+        "citation_count": 8,
+        "mcp_wb_macro_ok": true,
+        "mcp_db_queried": true,
+        "lora_json_valid": true,
+        "lora_category_predicted": "TPR",
+        "critic_faithfulness_score": 1.0,
+        "critic_passed": true,
+        "multi_latency_ms": 30375.19,
+        "single_latency_ms": 0.47
+      },
+      "judge": {
+        "multi_assigned_slot": "A",
+        "raw_verdict": "[[A]]",
+        "winner": "multi_agent",
+        "multi_scores": {
+          "faithfulness_grounding": 5.0,
+          "legal_data_specificity": 5.0,
+          "completeness": 5.0,
+          "actionability": 4.8
+        },
+        "single_scores": {
+          "faithfulness_grounding": 2.0,
+          "legal_data_specificity": 2.0,
+          "completeness": 3.8,
+          "actionability": 4.0
+        },
+        "explanation": "Assistant A adheres rigorously to the provided Verified Reference Evidence, correctly integrating the exact 2025 World Bank macroeconomic figures and specific treaty/WTO document citations (e.g., CIT-1 to CIT-6, G/TBT/N/EU/542/A, S/WPDR/W/27). In contrast, Assistant B completely ignores the verified reference dataset and figures, providing a generic response without data grounding."
+      }
+    },
+    {
+      "scenario_id": "scn_02_idn_jpn_rta",
+      "title": "Indonesia ↔ Jepang: Evaluasi Kedalaman Perjanjian Dagang (RTA)",
+      "expected_wto_category": "RTA",
+      "component_metrics": {
+        "citation_count": 8,
+        "mcp_wb_macro_ok": true,
+        "mcp_db_queried": true,
+        "lora_json_valid": true,
+        "lora_category_predicted": "TPR",
+        "critic_faithfulness_score": 1.0,
+        "critic_passed": true,
+        "multi_latency_ms": 40021.32,
+        "single_latency_ms": 0.37
+      },
+      "judge": {
+        "multi_assigned_slot": "B",
+        "raw_verdict": "[[B]]",
+        "winner": "multi_agent",
+        "multi_scores": {
+          "faithfulness_grounding": 5.0,
+          "legal_data_specificity": 5.0,
+          "completeness": 5.0,
+          "actionability": 4.5
+        },
+        "single_scores": {
+          "faithfulness_grounding": 3.5,
+          "legal_data_specificity": 3.0,
+          "completeness": 4.0,
+          "actionability": 4.5
+        },
+        "explanation": "Assistant B is exceptionally well-grounded in the provided macroeconomic data (using exact World Bank API figures for 2025/2024) and precise treaty citations (DESTA, WTO documents, treaty articles). Assistant A lacks specific empirical data and concrete citations. Assistant B delivers a superior, highly professional policy brief."
+      }
+    },
+    {
+      "scenario_id": "scn_03_usa_chn_scm",
+      "title": "AS ↔ Tiongkok: Subsidi Industri & Bea Imbalan (SCM)",
+      "expected_wto_category": "SCM",
+      "component_metrics": {
+        "citation_count": 8,
+        "mcp_wb_macro_ok": true,
+        "mcp_db_queried": true,
+        "lora_json_valid": true,
+        "lora_category_predicted": "SCM",
+        "critic_faithfulness_score": 1.0,
+        "critic_passed": true,
+        "multi_latency_ms": 22614.27,
+        "single_latency_ms": 0.36
+      },
+      "judge": {
+        "multi_assigned_slot": "B",
+        "raw_verdict": "[[A]]",
+        "winner": "single_agent",
+        "multi_scores": {
+          "faithfulness_grounding": 3.0,
+          "legal_data_specificity": 3.5,
+          "completeness": 4.0,
+          "actionability": 4.0
+        },
+        "single_scores": {
+          "faithfulness_grounding": 4.5,
+          "legal_data_specificity": 4.5,
+          "completeness": 4.8,
+          "actionability": 4.5
+        },
+        "explanation": "Assistant A provides a much more substantive, realistic, and contextually grounded analysis of the economic and legal implications of CVDs on Chinese EVs, directly engaging with the SCM Agreement concepts (Article 1, 3, 5, public bodies, NME). Assistant B relies on hallucinated database metrics and citations (such as claiming 2,000 SCM documents from the reference evidence or citing generic database tags like [WTO-DB] which are not in the provided text)."
+      }
+    },
+    {
+      "scenario_id": "scn_05_bra_eu_sps",
+      "title": "Brasil ↔ UE: Standar Keamanan Pangan & Residu (SPS)",
+      "expected_wto_category": "SPS",
+      "component_metrics": {
+        "citation_count": 8,
+        "mcp_wb_macro_ok": true,
+        "mcp_db_queried": true,
+        "lora_json_valid": true,
+        "lora_category_predicted": "SPS",
+        "critic_faithfulness_score": 1.0,
+        "critic_passed": true,
+        "multi_latency_ms": 20914.53,
+        "single_latency_ms": 0.32
+      },
+      "judge": {
+        "multi_assigned_slot": "A",
+        "raw_verdict": "[[A]]",
+        "winner": "multi_agent",
+        "multi_scores": {
+          "faithfulness_grounding": 5.0,
+          "legal_data_specificity": 4.5,
+          "completeness": 4.5,
+          "actionability": 4.5
+        },
+        "single_scores": {
+          "faithfulness_grounding": 3.5,
+          "legal_data_specificity": 4.0,
+          "completeness": 4.5,
+          "actionability": 4.0
+        },
+        "explanation": "Assistant A successfully integrated the exact macroeconomic indicators from the World Bank dataset for Brazil and the EU for 2025, and correctly noted the status of the EU-Mercosur agreement based on the reference evidence. Assistant B used an older fictional date (2024) and hallucinated macro statistics not present in the reference data. Assistant A also properly cited the specific WTO reference documents provided in the prompt."
+      }
+    },
+    {
+      "scenario_id": "scn_08_kor_usa_adp",
+      "title": "Korea Selatan ↔ AS: Sengketa Bea Masuk Anti-Dumping (ADP)",
+      "expected_wto_category": "ADP",
+      "component_metrics": {
+        "citation_count": 8,
+        "mcp_wb_macro_ok": true,
+        "mcp_db_queried": true,
+        "lora_json_valid": true,
+        "lora_category_predicted": "ADP",
+        "critic_faithfulness_score": 1.0,
+        "critic_passed": true,
+        "multi_latency_ms": 21725.54,
+        "single_latency_ms": 0.36
+      },
+      "judge": {
+        "multi_assigned_slot": "B",
+        "raw_verdict": "[[B]]",
+        "winner": "multi_agent",
+        "multi_scores": {
+          "faithfulness_grounding": 5.0,
+          "legal_data_specificity": 5.0,
+          "completeness": 5.0,
+          "actionability": 4.5
+        },
+        "single_scores": {
+          "faithfulness_grounding": 4.5,
+          "legal_data_specificity": 4.0,
+          "completeness": 4.5,
+          "actionability": 4.5
+        },
+        "explanation": "Assistant B is exceptionally well-grounded in the provided reference evidence, accurately incorporating the specific macro indicators for South Korea and the US for 2025 (such as GDP, trade openness, and FDI inflows) and integrating specific citation keys like [CIT-1], [CIT-2], and [CIT-6]. Assistant A provided a good general policy brief, but lacked the rigorous data integration and precise treaty/citation mapping achieved by Assistant B."
+      }
+    }
+  ]
+}

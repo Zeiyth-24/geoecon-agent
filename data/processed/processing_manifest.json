@@ -1,0 +1,78 @@
+{
+  "rag_chunks": {
+    "path": "data/processed/rag_chunks.parquet",
+    "size_mb": 39.5,
+    "total_chunks": 84334,
+    "by_source": {
+      "tota": 42242,
+      "wto": 42092
+    },
+    "by_category": {
+      "RTA_TREATY": 42242,
+      "IP": 6124,
+      "SCM": 4996,
+      "SVC": 4350,
+      "SPS": 4145,
+      "AG": 4121,
+      "TBT": 3952,
+      "TPR": 3937,
+      "DS": 3714,
+      "RTA": 2396,
+      "ADP": 2281,
+      "SG": 2076
+    }
+  },
+  "lora_splits": [
+    {
+      "split_name": "train",
+      "total_examples": 5280,
+      "class_counts": {
+        "ADP": 480,
+        "AG": 480,
+        "DS": 480,
+        "IP": 480,
+        "RTA": 480,
+        "SCM": 480,
+        "SG": 480,
+        "SPS": 480,
+        "SVC": 480,
+        "TBT": 480,
+        "TPR": 480
+      }
+    },
+    {
+      "split_name": "val",
+      "total_examples": 660,
+      "class_counts": {
+        "ADP": 60,
+        "AG": 60,
+        "DS": 60,
+        "IP": 60,
+        "RTA": 60,
+        "SCM": 60,
+        "SG": 60,
+        "SPS": 60,
+        "SVC": 60,
+        "TBT": 60,
+        "TPR": 60
+      }
+    },
+    {
+      "split_name": "test",
+      "total_examples": 660,
+      "class_counts": {
+        "ADP": 60,
+        "AG": 60,
+        "DS": 60,
+        "IP": 60,
+        "RTA": 60,
+        "SCM": 60,
+        "SG": 60,
+        "SPS": 60,
+        "SVC": 60,
+        "TBT": 60,
+        "TPR": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "scenario_id": "scn_01_idn_eu_tbt",
+    "title": "Indonesia ↔ EU: Hambatan Non-Tarif & Standar Lingkungan (TBT)",
+    "focus_country": "Indonesia",
+    "partner_country": "European Union",
+    "expected_wto_category": "TBT",
+    "query": "Analisis risiko ekonomi bagi Indonesia jika Uni Eropa memperketat regulasi teknis dan standar keberlanjutan lingkungan (hambatan non-tarif TBT) terhadap ekspor komoditas sawit dan produk industri Indonesia, beserta posisi hukum WTO dan opsi diplomasi ekonomi."
+  },
+  {
+    "scenario_id": "scn_02_idn_jpn_rta",
+    "title": "Indonesia ↔ Jepang: Evaluasi Kedalaman Perjanjian Dagang (RTA)",
+    "focus_country": "Indonesia",
+    "partner_country": "Japan",
+    "expected_wto_category": "RTA",
+    "query": "Evaluasi kedalaman kerja sama perdagangan antara Indonesia dan Jepang (IJEPA & kerangka regional) mencakup ketentuan rules of origin, fasilitasi bea cukai, serta dampaknya terhadap daya saing ekspor dan FDI Indonesia."
+  },
+  {
+    "scenario_id": "scn_03_usa_chn_scm",
+    "title": "AS ↔ Tiongkok: Subsidi Industri & Bea Imbalan (SCM)",
+    "focus_country": "United States",
+    "partner_country": "China",
+    "expected_wto_category": "SCM",
+    "query": "Analyze the economic and legal implications of countervailing duties imposed by the United States against Chinese clean-energy and electric vehicle subsidies under the WTO Subsidies and Countervailing Measures (SCM) framework."
+  },
+  {
+    "scenario_id": "scn_04_idn_chn_rta",
+    "title": "Indonesia ↔ Tiongkok: Neraca Dagang & Proteksi Industri Domestik",
+    "focus_country": "Indonesia",
+    "partner_country": "China",
+    "expected_wto_category": "RTA",
+    "query": "Bagaimana struktur perjanjian dagang ASEAN-China memengaruhi arus perdagangan Indonesia-Tiongkok, dan instrumen kebijakan dagang apa yang sah di WTO untuk melindungi industri manufaktur domestik Indonesia?"
+  },
+  {
+    "scenario_id": "scn_05_bra_eu_sps",
+    "title": "Brasil ↔ UE: Standar Keamanan Pangan & Residu (SPS)",
+    "focus_country": "Brazil",
+    "partner_country": "European Union",
+    "expected_wto_category": "SPS",
+    "query": "Assess how European Union sanitary and phytosanitary (SPS) maximum residue limits and food safety import inspections impact Brazil's agricultural exports and what WTO legal remedies apply."
+  },
+  {
+    "scenario_id": "scn_06_ind_usa_svc",
+    "title": "India ↔ AS: Akses Pasar Jasa Digital & GATS (SVC)",
+    "focus_country": "India",
+    "partner_country": "United States",
+    "expected_wto_category": "SVC",
+    "query": "Analyze bilateral economic diplomacy between India and the United States regarding cross-border IT services, digital trade restrictions, and GATS Mode 1/Mode 4 commitments."
+  },
+  {
+    "scenario_id": "scn_07_idn_aus_rta",
+    "title": "Indonesia ↔ Australia: Optimalisasi IA-CEPA & Investasi",
+    "focus_country": "Indonesia",
+    "partner_country": "Australia",
+    "expected_wto_category": "RTA",
+    "query": "Bagaimana ketentuan investasi, jasa, dan akses pasar dalam perjanjian dagang Indonesia-Australia (IA-CEPA / AANZFTA) dapat dimanfaatkan untuk mendorong ekspor bernilai tambah dan arus FDI ke Indonesia?"
+  },
+  {
+    "scenario_id": "scn_08_kor_usa_adp",
+    "title": "Korea Selatan ↔ AS: Sengketa Bea Masuk Anti-Dumping (ADP)",
+    "focus_country": "South Korea",
+    "partner_country": "United States",
+    "expected_wto_category": "ADP",
+    "query": "Evaluate the trade impact and WTO Dispute Settlement precedents when the United States applies anti-dumping duties on South Korean steel and industrial appliances."
+  },
+  {
+    "scenario_id": "scn_09_vnm_eu_ip",
+    "title": "Vietnam ↔ UE: Perlindungan HKI & Indikasi Geografis (IP)",
+    "focus_country": "Vietnam",
+    "partner_country": "European Union",
+    "expected_wto_category": "IP",
+    "query": "Analyze how intellectual property (TRIPS) provisions and geographical indications commitments in Vietnam-EU trade frameworks affect agricultural branding and pharmaceutical access."
+  },
+  {
+    "scenario_id": "scn_10_idn_ind_sg",
+    "title": "Indonesia ↔ India: Bea Pengamanan Impor & Komoditas (SG)",
+    "focus_country": "Indonesia",
+    "partner_country": "India",
+    "expected_wto_category": "SG",
+    "query": "Analisis dampak penerapan safeguard duties (bea pengamanan impor) dalam perdagangan bilateral Indonesia dan India terhadap komoditas logam industri serta minyak nabati, beserta syarat pembuktian di WTO Agreement on Safeguards."
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "per_class_samples": 3,
+  "total_samples": 33,
+  "seed": 42,
+  "approaches": [
+    {
+      "approach": "base_zero_shot",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "num_samples": 33,
+      "accuracy": 0.9091,
+      "macro_f1": 0.9065,
+      "json_schema_validity": 1.0,
+      "avg_latency_ms": 3601.26,
+      "per_class_f1": {
+        "TBT": 0.8571,
+        "SPS": 1.0,
+        "SCM": 0.8,
+        "ADP": 0.8571,
+        "SG": 1.0,
+        "DS": 1.0,
+        "RTA": 0.8571,
+        "TPR": 1.0,
+        "AG": 0.8,
+        "IP": 1.0,
+        "SVC": 0.8
+      }
+    },
+    {
+      "approach": "base_few_shot",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "num_samples": 33,
+      "accuracy": 0.9091,
+      "macro_f1": 0.9006,
+      "json_schema_validity": 1.0,
+      "avg_latency_ms": 3376.71,
+      "per_class_f1": {
+        "TBT": 0.8571,
+        "SPS": 1.0,
+        "SCM": 0.5,
+        "ADP": 0.75,
+        "SG": 1.0,
+        "DS": 1.0,
+        "RTA": 1.0,
+        "TPR": 1.0,
+        "AG": 1.0,
+        "IP": 1.0,
+        "SVC": 0.8
+      }
+    },
+    {
+      "approach": "base_cot",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "num_samples": 33,
+      "accuracy": 0.9091,
+      "macro_f1": 0.9065,
+      "json_schema_validity": 1.0,
+      "avg_latency_ms": 3581.95,
+      "per_class_f1": {
+        "TBT": 0.8571,
+        "SPS": 1.0,
+        "SCM": 0.8,
+        "ADP": 0.8571,
+        "SG": 1.0,
+        "DS": 1.0,
+        "RTA": 0.8571,
+        "TPR": 1.0,
+        "AG": 0.8,
+        "IP": 1.0,
+        "SVC": 0.8
+      }
+    },
+    {
+      "approach": "finetuned_lora",
+      "model": "geoecon-wto-lora",
+      "num_samples": 33,
+      "accuracy": 0.9091,
+      "macro_f1": 0.9227,
+      "json_schema_validity": 0.9697,
+      "avg_latency_ms": 985.24,
+      "per_class_f1": {
+        "TBT": 1.0,
+        "SPS": 0.8,
+        "SCM": 1.0,
+        "ADP": 1.0,
+        "SG": 1.0,
+        "DS": 1.0,
+        "RTA": 1.0,
+        "TPR": 0.75,
+        "AG": 0.8,
+        "IP": 0.8,
+        "SVC": 1.0
+      }
+    }
+  ],
+  "qualitative_cases": [
+    {
+      "file_id": "Q_G_ADPQ1_BGR1",
+      "gold": "SCM",
+      "base_zero_shot_pred": "ADP",
+      "base_cot_pred": "ADP",
+      "finetuned_lora_pred": "SCM",
+      "excerpt_preview": "1. Article 13(4)(1) ofRegulation No.287states thattheevaluation oftheimpact ofdumped and subsidized imports ontheBulgarian industry shallinclude thefactthatanindustry isstillintheprocess ofrecovering fromtheeffects ofpas"
+    },
+    {
+      "file_id": "Q_S_C_N53",
+      "gold": "SVC",
+      "base_zero_shot_pred": "TBT",
+      "base_cot_pred": "TBT",
+      "finetuned_lora_pred": "SVC",
+      "excerpt_preview": "1. Member notifying: United States 2. Notification under: Article VII(paragraph 4)-Recognition 3. Date ofentry intoforce/duration: Representatives ofthesixoriginal signatories metinWashington, D.C. inNovember 1988 toform"
+    }
+  ]
+}
