@@ -26,6 +26,14 @@ flowchart LR
 
 ---
 
+## Interactive 3-Tab Streamlit Demo
+
+The web interface (`app/streamlit_app.py`) exposes live infrastructure diagnostics in the sidebar (`DuckDB` 9 tables, `Qdrant` RAG status, `Ollama` LoRA with automatic `LLMRouter` fallback, and persistent `Core Memory` session defaults) alongside three interactive workspaces: **Multi-Agent Analyst** (Multi-Agent, Single-Agent Baseline, and side-by-side comparison modes), **LoRA Policy Classifier Lab**, and **Evaluation & Benchmark Lab**.
+
+![GeoEcon-Agent 3-Tab Streamlit Web Interface](assets/01_streamlit_demo_ui.jpg)
+
+---
+
 ## Verified Dataset Ecosystem
 
 | Dataset | Scope & Size | Storage & Role |
@@ -93,7 +101,7 @@ geoecon-agent/
 ├── data/processed/geoecon.duckdb         # Pre-built DuckDB trade database (6 MB)
 ├── models/qwen25_3b_wto_lora/            # Ollama Modelfile & PEFT adapter config (weights excluded)
 ├── evals/                                # Golden scenarios, benchmarks & verified JSON results
-├── assets/                               # Architecture & benchmark summary visual
+├── assets/                               # Architecture visual & Streamlit UI screenshot
 ├── pyproject.toml & uv.lock              # Reproducible Python 3.12 environment
 ├── .env.example                          # Clean environment template (no secrets committed)
 └── LICENSE                               # MIT License
