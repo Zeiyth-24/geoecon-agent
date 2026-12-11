@@ -30,7 +30,18 @@ flowchart LR
 
 The web interface (`app/streamlit_app.py`) exposes live infrastructure diagnostics in the sidebar (`DuckDB` 9 tables, `Qdrant` RAG status, `Ollama` LoRA with automatic `LLMRouter` fallback, and persistent `Core Memory` session defaults) alongside three interactive workspaces: **Multi-Agent Analyst** (Multi-Agent, Single-Agent Baseline, and side-by-side comparison modes), **LoRA Policy Classifier Lab**, and **Evaluation & Benchmark Lab**.
 
-![GeoEcon-Agent 3-Tab Streamlit Web Interface](assets/01_streamlit_demo_ui.jpg)
+### Live Multi-Agent Execution Trace (`Indonesia ↔ EU`, Critic Faithfulness `1.00`, `13/13` Claims Verified)
+![GeoEcon-Agent Live Multi-Agent Execution Trace](docs/screenshots/01_live_multiagent_trace.png)
+
+### Live World Bank API v2 Macroeconomic Charts & Local Ollama QLoRA Lab
+![GeoEcon-Agent Live World Bank Macro Charts](docs/screenshots/03_live_worldbank_charts.png)
+
+![GeoEcon-Agent Live Local Ollama QLoRA vs Cloud LLM Lab](docs/screenshots/05_live_lora_vs_cloud.png)
+
+### Live Evaluation & Benchmark Dashboard (`660`-Doc QLoRA 11-Class F1 & Loss Curve)
+![GeoEcon-Agent Evaluation and Benchmark Dashboard](docs/screenshots/06_eval_qlora_dashboard.png)
+
+> Full 9-screenshot live walkthrough (Policy Brief prose, Qdrant WTO citation expansion, Prompt Engineering vs. LoRA, and Pairwise LLM-as-a-Judge views) is documented in [`docs/LIVE_DEMO_WALKTHROUGH.md`](docs/LIVE_DEMO_WALKTHROUGH.md).
 
 ---
 
@@ -101,7 +112,10 @@ geoecon-agent/
 ├── data/processed/geoecon.duckdb         # Pre-built DuckDB trade database (6 MB)
 ├── models/qwen25_3b_wto_lora/            # Ollama Modelfile & PEFT adapter config (weights excluded)
 ├── evals/                                # Golden scenarios, benchmarks & verified JSON results
-├── assets/                               # Architecture visual & Streamlit UI screenshot
+├── docs/                                 # Live demo walkthrough & MacBook Air 13" screenshots
+│   ├── LIVE_DEMO_WALKTHROUGH.md
+│   └── screenshots/                      # 9 live screenshots across all 3 Streamlit tabs
+├── assets/                               # Architecture visual & initial UI reference
 ├── pyproject.toml & uv.lock              # Reproducible Python 3.12 environment
 ├── .env.example                          # Clean environment template (no secrets committed)
 └── LICENSE                               # MIT License
