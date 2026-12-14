@@ -26,22 +26,24 @@ flowchart LR
 
 ---
 
-## Interactive 3-Tab Streamlit Demo
+## Interactive Streamlit Demo
 
-The web interface (`app/streamlit_app.py`) exposes live infrastructure diagnostics in the sidebar (`DuckDB` 9 tables, `Qdrant` RAG status, `Ollama` LoRA with automatic `LLMRouter` fallback, and persistent `Core Memory` session defaults) alongside three interactive workspaces: **Multi-Agent Analyst** (Multi-Agent, Single-Agent Baseline, and side-by-side comparison modes), **LoRA Policy Classifier Lab**, and **Evaluation & Benchmark Lab**.
+The web interface (`app/streamlit_app.py`) organizes four interactive workspaces in a unified sidebar: **Research Assistant (`Asisten Riset`)** with Multi-Agent, Single-Agent Baseline, and Compare modes, **Policy Classifier Lab**, **Evaluation & Benchmark Lab**, and **Settings & System (`Pengaturan & Sistem`)** exposing Core Memory defaults and honest infrastructure diagnostics (`DuckDB` 9 tables, `Qdrant` RAG config, `Ollama` LoRA with automatic `LLMRouter` fallback).
 
-### Live Multi-Agent Execution Trace (`Indonesia ↔ EU`, Critic Faithfulness `1.00`, `13/13` Claims Verified)
-![GeoEcon-Agent Live Multi-Agent Execution Trace](docs/screenshots/01_live_multiagent_trace.png)
+### Research Assistant Workspace & Live Multi-Agent Execution Trace (`Indonesia ↔ EU`, Critic `1.00`, `13/13` Claims Verified)
+![GeoEcon-Agent Research Assistant Home](docs/screenshots/01_research_assistant_home.png)
 
-### Live World Bank API v2 Macroeconomic Charts & Local Ollama QLoRA Lab
-![GeoEcon-Agent Live World Bank Macro Charts](docs/screenshots/03_live_worldbank_charts.png)
+![GeoEcon-Agent Live Multi-Agent Execution Trace](docs/screenshots/04_live_execution_trace.png)
 
-![GeoEcon-Agent Live Local Ollama QLoRA vs Cloud LLM Lab](docs/screenshots/05_live_lora_vs_cloud.png)
+### Live World Bank API v2 Macroeconomic Charts & Policy Classifier Lab
+![GeoEcon-Agent Live World Bank Macro Charts](docs/screenshots/07_live_evidence_worldbank_charts.png)
 
-### Live Evaluation & Benchmark Dashboard (`660`-Doc QLoRA 11-Class F1 & Loss Curve)
-![GeoEcon-Agent Evaluation and Benchmark Dashboard](docs/screenshots/06_eval_qlora_dashboard.png)
+![GeoEcon-Agent Policy Classifier Lab](docs/screenshots/09_classifier_lab.png)
 
-> Full 9-screenshot live walkthrough (Policy Brief prose, Qdrant WTO citation expansion, Prompt Engineering vs. LoRA, and Pairwise LLM-as-a-Judge views) is documented in [`docs/LIVE_DEMO_WALKTHROUGH.md`](docs/LIVE_DEMO_WALKTHROUGH.md).
+### Evaluation & Benchmark Dashboard (`660`-Doc QLoRA 11-Class F1 & Loss Curve)
+![GeoEcon-Agent Evaluation and Benchmark Dashboard](docs/screenshots/10_eval_qlora_n660.png)
+
+> Full 15-screenshot live walkthrough (Policy Brief prose, Qdrant WTO citation expansion, World Bank Plotly charts, Critic audit, Prompt Engineering vs. LoRA, and Pairwise LLM-as-a-Judge views) and 4 evaluation rubric charts (`docs/charts/`) are documented in [`docs/LIVE_DEMO_WALKTHROUGH.md`](docs/LIVE_DEMO_WALKTHROUGH.md).
 
 ---
 
@@ -92,6 +94,8 @@ Evaluated on 5 cross-domain diplomatic scenarios (`TBT`, `RTA`, `SCM`, `SPS`, `A
 - **Component Reliability:** `8.0` avg RAG citations/query · **100%** World Bank API success · **100%** DuckDB MCP success · **100%** LoRA JSON validity · **1.00** avg Critic Faithfulness.
 - **Honest Failure-Mode Audit (`scn_03_usa_chn_scm`):** On the US-China EV subsidy scenario, the judge penalized the multi-agent brief for citing a generic `[WTO-DB]` placeholder tag not present in the reference prompt. Fixing strict citation-key allow-listing inside the Critic agent is the top next engineering iteration.
 
+![Overall LLM-as-a-Judge Rubric Averages (n=5 Scenarios)](docs/charts/slide1_overall_rubric.svg)
+
 ---
 
 ## Repository Structure
@@ -112,9 +116,10 @@ geoecon-agent/
 ├── data/processed/geoecon.duckdb         # Pre-built DuckDB trade database (6 MB)
 ├── models/qwen25_3b_wto_lora/            # Ollama Modelfile & PEFT adapter config (weights excluded)
 ├── evals/                                # Golden scenarios, benchmarks & verified JSON results
-├── docs/                                 # Live demo walkthrough & MacBook Air 13" screenshots
+├── docs/                                 # Live demo walkthrough, screenshots & rubric charts
 │   ├── LIVE_DEMO_WALKTHROUGH.md
-│   └── screenshots/                      # 9 live screenshots across all 3 Streamlit tabs
+│   ├── charts/                           # 4 presentation SVG rubric charts (n=5 historical eval)
+│   └── screenshots/                      # 15 desktop Light Mode screenshots across all workspaces
 ├── assets/                               # Architecture visual & initial UI reference
 ├── pyproject.toml & uv.lock              # Reproducible Python 3.12 environment
 ├── .env.example                          # Clean environment template (no secrets committed)
