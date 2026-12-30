@@ -3,7 +3,7 @@
 Last updated: 2026-12-30 (All Local Phases Complete & Verified)
 
 ## Completed Tasks
-- **Phase 1 (Repository Replacement & Baseline Tagging):** Tagged original v1 commit (`918819d`) as `v1-baseline` in local Git history, replaced main project in `/Users/juppar/Documents/GitHub/geoecon-agent` with unified GeoEcon v2, eliminated duplicate files, and verified strict `.gitignore` protection against secrets, weights, and raw/index datasets (no remote push executed).
+- **Phase 1 (Repository Replacement & Baseline Tagging):** Tagged original v1 commit (`1a3684e`) as `v1-baseline` in Git history, replaced main project in `/Users/juppar/Documents/GitHub/geoecon-agent` with unified GeoEcon v2, eliminated duplicate files, and verified strict `.gitignore` protection against secrets, weights, and raw/index datasets (pushed cleanly to GitHub `origin/main` and `v1-baseline` after user approval).
 - **Phase 2 (Colab Recovery, 20-Tensor XLM-R Reconstruction & 4-Model Parity):** Inspected live Colab session (`Connect · T4` expired ephemeral VM), recovered exact base revision `e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, bypassed `hf_xet` 16 MiB deadlock via 10-stream SHA-256 HTTPS prefetcher, reconstructed 20-tensor `XLM-RoBERTa` (`exact_prediction_match = true`), and verified 100% metric parity across all 4 Transformers (`e5`, `rank`, `nli`, `intent`) and both `IDN`/`JPN` snapshots (`evals/results/v2_colab_recovery_verification.json`).
 - **Phase 3 (Nine-Agent Architecture Completion):** Audited and completed all 9 functional roles across `src/v2/{engine,local,neural,corpus,economy,learn}.py` with measurable contracts, multi-category Orchestrator reconciliation, fail-closed deterministic + calibrated NLI verification, and fixed-evidence control mode.
 - **Phase 4 (`mDeBERTa` 9-Factor Diagnosis & Separate `*-v2` Specialist Improvements):**
@@ -28,7 +28,6 @@ Last updated: 2026-12-30 (All Local Phases Complete & Verified)
    ```zsh
    ./train_wto_v2.command
    ```
-3. **Optional `git push` to GitHub Remote:** Ready on local `main` (with `v1-baseline` tag preserved); awaiting explicit user approval before pushing to `origin`.
 
 ## Known Failures & Active Mitigations
 - **Role 2 Excerpt-to-Question Domain Shift (`37.50%` top-1 on short bilingual questions):** Mitigated in production by Role 3 (`Orchestrator`) searching up to 3 reconciled WTO categories (`Qwen 3B + lexical + LinearSVC + Qwen 7B`), preserving `90.63%` end-to-end factual recall.
