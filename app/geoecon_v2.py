@@ -730,13 +730,12 @@ def _render_active_report(report: dict[str, Any]) -> None:
 
 
 def _render_research_workspace(choices: list[str | None], config_map: dict[str, Any]) -> None:
+    del config_map
     mode_label = str(st.session_state.get("mode_radio", "Analisis Qwen"))
-    pair_ctx = _short_country_pair(st.session_state.get("focus_input"), st.session_state.get("partner_input"))
     st.markdown(
         f"""
         <div class="geoecon-topbar">
           <div class="geoecon-topbar-left">GeoEcon v2 · {html.escape(mode_label)}</div>
-          <div class="geoecon-topbar-right">{html.escape(pair_ctx)} · 84.334 cuplikan FTS5 · {config_map['WDI snapshots']} snapshot WDI</div>
         </div>
         """,
         unsafe_allow_html=True,
