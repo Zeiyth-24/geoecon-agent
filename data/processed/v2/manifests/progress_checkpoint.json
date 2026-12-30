@@ -1,8 +1,8 @@
 {
   "project": "GeoEcon v2",
   "workspace": "/Users/juppar/Documents/GitHub/geoecon-agent",
-  "updated_at_utc": "2026-12-30T11:11:22Z",
-  "current_stage": "phase11_github_push_qna_gallery_and_gpt: Push Galeri 16 Tangkapan Layar & Hasil Perbandingan GPT Tanpa Dataset ke GitHub (completed)",
+  "updated_at_utc": "2026-12-30T11:15:40Z",
+  "current_stage": "phase12_readme_comprehensive_upgrade: Pembaruan Penuh README.md (Latar Belakang, 7 Kasus, 16 Screenshot, Keunggulan & Data vs GPT) (completed)",
   "next_resume_command": "./start_geoecon.command",
   "steps": [
     {
@@ -209,6 +209,22 @@
       "metrics": {
         "screenshots_pushed": 16,
         "tests_passed": 20
+      }
+    },
+    {
+      "step_id": "phase12_readme_comprehensive_upgrade",
+      "title": "Pembaruan Penuh README.md (Latar Belakang, 7 Kasus, 16 Screenshot, Keunggulan & Data vs GPT)",
+      "status": "completed",
+      "timestamp_utc": "2026-12-30T11:15:40Z",
+      "summary": "README.md diperbarui lengkap dengan latar belakang masalah, perbandingan kuantitatif & per-kasus melawan GPT tanpa dataset, keunggulan terukur, 7 studi kasus, dan 16 screenshot terverifikasi.",
+      "artifacts": [
+        "README.md",
+        "docs/screenshots/v2/"
+      ],
+      "metrics": {
+        "embedded_screenshots": 16,
+        "verified_relative_links": 25,
+        "em_dashes": 0
       }
     }
   ]
