@@ -1,7 +1,7 @@
 # GeoEcon v2 · Catatan Progres Langkah demi Langkah
 
-- **Pembaruan Terakhir (UTC)**: `2026-12-30T08:07:47Z`
-- **Tahap Aktif**: `phase7_and_8_final_verification: Optimasi Apple M5, Uji Regresi 20/20, Verifikasi Peluncuran UI & Dokumentasi Penuh (completed)`
+- **Pembaruan Terakhir (UTC)**: `2026-12-30T08:17:53Z`
+- **Tahap Aktif**: `phase8_live_ui_delivery_gate: Verifikasi Click-Through Antarmuka Desktop, Tema Terang/Gelap & Seluler 390x844 (44px) (completed)`
 - **File JSON Checkpoint**: `data/processed/v2/manifests/progress_checkpoint.json`
 
 ## Perintah Lanjut Cepat (Jika Terputus Sewaktu-waktu)
@@ -24,3 +24,4 @@ cd /Users/juppar/Documents/GitHub/geoecon-agent
 | `phase4b_initial_v2_training` | Pelatihan Awal intent-v2, rank-v2 & nli-v2 Selesai | **completed** | `2026-12-30T06:59:11Z` | intent-v2 benchmark_16 Macro-F1 naik 0.6633 -> 0.9074; rank-v2 ROC-AUC naik 0.97895 -> 0.98934; melatih ulang nli-v2 dengan netral ekstrapolasi cakupan sektor (bebas bocor wb_id%5!=0). (`models/v2/intent-v2`, `models/v2/rank-v2`, `evals/results/v2_model_improvements.json`) |
 | `phase6_controlled_benchmark` | Benchmark Terkontrol 16 Kasus Dwibahasa & Ablasi | **completed** | `2026-12-30T08:05:19Z` | Selesai 16/16 kasus (terakhir: bench_16_idn_tha_abstain_id). Setiap kasus tersimpan atomik di full-16cases-080d67610981. (`data/processed/v2/benchmark_runs/full-16cases-080d67610981/cases/bench_16_idn_tha_abstain_id`, `evals/results/v2_controlled_benchmark.json`) |
 | `phase7_and_8_final_verification` | Optimasi Apple M5, Uji Regresi 20/20, Verifikasi Peluncuran UI & Dokumentasi Penuh | **completed** | `2026-12-30T08:07:47Z` | Seluruh 16 skenario benchmark terkontrol, 4 spesialis Transformer v2, 20 tes otomatis, healthcheck Streamlit 127.0.0.1:8512 (200 ok), dan 9 dokumen teknis selesai serta tersimpan di commit Git lokal. (`EXPERIMENT_RESULTS.md`, `PROJECT_STATUS.md`, `PROGRESS_LOG.md`) |
+| `phase8_live_ui_delivery_gate` | Verifikasi Click-Through Antarmuka Desktop, Tema Terang/Gelap & Seluler 390x844 (44px) | **completed** | `2026-12-30T08:17:53Z` | Seluruh 4 tab, preset skenario, mode bukti, validasi input kosong, unduhan MD/JSON, tema Light/Dark, 0 console error, 0 em dash, 0 overflow seluler (390px), dan kontrol sentuh >=44px lulus verifikasi live browser. (`app/ui/theme.py`, `app/geoecon_v2.py`, `PROGRESS_LOG.md`) |

@@ -363,8 +363,16 @@ def inject_global_styles() -> None:
             }}
 
             [data-testid="stMain"] button[data-testid^="stBaseButton"],
-            [data-testid="stSidebar"] button[data-testid^="stBaseButton"] {{
+            [data-testid="stSidebar"] button[data-testid^="stBaseButton"],
+            [data-testid="stMain"] [role="tab"],
+            [data-testid="stMain"] [data-baseweb="tab"],
+            [data-testid="stMain"] [data-testid="stSelectbox"] div:has(> [role="combobox"]),
+            [data-testid="stSidebar"] [data-testid="stSelectbox"] div:has(> [role="combobox"]),
+            [data-testid="stMain"] [data-testid="stSelectbox"] [role="combobox"],
+            [data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"],
+            [data-testid="stMain"] summary {{
               min-height: 44px !important;
+              align-items: center;
             }}
 
             [data-testid="stMain"] {{
