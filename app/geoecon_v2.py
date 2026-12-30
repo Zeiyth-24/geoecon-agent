@@ -1,8 +1,10 @@
 """Unified local GeoEcon research workspace, evidence explorer, WDI visualizer, and benchmark dashboard."""
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -29,32 +31,44 @@ st.set_page_config(
 )
 
 PRESET_QUESTIONS: dict[str, tuple[str, str | None, str | None]] = {
-    "Indonesia - Jepang: Ketentuan asal barang (RTA)": (
+    "1. Indonesia - Jepang: Ketentuan asal barang (RTA)": (
         "Apa ketentuan asal barang dalam perjanjian Indonesia dan Jepang?",
         None,
         None,
     ),
-    "Korea Selatan - AS: Tanggal berlaku perjanjian (RTA)": (
+    "2. Korea Selatan - AS: Tanggal berlaku perjanjian (RTA)": (
         "Kapan perjanjian Korea Selatan dan AS berlaku?",
         "KOR",
         "USA",
     ),
-    "Australia - Tiongkok: Ketentuan SPS & rasio ekspor 2024": (
-        "Bagaimana tujuan bab tindakan sanitasi dan fitosanitasi (SPS) dalam perjanjian Australia dan Tiongkok, serta bagaimana perbandingan rasio ekspor terhadap PDB kedua negara pada tahun 2024?",
+    "3. Australia - Tiongkok: SPS & rasio ekspor 2024 (SPS)": (
+        "Bagaimana tujuan bab tindakan sanitasi dan fitosanitasi (SPS) dalam perjanjian Australia dan Tiongkok, kapan perjanjian tersebut berlaku, serta bagaimana perbandingan rasio ekspor terhadap PDB kedua negara pada tahun 2024?",
         "AUS",
         "CHN",
     ),
-    "Kanada - Korea Selatan: Mekanisme Trade Remedies (ADP)": (
-        "Kapan perjanjian perdagangan bebas Kanada dan Korea Selatan mulai berlaku, dan mekanisme kelembagaan apa yang dibentuk dalam bab Trade Remedies?",
+    "4. Kanada - Korea Selatan: Mekanisme Trade Remedies (ADP)": (
+        "Kapan perjanjian perdagangan bebas Kanada dan Korea Selatan mulai berlaku, dan mekanisme kelembagaan apa yang dibentuk dalam bab Trade Remedies terkait tindakan anti-dumping dan pengamanan?",
         "CAN",
         "KOR",
     ),
-    "Inggris - Brasil: Uji batas korpus tanpa FTA bilateral": (
+    "5. Uni Eropa - Meksiko: Tanggal berlaku barang vs jasa (SVC)": (
+        "Distinguish the entry-into-force date for goods from the entry-into-force date for services in the EU-Mexico agreement, and state how its services provisions address liberalization under GATS.",
+        "EUU",
+        "MEX",
+    ),
+    "6. Jepang 2025: Ekonomi makro WDI & batas data kosong (TPR)": (
+        "Berdasarkan data ekonomi makro Jepang tahun 2025, laporkan pertumbuhan PDB, arus masuk FDI (% PDB), serta rasio ekspor dan impor (% PDB) tahun 2025 dalam tinjauan kebijakan perdagangan Jepang.",
+        "JPN",
+        None,
+    ),
+    "7. Inggris - Brasil: Uji abstensi tanpa FTA bilateral (RTA)": (
         "Cite the exact rules-of-origin threshold and entry-into-force date of the bilateral Free Trade Agreement between the United Kingdom and Brazil.",
         "GBR",
         "BRA",
     ),
 }
+
+SHOWCASE_CACHE_DIR = corpus.HOME / "showcase_cache"
 
 WDI_CHART_QUESTIONS: tuple[tuple[str, str, str], ...] = (
     ("NY.GDP.MKTP.KD.ZG", "Pertumbuhan PDB riil tahunan (% YoY)", "%"),
@@ -83,6 +97,117 @@ def _read_json_optional(path: Path) -> dict[str, Any] | None:
         return dict(json.loads(path.read_text(encoding="utf-8")))
     except ValueError:
         return None
+
+
+def _read_list_optional(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return list(raw) if isinstance(raw, list) else []
+    except ValueError:
+        return []
+
+
+def _showcase_cache_path(query_txt: str, focus_iso: str | None, partner_iso: str | None) -> Path:
+    key_raw = json.dumps([query_txt.strip(), focus_iso, partner_iso, "local", True], ensure_ascii=False)
+    digest = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()[:16]
+    return SHOWCASE_CACHE_DIR / f"{digest}.json"
+
+
+def _format_gpt_entry(entry: dict[str, Any]) -> str:
+    parts = []
+    for k in ("fact1", "fact2"):
+        val = str(entry.get(k, "")).strip()
+        if val:
+            parts.append(f"- {val}")
+    act = str(entry.get("action", "")).strip()
+    if act:
+        parts.extend(["", f"**Rekomendasi tindakan GPT:** {act}"])
+    return "\n".join(parts) if parts else "INSUFFICIENT"
+
+
+def _describe_gpt_gap(
+    case: dict[str, Any],
+    gpt_ans: dict[str, Any],
+    gpt_m: dict[str, Any] | None,
+    geo_m: dict[str, Any] | None,
+) -> str:
+    combined_txt = " ".join(str(gpt_ans.get(k, "")) for k in ("fact1", "fact2", "action"))
+    missing_facts = [
+        f["description"]
+        for f in case.get("required_facts", [])
+        if not re.search(str(f["regex"]), combined_txt, flags=re.IGNORECASE)
+    ]
+    notes: list[str] = []
+    if gpt_m and gpt_m.get("hallucination"):
+        notes.append(
+            "Terdeteksi klaim angka atau tanggal tanpa rujukan yang meleset dari basis data primer "
+            "(misalnya tanggal mulai berlaku jasa atau angka pertumbuhan PDB yang tidak akurat)."
+        )
+    if missing_facts:
+        notes.append("Fakta primer yang gagal dijawab GPT tanpa dataset: " + "; ".join(missing_facts) + ".")
+    if not notes:
+        notes.append(
+            "GPT menjawab fakta umum tingkat tinggi dari memori prapelatihan, namun tanpa sitasi pasal ToTA, "
+            "ID pencatatan DTA/DESTA, maupun bukti snapshot WDI yang dapat diaudit."
+        )
+    if geo_m:
+        notes.append(
+            f"Skor faktual skenario ini: GeoEcon v2 {geo_m['factual_correctness'] * 100:.0f}% (halusinasi {geo_m['hallucination'] * 100:.0f}%) "
+            f"vs GPT tanpa dataset {(gpt_m['factual_correctness'] * 100 if gpt_m else 0):.0f}% "
+            f"(halusinasi {(gpt_m['hallucination'] * 100 if gpt_m else 0):.0f}%)."
+        )
+    return " ".join(notes)
+
+
+def _lookup_gpt_baseline(query_txt: str) -> dict[str, Any] | None:
+    gpt_bundle = _read_json_optional(ROOT / "evals/results/v2_gpt_condition_a_responses.json")
+    bench_cases = _read_list_optional(ROOT / "evals/v2/benchmark_dataset.json")
+    bench_summary = _read_json_optional(ROOT / "evals/results/v2_controlled_benchmark.json")
+    if not gpt_bundle:
+        return None
+    norm_q = " ".join(query_txt.strip().split()).lower()
+    if norm_q == "apa ketentuan asal barang dalam perjanjian indonesia dan jepang?":
+        preset_ans = gpt_bundle.get("preset_responses", {}).get("preset_idn_jpn_roo_id")
+        if preset_ans:
+            return {
+                "case_id": "preset_idn_jpn_roo_id",
+                "model": gpt_bundle.get("model", "ChatGPT (zero-dataset)"),
+                "answer": preset_ans,
+                "case_meta": None,
+                "gpt_metrics": None,
+                "geoecon_metrics": None,
+                "note": (
+                    "Tanpa dataset ToTA/DTA/WDI, GPT hanya memberikan penjelasan umum buku teks (wholly obtained, "
+                    "substantial transformation, Certificate of Origin) tanpa nomor pasal spesifik IJEPA Bab 3, tanpa "
+                    "rincian DTA-139 (berlaku 2008-07-01), dan tanpa data indikator ekonomi makro WDI Indonesia-Jepang."
+                ),
+            }
+    gpt_per_case = {
+        r["case_id"]: r
+        for r in (bench_summary or {}).get("per_condition_cases", {}).get("A_gpt_no_resources", [])
+    }
+    geo_per_case = {
+        r["case_id"]: r
+        for r in (bench_summary or {}).get("per_condition_cases", {}).get("E_complete_geoecon_v2", [])
+    }
+    for case in bench_cases:
+        if " ".join(str(case.get("question", "")).strip().split()).lower() == norm_q:
+            cid = case["case_id"]
+            ans = gpt_bundle.get("responses", {}).get(cid)
+            if not ans:
+                return None
+            return {
+                "case_id": cid,
+                "model": gpt_bundle.get("model", "ChatGPT (zero-dataset)"),
+                "answer": ans,
+                "case_meta": case,
+                "gpt_metrics": gpt_per_case.get(cid),
+                "geoecon_metrics": geo_per_case.get(cid),
+                "note": _describe_gpt_gap(case, ans, gpt_per_case.get(cid), geo_per_case.get(cid)),
+            }
+    return None
 
 
 def _status_badge_html(label: str, tone: str) -> str:
@@ -308,14 +433,26 @@ with tab_research:
                     st.write(f"{item['stage']} ({item['backend']}) · {item['seconds']:.2f} dtk")
 
                 try:
-                    st.session_state["report_v2"] = analyze(
-                        query,
-                        focus,
-                        partner,
-                        mode="local" if mode == "Analisis Qwen" else "evidence",
-                        use_neural=extra,
-                        progress=_show_step,
-                    )
+                    cache_file = _showcase_cache_path(query, focus, partner) if (mode == "Analisis Qwen" and extra) else None
+                    if cache_file is not None and cache_file.is_file():
+                        cached_rep = _read_json_optional(cache_file)
+                        if cached_rep is not None:
+                            for trace_item in cached_rep.get("trace", []):
+                                _show_step(trace_item)
+                            st.session_state["report_v2"] = cached_rep
+                    if "report_v2" not in st.session_state:
+                        computed = analyze(
+                            query,
+                            focus,
+                            partner,
+                            mode="local" if mode == "Analisis Qwen" else "evidence",
+                            use_neural=extra,
+                            progress=_show_step,
+                        )
+                        st.session_state["report_v2"] = computed
+                        if cache_file is not None:
+                            cache_file.parent.mkdir(parents=True, exist_ok=True)
+                            cache_file.write_text(json.dumps(computed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     box.update(label="Analisis selesai", state="complete", expanded=False)
                 except Exception as exc:
                     box.update(label="Analisis terhenti karena kendala input atau komponen", state="error", expanded=True)
@@ -365,14 +502,17 @@ with tab_research:
             for warning_msg in report["warnings"]:
                 st.warning(warning_msg)
 
-        sub_summary, sub_sources, sub_macro, sub_trace = st.tabs(
-            [
-                "Ringkasan & Rekomendasi",
-                f"Sitasi & Bukti ({len(report['evidence'])})",
-                "Indikator Ekonomi (WDI)",
-                f"Jejak 9 Agen ({len(report['trace'])})",
-            ]
-        )
+        gpt_match = _lookup_gpt_baseline(report["query"])
+        sub_tab_titles = [
+            "Ringkasan & Rekomendasi",
+            f"Sitasi & Bukti ({len(report['evidence'])})",
+            "Indikator Ekonomi (WDI)",
+            f"Jejak 9 Agen ({len(report['trace'])})",
+        ]
+        if gpt_match is not None:
+            sub_tab_titles.append("Vs GPT Tanpa Dataset")
+        rendered_sub_tabs = st.tabs(sub_tab_titles)
+        sub_summary, sub_sources, sub_macro, sub_trace = rendered_sub_tabs[:4]
 
         with sub_summary:
             st.markdown(report["brief"])
@@ -437,6 +577,54 @@ with tab_research:
                         }
                     )
                 st.dataframe(pd.DataFrame(claim_audit_rows), width="stretch", hide_index=True)
+
+        if gpt_match is not None and len(rendered_sub_tabs) == 5:
+            with rendered_sub_tabs[4]:
+                st.markdown("**Perbandingan Langsung pada Pertanyaan Ini: GeoEcon-Agent v2 vs GPT Tanpa Dataset**")
+                st.caption(
+                    f"Respons GPT diambil langsung tanpa penyuntingan dari `{gpt_match['model']}` "
+                    "tanpa akses pencarian web dan tanpa basis data proyek (Kondisi A)."
+                )
+                st.info(gpt_match["note"])
+                cmp_left, cmp_right = st.columns(2)
+                with cmp_left:
+                    with st.container(border=True):
+                        st.markdown("#### GeoEcon-Agent v2 (9 Agen Lokal + Korpus)")
+                        geo_m = gpt_match.get("geoecon_metrics")
+                        if geo_m:
+                            st.markdown(
+                                _status_badge_html(
+                                    f"Faktual {geo_m['factual_correctness'] * 100:.0f}% · Halusinasi {geo_m['hallucination'] * 100:.0f}% · {len(report['evidence'])} Sumber Primer",
+                                    "pass",
+                                ),
+                                unsafe_allow_html=True,
+                            )
+                        else:
+                            st.markdown(
+                                _status_badge_html(f"Terverifikasi Korpus · {len(report['evidence'])} Sumber Primer", "pass"),
+                                unsafe_allow_html=True,
+                            )
+                        st.markdown(report["brief"])
+                with cmp_right:
+                    with st.container(border=True):
+                        st.markdown("#### GPT Tanpa Dataset (Kondisi A · Zero-Context)")
+                        gpt_m = gpt_match.get("gpt_metrics")
+                        if gpt_m:
+                            tone_val = "err" if gpt_m["hallucination"] else ("warn" if gpt_m["factual_correctness"] < 1.0 else "neutral")
+                            st.markdown(
+                                _status_badge_html(
+                                    f"Faktual {gpt_m['factual_correctness'] * 100:.0f}% · Halusinasi {gpt_m['hallucination'] * 100:.0f}% · 0 Sitasi Primer",
+                                    tone_val,
+                                ),
+                                unsafe_allow_html=True,
+                            )
+                        else:
+                            st.markdown(
+                                _status_badge_html("Pengetahuan Umum Prapelatihan · 0 Sitasi Primer", "warn"),
+                                unsafe_allow_html=True,
+                            )
+                        st.caption(f"Kategori prediksi GPT: `{gpt_match['answer'].get('category', 'N/A')}`")
+                        st.markdown(_format_gpt_entry(gpt_match["answer"]))
 
 with tab_explorer:
     st.subheader("Penjelajah Indeks Perjanjian (ToTA), Dokumen WTO & Ekonomi Makro")
@@ -514,6 +702,80 @@ with tab_eval:
                 f"Kondisi A (GPT tanpa sumber proyek): Menunggu impor respons GPT eksternal. "
                 f"Paket prompt buta telah disiapkan secara otomatis di `{cond_a.get('prompt_pack_dir')}` tanpa pemalsuan skor."
             )
+        elif cond_a.get("status") == "completed_external_gpt":
+            gen_a = cond_a["generation_and_verification"]
+            gen_e = conds["E_complete_geoecon_v2"]["generation_and_verification"]
+            ca1, ca2, ca3, ca4 = st.columns(4)
+            ca1.metric(
+                "Kebenaran Faktual (GeoEcon v2 vs GPT)",
+                f"{gen_e['factual_correctness'] * 100:.1f}%",
+                delta=f"{(gen_e['factual_correctness'] - gen_a['factual_correctness']) * 100:+.1f} pp vs GPT tanpa dataset",
+            )
+            ca2.metric(
+                "Groundedness (GeoEcon v2 vs GPT)",
+                f"{gen_e['groundedness'] * 100:.1f}%",
+                delta=f"{(gen_e['groundedness'] - gen_a['groundedness']) * 100:+.1f} pp vs GPT tanpa dataset",
+            )
+            ca3.metric(
+                "Halusinasi GeoEcon v2",
+                f"{gen_e['hallucination_rate'] * 100:.1f}%",
+                delta=f"{(gen_e['hallucination_rate'] - gen_a['hallucination_rate']) * 100:+.1f} pp (GPT: {gen_a['hallucination_rate'] * 100:.1f}%)",
+                delta_color="inverse",
+            )
+            ca4.metric(
+                "Sitasi Sumber Primer Terverifikasi",
+                f"{(gen_e['citation_accuracy'] or 0.0) * 100:.1f}%",
+                delta="GPT tanpa dataset: 0 sitasi",
+            )
+
+            palette_cmp = get_chart_palette()
+            chart_conds = [
+                ("A_gpt_no_resources", "A: GPT Tanpa Dataset"),
+                ("B_single_qwen_no_retrieval", "B: Qwen 7B Tanpa Dataset"),
+                ("C_single_qwen_with_retrieval", "C: Qwen 7B + Retrieval"),
+                ("D_multi_agent_fixed_evidence", "D: Multi-Agen (Bukti Sama)"),
+                ("E_complete_geoecon_v2", "E: GeoEcon v2 Lengkap"),
+            ]
+            x_labels = [lbl for k, lbl in chart_conds if k in conds and "generation_and_verification" in conds[k]]
+            y_factual = [conds[k]["generation_and_verification"]["factual_correctness"] * 100 for k, _ in chart_conds if k in conds and "generation_and_verification" in conds[k]]
+            y_ground = [conds[k]["generation_and_verification"]["groundedness"] * 100 for k, _ in chart_conds if k in conds and "generation_and_verification" in conds[k]]
+            y_halluc = [conds[k]["generation_and_verification"]["hallucination_rate"] * 100 for k, _ in chart_conds if k in conds and "generation_and_verification" in conds[k]]
+
+            st.markdown("**Bagaimana perbandingan akurasi faktual, groundedness, dan halusinasi GeoEcon v2 dibanding GPT tanpa dataset?**")
+            fig_cmp = go.Figure()
+            fig_cmp.add_trace(
+                go.Bar(
+                    name="Kebenaran Faktual (%)",
+                    x=x_labels,
+                    y=y_factual,
+                    marker_color=palette_cmp.series_colors[0],
+                    text=[f"{v:.1f}%" for v in y_factual],
+                    textposition="outside",
+                )
+            )
+            fig_cmp.add_trace(
+                go.Bar(
+                    name="Groundedness (%)",
+                    x=x_labels,
+                    y=y_ground,
+                    marker_color=palette_cmp.series_colors[1],
+                    text=[f"{v:.1f}%" for v in y_ground],
+                    textposition="outside",
+                )
+            )
+            fig_cmp.add_trace(
+                go.Bar(
+                    name="Tingkat Halusinasi (%)",
+                    x=x_labels,
+                    y=y_halluc,
+                    marker_color=palette_cmp.series_colors[2],
+                    text=[f"{v:.1f}%" for v in y_halluc],
+                    textposition="outside",
+                )
+            )
+            fig_cmp.update_layout(barmode="group", yaxis_range=[0, 114])
+            apply_geoecon_chart_layout(fig_cmp, yaxis_title="Persentase (%)", xaxis_title="Kondisi Eksperimen", height=340)
+            st.plotly_chart(fig_cmp, width="stretch", key="benchmark_gpt_vs_geoecon_chart")
 
         table_rows = []
         label_names = {
@@ -567,6 +829,68 @@ with tab_eval:
                         }
                     )
             st.dataframe(pd.DataFrame(ci_rows), width="stretch", hide_index=True)
+
+        h2h_bundle = _read_json_optional(ROOT / "evals/results/v2_head_to_head_cases.json")
+        if h2h_bundle and h2h_bundle.get("cases"):
+            st.divider()
+            st.markdown("### 1B. Perbandingan Jawaban Kasus demi Kasus: GeoEcon v2 vs GPT Tanpa Dataset")
+            st.caption(
+                f"Membandingkan output terverifikasi GeoEcon v2 (Kondisi E) dengan jawaban asli `{h2h_bundle.get('gpt_model', 'ChatGPT')}` "
+                "yang tidak diberi akses korpus ToTA, WTO, DuckDB DTA/DESTA, maupun snapshot World Bank WDI 2024-2025."
+            )
+            h2h_cases: list[dict[str, Any]] = h2h_bundle["cases"]
+            overview_rows = []
+            for item in h2h_cases:
+                overview_rows.append(
+                    {
+                        "Kasus": item["case_id"],
+                        "Bhs": item["language"].upper(),
+                        "Kategori": item["expected_wto_category"],
+                        "Faktual GeoEcon v2": f"{item['geoecon_factual'] * 100:.0f}%",
+                        "Faktual GPT Tanpa Dataset": f"{item['gpt_factual'] * 100:.0f}%",
+                        "Halusinasi GeoEcon v2": "Ya" if item["geoecon_hallucination"] else "Tidak (0%)",
+                        "Halusinasi GPT": "Ya (Klaim Meleset)" if item["gpt_hallucination"] else "Tidak",
+                        "Temuan Utama": item["finding_short"],
+                    }
+                )
+            st.dataframe(pd.DataFrame(overview_rows), width="stretch", hide_index=True)
+
+            chosen_h2h_idx = st.selectbox(
+                "Pilih skenario pertanyaan untuk inspeksi jawaban berdampingan",
+                options=list(range(len(h2h_cases))),
+                format_func=lambda idx: f"{h2h_cases[idx]['case_id']} ({h2h_cases[idx]['language'].upper()}) · {h2h_cases[idx]['finding_short']}",
+                key="h2h_case_selector",
+            )
+            sel_case = h2h_cases[chosen_h2h_idx]
+            st.markdown(f"**Pertanyaan (`{sel_case['case_id']}`):** {sel_case['question']}")
+            st.info(sel_case["diagnostic_note"])
+            col_geo, col_gpt = st.columns(2)
+            with col_geo:
+                with st.container(border=True):
+                    st.markdown("#### GeoEcon-Agent v2 (Dengan Korpus & Verifikasi 9-Agen)")
+                    st.markdown(
+                        _status_badge_html(
+                            f"Faktual {sel_case['geoecon_factual'] * 100:.0f}% · Halusinasi {sel_case['geoecon_hallucination'] * 100:.0f}% · Kategori: {sel_case['geoecon_category']}",
+                            "pass",
+                        ),
+                        unsafe_allow_html=True,
+                    )
+                    st.markdown(sel_case["geoecon_brief"])
+            with col_gpt:
+                with st.container(border=True):
+                    st.markdown("#### GPT Tanpa Dataset (ChatGPT Web · Zero-Context)")
+                    gpt_tone = "err" if sel_case["gpt_hallucination"] else ("warn" if sel_case["gpt_factual"] < 1.0 else "neutral")
+                    st.markdown(
+                        _status_badge_html(
+                            f"Faktual {sel_case['gpt_factual'] * 100:.0f}% · Halusinasi {sel_case['gpt_hallucination'] * 100:.0f}% · Kategori: {sel_case['gpt_category']}",
+                            gpt_tone,
+                        ),
+                        unsafe_allow_html=True,
+                    )
+                    st.markdown(_format_gpt_entry(sel_case["gpt_answer"]))
+            with st.expander("Lihat fakta referensi terverifikasi (Ground Truth) untuk skenario ini"):
+                for rf in sel_case.get("required_facts", []):
+                    st.markdown(f"- **`{rf['fact_id']}`**: {rf['description']}")
 
     st.divider()
     st.markdown("### 2. Perbaikan Model Spesialis (Sebelum vs Sesudah Pelatihan & Kalibrasi)")

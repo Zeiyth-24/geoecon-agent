@@ -13,18 +13,14 @@ Last updated: 2026-12-30 (All Local Phases Complete & Verified)
     - `intent-v2`: **`87.50%` accuracy (`Macro-F1 0.9074`)** on 16 unseen natural-language benchmark queries (up from `68.75%` / `0.6633`).
     - `rank-v2`: **`94.06%` accuracy (`ROC-AUC 0.98934`)** on 320 treaty-disjoint clause pairs (up from `87.81%` / `0.97895`).
 - **Phase 5 (Data Quality Audit & 20-Economy WDI Expansion):** Repaired `ORGANIZATIONG/...` symbol truncation (`0` `G/A` docs and `0` future years in `84,334` FTS5 passages), expanded offline World Bank WDI snapshots from `2` to **`20/20` tracked economies**, documented the `198` dual-symbol WTO notifications and `89` legacy LoRA family overlaps, and saved SHA-256 provenance manifests (`data_quality_audit.json`, `training_v2_manifest.json`).
-- **Phase 6 (Full 16-Case Controlled Bilingual Benchmark & Ablations):** Executed all 16 independent bilingual scenarios (`8` ID + `8` EN) across Conditions B, C, D, E + 3 ablations (`evals/results/v2_controlled_benchmark.json`), achieving **`90.63%` factual correctness, `100.00%` groundedness, and `0.00%` hallucination rate** in `D` & `E` (`p < 0.05` via 95% paired bootstrap CIs vs `B` and `C`), and exported locked zero-context blind prompts for Condition A (`GPT`).
+- **Phase 6 (Full 16-Case Controlled Bilingual Benchmark, Condition A ChatGPT Baseline & Ablations):** Executed all 16 independent bilingual scenarios (`8` ID + `8` EN) across Conditions A (`ChatGPT` zero-dataset web baseline without search), B, C, D, E + 3 ablations (`evals/results/v2_controlled_benchmark.json`, `evals/results/v2_gpt_condition_a_responses.json`, `evals/results/v2_head_to_head_cases.json`), achieving **`90.63%` factual correctness (`+10.42 pp` vs GPT without dataset), `100.00%` groundedness (`+12.50 pp` vs GPT), and `0.00%` hallucination rate (`-18.75 pp` vs GPT's `18.75%`)** in `D` & `E`, and captured 16 verified UI screenshots in `docs/screenshots/v2/`.
 - **Phase 7 & 8 (Apple M5 Metal Optimization, Unified Streamlit UI, Tests & Docs):** Enabled Apple Metal GPU offloading by default (`4.91x - 5.51x` GGUF speedup, `40.25 s` mean 9-agent latency, `4.89 GB` peak memory), unified `app/geoecon_v2.py` & `app/streamlit_app.py` + `start_geoecon.command`, verified **`20/20` passing automated tests** and live HTTP healthcheck (`200 ok` on `127.0.0.1:8512`), and finalized all 9 documentation files + step-by-step checkpoints (`PROGRESS_LOG.md` & `progress_checkpoint.json`).
 
 ## Current Tasks
 - None (`100%` of authorized local engineering, training, evaluation, testing, and documentation tasks completed).
 
 ## Pending External / Optional Tasks
-1. **External GPT Baseline Import (Condition A):** Run the exported blind prompts at `data/processed/v2/benchmark_runs/full-16cases-080d67610981/gpt_condition_a_prompts/all_cases_blind_prompt.json` in an isolated GPT session (or with user approval for paid API usage) and score via:
-   ```zsh
-   .venv-v2/bin/python -m evals.v2.benchmark --tag full-16cases --import-gpt path/to/gpt_answers.json
-   ```
-2. **Optional Separate Role 6 MLX 4-bit WTO Query-Expansion Adapter (`1.7 GB`):**
+1. **Optional Separate Role 6 MLX 4-bit WTO Query-Expansion Adapter (`1.7 GB`):**
    ```zsh
    ./train_wto_v2.command
    ```

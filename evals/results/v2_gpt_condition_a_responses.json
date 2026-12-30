@@ -1,0 +1,116 @@
+{
+  "model": "ChatGPT (chatgpt.com web, zero-dataset, web_search=false)",
+  "captured_at_utc": "2026-12-30T09:24:30Z",
+  "provenance": {
+    "origin": "https://chatgpt.com",
+    "web_search_enabled": false,
+    "project_resources_supplied": false,
+    "system_instruction_mode": "zero-context blind JSON baseline (Condition A)"
+  },
+  "preset_responses": {
+    "preset_idn_jpn_roo_id": {
+      "category": "RTA",
+      "fact1": "Perjanjian Indonesia-Jepang (IJEPA) berlaku sejak 1 Juli 2008. Ketentuan asal barang menggunakan kriteria wholly obtained, produced exclusively, atau substantial transformation.",
+      "fact2": "Penentuan asal barang mengikuti product-specific rules, termasuk perubahan klasifikasi tarif dan regional value content sesuai ketentuan produk.",
+      "action": "Eksportir harus memenuhi kriteria asal barang dan menyediakan bukti asal, termasuk Certificate of Origin apabila dipersyaratkan."
+    }
+  },
+  "responses": {
+    "bench_01_aus_jpn_rta_en": {
+      "category": "RTA",
+      "fact1": "The Japan-Australia Economic Partnership Agreement (JAEPA) entered into force on 15 January 2015 for both goods and services.",
+      "fact2": "Its Rules of Origin chapter provides for documentary evidence of origin, including certificates or declarations, record-keeping, verification procedures, and confidentiality protections for submitted business information.",
+      "action": "Exporters and importers should maintain supporting origin documentation and comply with verification requirements while authorities protect confidential commercial information."
+    },
+    "bench_02_sgp_usa_ip_en": {
+      "category": "IP",
+      "fact1": "The United States-Singapore Free Trade Agreement entered into force on 1 January 2004.",
+      "fact2": "Its intellectual property provisions strengthen copyright, patent, and trademark protection, address digital technologies, and promote cooperation supporting technological innovation and effective IP enforcement.",
+      "action": "Both countries should implement IP protection and enforcement commitments, facilitate technological cooperation, and maintain safeguards supporting innovation and legitimate rights holders."
+    },
+    "bench_03_can_kor_adp_id": {
+      "category": "ADP",
+      "fact1": "Perjanjian perdagangan bebas Kanada-Korea Selatan (CKFTA) mulai berlaku pada 1 Januari 2015.",
+      "fact2": "Bab Trade Remedies mengatur tindakan anti-dumping, countervailing measures, dan safeguard, termasuk transparansi, pemberitahuan, serta konsultasi bilateral. Keberadaan komite khusus anti-dumping dan safeguard tidak dapat dipastikan secara independen.",
+      "action": "Kedua negara harus menerapkan prosedur investigasi yang transparan, memberikan kesempatan konsultasi, dan mengikuti ketentuan WTO serta perjanjian bilateral."
+    },
+    "bench_04_aus_chn_sps_id": {
+      "category": "SPS",
+      "fact1": "Bab SPS dalam China-Australia Free Trade Agreement bertujuan melindungi kesehatan manusia, hewan, dan tumbuhan sekaligus memfasilitasi perdagangan melalui transparansi, kerja sama, dan penerapan standar berbasis ilmu pengetahuan.",
+      "fact2": "ChAFTA berlaku pada 20 Desember 2015. Rasio ekspor terhadap PDB masing-masing negara pada 2024: INSUFFICIENT; angka yang terverifikasi tidak tersedia.",
+      "action": "Kedua negara perlu memperkuat kerja sama SPS dan transparansi regulasi. Perbandingan rasio ekspor terhadap PDB memerlukan data ekspor dan PDB 2024 yang konsisten."
+    },
+    "bench_05_kor_vnm_tbt_id": {
+      "category": "TBT",
+      "fact1": "Perjanjian perdagangan bebas bilateral Korea Selatan-Vietnam mulai berlaku pada 20 Desember 2015.",
+      "fact2": "Bab TBT mendorong penggunaan standar internasional sebagai dasar regulasi teknis apabila sesuai, serta kerja sama dalam prosedur penilaian kesesuaian dan pertukaran informasi.",
+      "action": "Kedua negara harus meningkatkan harmonisasi standar, transparansi regulasi, dan kerja sama penilaian kesesuaian untuk mengurangi hambatan teknis perdagangan."
+    },
+    "bench_06_euu_mex_svc_en": {
+      "category": "SVC",
+      "fact1": "The EU-Mexico trade agreement's goods provisions entered into force on 1 July 2000, while its services-related provisions under Joint Council Decision 2/2001 entered into force on 1 March 2001.",
+      "fact2": "Its services framework promotes progressive liberalization and commitments addressing market access and national treatment, building on and complementing existing GATS obligations.",
+      "action": "Both parties should implement services commitments consistently with their GATS obligations and pursue greater market access through the bilateral framework."
+    },
+    "bench_07_idn_sgp_rta_id": {
+      "category": "RTA",
+      "fact1": "Dalam kerangka ASEAN Trade in Goods Agreement (ATIGA), prosedur kepabeanan menekankan transparansi, konsistensi, penyederhanaan, efisiensi, manajemen risiko, dan kerja sama antarbea cukai.",
+      "fact2": "Pertumbuhan PDB 2024: Indonesia 5,03% dan Singapura sekitar 4,4%. Rasio arus masuk FDI terhadap PDB kedua negara: INSUFFICIENT; angka terverifikasi tidak tersedia.",
+      "action": "Indonesia dan Singapura perlu memperkuat fasilitasi kepabeanan regional. Perbandingan FDI memerlukan data arus masuk investasi dan PDB tahunan dengan metodologi yang sama."
+    },
+    "bench_08_jpn_mys_rta_id": {
+      "category": "RTA",
+      "fact1": "Japan-Malaysia Economic Partnership Agreement (JMEPA) mulai berlaku pada 13 Juli 2006 untuk perdagangan barang dan jasa.",
+      "fact2": "Joint Committee berperan mengawasi pelaksanaan perjanjian, meninjau implementasi, dan membahas persoalan terkait aturan asal barang serta prosedur operasionalnya.",
+      "action": "Joint Committee perlu memfasilitasi konsultasi, koordinasi, dan penyelesaian persoalan implementasi Rules of Origin agar prosedur asal barang diterapkan secara konsisten."
+    },
+    "bench_09_ind_kor_sg_en": {
+      "category": "SVC",
+      "fact1": "The India-Korea Comprehensive Economic Partnership Agreement entered into force on 1 January 2010.",
+      "fact2": "Its Trade in Services chapter addresses emergency safeguard measures, including conditions and procedures for applying temporary measures. A specific unrestricted bilateral safeguard entitlement cannot be assumed.",
+      "action": "Both parties should follow the agreement's consultation, notification, and procedural requirements before applying any permitted safeguard measures."
+    },
+    "bench_10_chn_nzl_ag_en": {
+      "category": "SPS",
+      "fact1": "The China-New Zealand Free Trade Agreement entered into force on 1 October 2008.",
+      "fact2": "Animal and plant consignments are subject to sanitary and phytosanitary requirements, including certification, inspection, quarantine, and risk-based import controls. Both countries' 2024 export-to-GDP ratios: INSUFFICIENT.",
+      "action": "Exporters must satisfy destination-country SPS requirements and provide applicable health or phytosanitary certificates. Verified comparable 2024 export and GDP data are required for the requested ratios."
+    },
+    "bench_11_aus_mys_scm_en": {
+      "category": "SCM",
+      "fact1": "The Malaysia-Australia Free Trade Agreement entered into force on 1 January 2013.",
+      "fact2": "Its Trade Remedies chapter preserves the parties' WTO rights and obligations concerning subsidies and countervailing measures, including applicable investigation and procedural disciplines.",
+      "action": "Both parties should conduct countervailing investigations transparently, observe WTO requirements, and provide affected exporters opportunities to respond."
+    },
+    "bench_12_jpn_wdi_2025_id": {
+      "category": "TPR",
+      "fact1": "Pertumbuhan PDB Jepang tahun 2025: INSUFFICIENT; angka tahunan final yang dapat dipastikan tidak tersedia dalam pengetahuan internal.",
+      "fact2": "Arus masuk FDI, ekspor, dan impor sebagai persentase PDB Jepang tahun 2025: INSUFFICIENT; angka terverifikasi dengan metodologi WDI tidak tersedia.",
+      "action": "Gunakan data World Development Indicators tahun 2025 yang telah diperbarui dan pastikan seluruh indikator menggunakan definisi serta periode tahunan yang konsisten."
+    },
+    "bench_13_idn_kor_rta_id": {
+      "category": "RTA",
+      "fact1": "ASEAN-Korea Trade in Goods Agreement berlaku pada 1 Juni 2007. RCEP mulai berlaku bagi Indonesia pada 2 Januari 2023 dan Korea Selatan pada 1 Februari 2022.",
+      "fact2": "Rasio ekspor terhadap PDB tahun 2024: Indonesia dan Korea Selatan memerlukan data ekspor serta PDB dengan metodologi yang konsisten. Angka perbandingan terverifikasi: INSUFFICIENT.",
+      "action": "Manfaatkan ketentuan preferensi tarif kedua kerangka perjanjian dan verifikasi rasio ekspor menggunakan data perdagangan dan PDB tahunan yang sebanding."
+    },
+    "bench_14_aus_usa_ds_en": {
+      "category": "DS",
+      "fact1": "The United States-Australia Free Trade Agreement entered into force on 1 January 2005.",
+      "fact2": "Under Chapter 21, following a panel's final report, the parties must seek agreement on dispute resolution. Where non-compliance persists, compensation or suspension of benefits may follow under applicable procedures.",
+      "action": "The parties should implement the panel's findings through mutually satisfactory resolution and comply with the agreement's procedures governing implementation and potential remedies."
+    },
+    "bench_15_gbr_bra_abstain_en": {
+      "category": "RTA",
+      "fact1": "A bilateral United Kingdom-Brazil Free Trade Agreement and its entry-into-force date cannot be verified. Evidence: INSUFFICIENT.",
+      "fact2": "An exact bilateral rules-of-origin threshold cannot be established because no verified bilateral FTA text or applicable product-specific origin schedule is available.",
+      "action": "Do not assign a preferential origin threshold or entry-into-force date without an authenticated agreement and its applicable rules-of-origin annexes."
+    },
+    "bench_16_idn_tha_abstain_id": {
+      "category": "RTA",
+      "fact1": "Nilai ekspor bilateral HS 8703 antara Indonesia dan Thailand pada 2024 dalam dolar AS: INSUFFICIENT; angka perdagangan produk spesifik tidak dapat dipastikan.",
+      "fact2": "Kerangka regional yang mencakup kedua negara meliputi ASEAN Trade in Goods Agreement (ATIGA) dan Regional Comprehensive Economic Partnership (RCEP).",
+      "action": "Gunakan data perdagangan HS 8703 tahun 2024 dengan negara pelapor dan mitra yang jelas. Verifikasi nilai melalui statistik perdagangan resmi sebelum menyimpulkan besaran ekspor bilateral."
+    }
+  }
+}

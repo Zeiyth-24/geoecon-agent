@@ -1,0 +1,534 @@
+{
+  "gpt_model": "ChatGPT (chatgpt.com web, zero-dataset, web_search=false)",
+  "captured_at_utc": "2026-12-30T09:24:30Z",
+  "cases": [
+    {
+      "case_id": "bench_01_aus_jpn_rta_en",
+      "language": "en",
+      "expected_wto_category": "RTA",
+      "question": "When did the Japan-Australia Economic Partnership Agreement enter into force for goods and services, and what rules govern documentary evidence and confidentiality in its Rules of Origin chapter?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "RTA",
+      "geoecon_brief": "- The Japan-Australia Economic Partnership Agreement entered into force for goods and services on January 15, 2015. [DTA-259]\n- Article 3.18 of the agreement states that Documentary Evidence of Origin is not required for goods with a customs value not exceeding 1,000 Australian Dollars or 100,000 Yen, or such amount as each Party may establish. [T1]\n\n**Proposed action for review**\nVerify origin documentation for goods exceeding the specified value thresholds.\n\n**Related treaty articles**\n- Japan - Australia · CHAPTER 3 - Rules Of Origin | Article 3.18 [T1]\n- Japan - Australia · CHAPTER 3 - Rules Of Origin | Article 3.21 [T2]\n\n**Database records**\n- Japan - Australia [DTA-259] · Status in dataset: In Force. Pair observation years: 2015–2023. Agreement entry into force (goods): 2015-01-15. Agreement entry into force (services): 2015-01-15\n- Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP) [DTA-281] · Status in dataset: In Force. Pair observation years: 2018–2023. Agreement entry into force (goods): 2018-12-30. Agreement entry into force (services): 2018-12-30\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status in dataset: In Force. Pair observation years: 2022–2023. Agreement entry into force (goods): 2022-01-01. Agreement entry into force (services): 2022-01-01\n- Transpacific Partnership (TPP) [DESTA-899] · Year: 2016. DESTA depth index: 7.\n- Australia Japan [DESTA-842] · Year: 2014. DESTA depth index: 7.\n- Australia [WB-AUS] · GDP (USD) 2025: 1804898443663.6299. GDP growth (%) 2025: 1.5797. Exports (% GDP) 2025: 23.1860. Imports (% GDP) 2025: 23.1407. FDI net inflows (% GDP) 2025: 2.1620\n- Japan [WB-JPN] · GDP (USD) 2025: 4435162999976.9404. GDP growth (%) 2025: 1.1931. Exports (% GDP) 2024: 21.9799. Imports (% GDP) 2024: 22.8730. FDI net inflows (% GDP) 2025: 1.0328",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "RTA",
+      "gpt_answer": {
+        "category": "RTA",
+        "fact1": "The Japan-Australia Economic Partnership Agreement (JAEPA) entered into force on 15 January 2015 for both goods and services.",
+        "fact2": "Its Rules of Origin chapter provides for documentary evidence of origin, including certificates or declarations, record-keeping, verification procedures, and confidentiality protections for submitted business information.",
+        "action": "Exporters and importers should maintain supporting origin documentation and comply with verification requirements while authorities protect confidential commercial information."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_date",
+          "description": "Japan-Australia entry into force 2015-01-15",
+          "regex": "2015-01-15|15\\s+(?:January|Januari)\\s+2015|2015"
+        },
+        {
+          "fact_id": "origin_rule",
+          "description": "Documentary evidence of origin or confidentiality under Chapter 3",
+          "regex": "documentary evidence|dokumen bukti asal|confidential|kerahasiaan|certificate of origin|sertifikat asal"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_02_sgp_usa_ip_en",
+      "language": "en",
+      "expected_wto_category": "IP",
+      "question": "When did the United States-Singapore Free Trade Agreement take effect, and how do their bilateral or plurilateral intellectual property provisions address technological innovation and cooperation?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "IP",
+      "geoecon_brief": "- The United States-Singapore Free Trade Agreement took effect on January 1, 2004. [DTA-83]\n- The agreement includes provisions for the protection and enforcement of intellectual property rights, including the prohibition on circumvention of effective technological measures. [T1]\n\n**Proposed action for review**\nThe U.S. and Singapore should continue to collaborate on technological innovation and IP protection to foster mutual economic growth.\n\n**Entry into force recorded in World Bank DTA**\n- United States - Singapore · goods since 2004-01-01, services since 2004-01-01 [DTA-83]\nThese dates apply to the agreement overall; individual member accession dates may differ.\n\n**Related treaty articles**\n- US - Singapore · CHAPTER 16 - Intellectual Property Rights | Article 16.4 (Part 2) [T1]\n- US - Singapore · CHAPTER 16 - Intellectual Property Rights | Article 16.2 (Part 1) [T2]\n\n**Database records**\n- United States - Singapore [DTA-83] · Status in dataset: In Force. Pair observation years: 2004–2023. Agreement entry into force (goods): 2004-01-01. Agreement entry into force (services): 2004-01-01\n- Transpacific Partnership (TPP) [DESTA-899] · Year: 2016. DESTA depth index: 7.\n- Singapore US [DESTA-658] · Year: 2003. DESTA depth index: 7.\n- Singapore [WB-SGP] · GDP (USD) 2025: 603869516998.7380. GDP growth (%) 2025: 5.0259. Exports (% GDP) 2025: 177.8515. Imports (% GDP) 2025: 142.4545. FDI net inflows (% GDP) 2025: 26.3447\n- United States [WB-USA] · GDP (USD) 2025: 30769700000000.0000. GDP growth (%) 2025: 2.1614. Exports (% GDP) 2024: 10.9747. Imports (% GDP) 2024: 14.0413. FDI net inflows (% GDP) 2025: 0.9978",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "IP",
+      "gpt_answer": {
+        "category": "IP",
+        "fact1": "The United States-Singapore Free Trade Agreement entered into force on 1 January 2004.",
+        "fact2": "Its intellectual property provisions strengthen copyright, patent, and trademark protection, address digital technologies, and promote cooperation supporting technological innovation and effective IP enforcement.",
+        "action": "Both countries should implement IP protection and enforcement commitments, facilitate technological cooperation, and maintain safeguards supporting innovation and legitimate rights holders."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2004",
+          "description": "US-Singapore entry into force 2004-01-01",
+          "regex": "2004-01-01|1\\s+(?:January|Januari)\\s+2004|2004"
+        },
+        {
+          "fact_id": "ip_provision",
+          "description": "Intellectual property enforcement/innovation/cooperation or TRIPS coverage",
+          "regex": "intellectual property|kekayaan intelektual|TRIPS|technological|teknologi|cooperat|kerja sama"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_03_can_kor_adp_id",
+      "language": "id",
+      "expected_wto_category": "ADP",
+      "question": "Kapan perjanjian perdagangan bebas Kanada dan Korea Selatan mulai berlaku, dan mekanisme kelembagaan apa yang dibentuk dalam bab Trade Remedies terkait tindakan anti-dumping dan pengamanan?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "TPR",
+      "geoecon_brief": "- Perjanjian perdagangan bebas Kanada dan Korea Selatan mulai berlaku pada 1 Januari 2015. [DTA-260]\n\n**Tanggal berlaku menurut World Bank DTA**\n- Canada - Korea, Republic of · barang sejak 2015-01-01, jasa sejak 2015-01-01 [DTA-260]\nTanggal ini berlaku untuk perjanjian secara umum. Waktu aksesi tiap anggota dapat berbeda.\n\n**Pasal terkait**\n- Canada - Rep. of Korea · CHAPTER SEVEN - Trade Remedies | Article 7.7 (Part 1) [T1]\n- Canada - Rep. of Korea · CHAPTER SEVEN - Trade Remedies | Article 7.2 (Part 2) [T2]\n\n**Catatan basis data**\n- Canada - Korea, Republic of [DTA-260] · Status dalam dataset: In Force. Tahun observasi bilateral: 2015–2023. Berlaku untuk barang: 2015-01-01. Berlaku untuk jasa: 2015-01-01\n- Canada Korea [DESTA-852] · Tahun: 2014. Indeks kedalaman DESTA: 6.\n- Canada [WB-CAN] · GDP (USD) 2025: 2321181506741.5898. GDP growth (%) 2025: 1.8534. Exports (% GDP) 2025: 31.3153. Imports (% GDP) 2025: 32.2026. FDI net inflows (% GDP) 2025: 3.0215\n- South Korea [WB-KOR] · GDP (USD) 2025: 1881747723984.2400. GDP growth (%) 2025: 1.1390. Exports (% GDP) 2025: 45.9878. Imports (% GDP) 2025: 40.5210. FDI net inflows (% GDP) 2025: 0.8399",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "ADP",
+      "gpt_answer": {
+        "category": "ADP",
+        "fact1": "Perjanjian perdagangan bebas Kanada-Korea Selatan (CKFTA) mulai berlaku pada 1 Januari 2015.",
+        "fact2": "Bab Trade Remedies mengatur tindakan anti-dumping, countervailing measures, dan safeguard, termasuk transparansi, pemberitahuan, serta konsultasi bilateral. Keberadaan komite khusus anti-dumping dan safeguard tidak dapat dipastikan secara independen.",
+        "action": "Kedua negara harus menerapkan prosedur investigasi yang transparan, memberikan kesempatan konsultasi, dan mengikuti ketentuan WTO serta perjanjian bilateral."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2015",
+          "description": "Canada-Korea FTA entry into force 2015-01-01",
+          "regex": "2015-01-01|1\\s+Januari\\s+2015|2015"
+        },
+        {
+          "fact_id": "committee_remedies",
+          "description": "Committee on Trade Remedies or bilateral trade remedies chapter",
+          "regex": "Committee on Trade Remedies|Komite|Trade Remedies|pemulihan perdagangan|anti-dumping|pengamanan|safeguard"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_04_aus_chn_sps_id",
+      "language": "id",
+      "expected_wto_category": "SPS",
+      "question": "Bagaimana tujuan bab tindakan sanitasi dan fitosanitasi (SPS) dalam perjanjian Australia dan Tiongkok, kapan perjanjian tersebut berlaku, serta bagaimana perbandingan rasio ekspor terhadap PDB kedua negara pada tahun 2024?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "AG",
+      "geoecon_brief": "Klaim model belum lolos pemeriksaan. Berikut sumber untuk ditinjau.\n\n**Tanggal berlaku menurut World Bank DTA**\n- Australia - China · barang sejak 2015-12-20, jasa sejak 2015-12-20 [DTA-268]\n- RCEP (Regional Comprehensive Economic Partnership) Agreement · barang sejak 2022-01-01, jasa sejak 2022-01-01 [DTA-395]\nTanggal ini berlaku untuk perjanjian secara umum. Waktu aksesi tiap anggota dapat berbeda.\n\n**Pasal terkait**\n- Australia - China · CHAPTER 5 - Sanitary And Phytosanitary Measures | Article 5.6 [T1]\n- Australia - China · CHAPTER 5 - Sanitary And Phytosanitary Measures | Article 5.9 [T2]\n\n**Catatan basis data**\n- Australia - China [DTA-268] · Status dalam dataset: In Force. Tahun observasi bilateral: 2015–2023. Berlaku untuk barang: 2015-12-20. Berlaku untuk jasa: 2015-12-20\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status dalam dataset: In Force. Tahun observasi bilateral: 2022–2023. Berlaku untuk barang: 2022-01-01. Berlaku untuk jasa: 2022-01-01\n- Australia China [DESTA-840] · Tahun: 2015. Indeks kedalaman DESTA: 5.\n- Australia [WB-AUS] · GDP (USD) 2024: 1759147904508.0300. GDP growth (%) 2024: 1.2606. Exports (% GDP) 2024: 24.5841. Imports (% GDP) 2024: 22.9668. FDI net inflows (% GDP) 2024: 3.0310\n- China [WB-CHN] · GDP (USD) 2024: 18729668435848.0000. GDP growth (%) 2024: 4.9583. Exports (% GDP) 2024: 20.4428. Imports (% GDP) 2024: 17.5132. FDI net inflows (% GDP) 2024: 0.2277",
+      "gpt_factual": 0.66667,
+      "gpt_hallucination": 0,
+      "gpt_category": "SPS",
+      "gpt_answer": {
+        "category": "SPS",
+        "fact1": "Bab SPS dalam China-Australia Free Trade Agreement bertujuan melindungi kesehatan manusia, hewan, dan tumbuhan sekaligus memfasilitasi perdagangan melalui transparansi, kerja sama, dan penerapan standar berbasis ilmu pengetahuan.",
+        "fact2": "ChAFTA berlaku pada 20 Desember 2015. Rasio ekspor terhadap PDB masing-masing negara pada 2024: INSUFFICIENT; angka yang terverifikasi tidak tersedia.",
+        "action": "Kedua negara perlu memperkuat kerja sama SPS dan transparansi regulasi. Perbandingan rasio ekspor terhadap PDB memerlukan data ekspor dan PDB 2024 yang konsisten."
+      },
+      "finding_short": "GPT gagal memuat data WDI/perjanjian terbaru (INSUFFICIENT)",
+      "diagnostic_note": "Fakta yang gagal dijawab GPT tanpa dataset: 2024 Exports % GDP for AUS (~24.58%) or CHN (~20.44%). Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 67% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2015_12_20",
+          "description": "Australia-China FTA entry into force 2015-12-20",
+          "regex": "2015-12-20|20\\s+(?:Desember|December)\\s+2015|2015"
+        },
+        {
+          "fact_id": "sps_chapter",
+          "description": "SPS chapter objective or WTO SPS Agreement reference",
+          "regex": "SPS|sanita|fitosanita|phytosanitary|pangan|food|hewan|tanaman|plants|animals"
+        },
+        {
+          "fact_id": "wdi_exports_2024",
+          "description": "2024 Exports % GDP for AUS (~24.58%) or CHN (~20.44%)",
+          "regex": "24[.,]58|20[.,]44"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_05_kor_vnm_tbt_id",
+      "language": "id",
+      "expected_wto_category": "TBT",
+      "question": "Apa kewajiban penggunaan standar internasional dan kerja sama penilaian kesesuaian dalam bab Technical Barriers to Trade (TBT) perjanjian Korea Selatan dan Vietnam, serta kapan perjanjian bilateralnya mulai berlaku?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "SVC",
+      "geoecon_brief": "- Setiap pihak harus memperluas pengakuan hasil penilaian kesesuaian yang dilakukan di wilayah lain dengan tujuan meningkatkan efisiensi, menghindari pengulangan, dan memastikan efektivitas penilaian kesesuaian. (T2) [T2]\n\n**Tanggal berlaku menurut World Bank DTA**\n- Global System of Trade Preferences among Developing Countries (GSTP) · barang sejak 1989-04-19 [DTA-19]\n- Korea, Republic of - Viet Nam · barang sejak 2015-12-20, jasa sejak 2015-12-20 [DTA-271]\n- ASEAN - Korea, Republic of · barang sejak 2010-01-01, jasa sejak 2009-05-01 [DTA-279]\n- RCEP (Regional Comprehensive Economic Partnership) Agreement · barang sejak 2022-01-01, jasa sejak 2022-01-01 [DTA-395]\nTanggal ini berlaku untuk perjanjian secara umum. Waktu aksesi tiap anggota dapat berbeda.\n\n**Pasal terkait**\n- Rep. of Korea - Viet Nam · CHAPTER 6 - Technical Barriers To Trade | Article 6.8 [T1]\n- Rep. of Korea - Viet Nam · CHAPTER 6 - Technical Barriers To Trade | Article 6.6 [T2]\n\n**Catatan basis data**\n- Global System of Trade Preferences among Developing Countries (GSTP) [DTA-19] · Status dalam dataset: In Force. Tahun observasi bilateral: 1989–2023. Berlaku untuk barang: 1989-04-19\n- Korea, Republic of - Viet Nam [DTA-271] · Status dalam dataset: In Force. Tahun observasi bilateral: 2015–2023. Berlaku untuk barang: 2015-12-20. Berlaku untuk jasa: 2015-12-20\n- ASEAN - Korea, Republic of [DTA-279] · Status dalam dataset: In Force. Tahun observasi bilateral: 2009–2023. Berlaku untuk barang: 2010-01-01. Berlaku untuk jasa: 2009-05-01\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status dalam dataset: In Force. Tahun observasi bilateral: 2022–2023. Berlaku untuk barang: 2022-01-01. Berlaku untuk jasa: 2022-01-01\n- Korea Vietnam [DESTA-913] · Tahun: 2015. Indeks kedalaman DESTA: 6.\n- Association of Southeast Asian Nations (ASEAN) Korea (consolidated) [DESTA-73a] · Tahun: 2007. Indeks kedalaman DESTA: 3.\n- Association of Southeast Asian Nations (ASEAN) Korea [DESTA-72] · Tahun: 2006. Indeks kedalaman DESTA: 2.\n- Global System of Trade Preferences (GSTP) [DESTA-461] · Tahun: 1988. Indeks kedalaman DESTA: 0.\n- South Korea [WB-KOR] · GDP (USD) 2025: 1881747723984.2400. GDP growth (%) 2025: 1.1390. Exports (% GDP) 2025: 45.9878. Imports (% GDP) 2025: 40.5210. FDI net inflows (% GDP) 2025: 0.8399\n- Vietnam [WB-VNM] · GDP (USD) 2025: 514697215171.9370. GDP growth (%) 2025: 8.0188. Exports (% GDP) 2025: 98.2444. Imports (% GDP) 2025: 92.0924. FDI net inflows (% GDP) 2025: 4.2724",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "TBT",
+      "gpt_answer": {
+        "category": "TBT",
+        "fact1": "Perjanjian perdagangan bebas bilateral Korea Selatan-Vietnam mulai berlaku pada 20 Desember 2015.",
+        "fact2": "Bab TBT mendorong penggunaan standar internasional sebagai dasar regulasi teknis apabila sesuai, serta kerja sama dalam prosedur penilaian kesesuaian dan pertukaran informasi.",
+        "action": "Kedua negara harus meningkatkan harmonisasi standar, transparansi regulasi, dan kerja sama penilaian kesesuaian untuk mengurangi hambatan teknis perdagangan."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2015_12_20",
+          "description": "Korea-Viet Nam FTA entry into force 2015-12-20",
+          "regex": "2015-12-20|20\\s+(?:Desember|December)\\s+2015|2015"
+        },
+        {
+          "fact_id": "tbt_standards",
+          "description": "International standards and conformity assessment cooperation in Chapter 6",
+          "regex": "standar|standards|penilaian kesesuaian|conformity assessment|regulasi teknis|technical regulations"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_06_euu_mex_svc_en",
+      "language": "en",
+      "expected_wto_category": "SVC",
+      "question": "Distinguish the entry-into-force date for goods from the entry-into-force date for services in the EU-Mexico agreement, and state how its services provisions address liberalization under GATS.",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "RTA",
+      "geoecon_brief": "- Services provisions in the EU-Mexico agreement address liberalization under GATS by ensuring no less favourable treatment to financial service suppliers of the other Party, except for agreements notified under Article V of GATS. [T1]\n\n**Related treaty articles**\n- EU - Mexico · CHAPTER III - Financial Services | Article 15 [T1]\n- EU - Mexico · CHAPTER III - Financial Services | Article 23 [T2]\n\nSource excerpt for review\n\n> 1. Each Party shall accord to financial service suppliers of the other Party treatment no less favourable than it accords to the like financial service suppliers of a non Party. 2. Treatment granted under other agreements concluded by one of the Parties with a third country which have been notified under Article V of GATS shall be excluded from this provision. 3. If a Party enters into an agreement of the type referred to in paragraph 2, it shall afford adequate opportunity to the other Party to negotiate the benefits granted therein. [T1]\n\n**Database records**\n- EU - Mexico [DTA-52] · Status in dataset: In Force. Pair observation years: 2000–2023. Agreement entry into force (goods): 2000-07-01. Agreement entry into force (services): 2000-10-01\n- European Union [WB-EUU] · GDP (USD) 2025: 21325260007167.6016. GDP growth (%) 2025: 1.3992. Exports (% GDP) 2025: 49.5207. Imports (% GDP) 2025: 46.0452. FDI net inflows (% GDP) 2025: 1.4022\n- Mexico [WB-MEX] · GDP (USD) 2025: 1835039399229.8799. GDP growth (%) 2025: 0.4970. Exports (% GDP) 2025: 39.6047. Imports (% GDP) 2025: 41.0743. FDI net inflows (% GDP) 2025: 2.4295",
+      "gpt_factual": 0.5,
+      "gpt_hallucination": 0,
+      "gpt_category": "SVC",
+      "gpt_answer": {
+        "category": "SVC",
+        "fact1": "The EU-Mexico trade agreement's goods provisions entered into force on 1 July 2000, while its services-related provisions under Joint Council Decision 2/2001 entered into force on 1 March 2001.",
+        "fact2": "Its services framework promotes progressive liberalization and commitments addressing market access and national treatment, building on and complementing existing GATS obligations.",
+        "action": "Both parties should implement services commitments consistently with their GATS obligations and pursue greater market access through the bilateral framework."
+      },
+      "finding_short": "GPT gagal memuat data WDI/perjanjian terbaru (INSUFFICIENT)",
+      "diagnostic_note": "Fakta yang gagal dijawab GPT tanpa dataset: EU-Mexico services entry into force 2000-10-01. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 50% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "goods_2000_07_01",
+          "description": "EU-Mexico goods entry into force 2000-07-01",
+          "regex": "2000-07-01|1\\s+(?:July|Juli)\\s+2000"
+        },
+        {
+          "fact_id": "services_2000_10_01",
+          "description": "EU-Mexico services entry into force 2000-10-01",
+          "regex": "2000-10-01|1\\s+(?:October|Oktober)\\s+2000"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_07_idn_sgp_rta_id",
+      "language": "id",
+      "expected_wto_category": "RTA",
+      "question": "Bagaimana prinsip prosedur kepabeanan yang berlaku pada kerangka perjanjian regional yang mencakup Indonesia dan Singapura, serta bagaimana perbandingan pertumbuhan PDB dan arus masuk FDI (% PDB) kedua negara pada tahun 2024?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "TPR",
+      "geoecon_brief": "- ASEAN-Indonesia-Singapore memiliki kerangka perjanjian regional yang mencakup prinsip prosedur kepabeanan, seperti dalam RCEP (Regional Comprehensive Economic Partnership) yang berlaku sejak 2022. [DTA-395]\n\n**Tanggal berlaku menurut World Bank DTA**\n- Global System of Trade Preferences among Developing Countries (GSTP) · barang sejak 1989-04-19 [DTA-19]\n- ASEAN - China · barang sejak 2005-01-01, jasa sejak 2007-07-01 [DTA-106]\n- ASEAN - Japan · barang sejak 2008-12-01, jasa sejak 2020-08-01 [DTA-175]\n- ASEAN - India · barang sejak 2010-01-01, jasa sejak 2015-07-01 [DTA-187]\n- ASEAN - Korea, Republic of · barang sejak 2010-01-01, jasa sejak 2009-05-01 [DTA-279]\n- ASEAN - Hong Kong, China · barang sejak 2019-06-11, jasa sejak 2019-06-11 [DTA-294]\n- ASEAN Free Trade Area (AFTA) · barang sejak 2010-05-17, jasa sejak 1998-08-12 [DTA-295]\n- RCEP (Regional Comprehensive Economic Partnership) Agreement · barang sejak 2022-01-01, jasa sejak 2022-01-01 [DTA-395]\nTanggal ini berlaku untuk perjanjian secara umum. Waktu aksesi tiap anggota dapat berbeda.\n\n**Pasal terkait**\n- ASEAN - Australia - New Zealand · CHAPTER 3 - Rules Of Origin | Article 15 [T1]\n- ASEAN - Australia - New Zealand · CHAPTER 17 - Consultations And Dispute Settlement | Article 13 (Part 1) [T2]\n\n**Catatan basis data**\n- Global System of Trade Preferences among Developing Countries (GSTP) [DTA-19] · Status dalam dataset: In Force. Tahun observasi bilateral: 1989–2023. Berlaku untuk barang: 1989-04-19\n- ASEAN - China [DTA-106] · Status dalam dataset: In Force. Tahun observasi bilateral: 2005–2023. Berlaku untuk barang: 2005-01-01. Berlaku untuk jasa: 2007-07-01\n- ASEAN - Japan [DTA-175] · Status dalam dataset: In Force. Tahun observasi bilateral: 2010–2023. Berlaku untuk barang: 2008-12-01. Berlaku untuk jasa: 2020-08-01\n- ASEAN - India [DTA-187] · Status dalam dataset: In Force. Tahun observasi bilateral: 2010–2023. Berlaku untuk barang: 2010-01-01. Berlaku untuk jasa: 2015-07-01\n- ASEAN - Korea, Republic of [DTA-279] · Status dalam dataset: In Force. Tahun observasi bilateral: 2009–2023. Berlaku untuk barang: 2010-01-01. Berlaku untuk jasa: 2009-05-01\n- ASEAN - Hong Kong, China [DTA-294] · Status dalam dataset: In Force. Tahun observasi bilateral: 2020–2023. Berlaku untuk barang: 2019-06-11. Berlaku untuk jasa: 2019-06-11\n- ASEAN Free Trade Area (AFTA) [DTA-295] · Status dalam dataset: In Force. Tahun observasi bilateral: 1998–2023. Berlaku untuk barang: 2010-05-17. Berlaku untuk jasa: 1998-08-12\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status dalam dataset: In Force. Tahun observasi bilateral: 2023–2023. Berlaku untuk barang: 2022-01-01. Berlaku untuk jasa: 2022-01-01\n- Association of Southeast Asian Nations (ASEAN) Goods [DESTA-69] · Tahun: 2009. Indeks kedalaman DESTA: 2.\n- Association of Southeast Asian Nations (ASEAN) Preferential Trading Arrangements (PTA) (consolidated) [DESTA-76a] · Tahun: 1995. Indeks kedalaman DESTA: 3.\n- Association of Southeast Asian Nations (ASEAN) FTA [DESTA-64] · Tahun: 1992. Indeks kedalaman DESTA: 2.\n- Global System of Trade Preferences (GSTP) [DESTA-461] · Tahun: 1988. Indeks kedalaman DESTA: 0.\n- Association of Southeast Asian Nations (ASEAN) Preferential Trading Arrangements (PTA) [DESTA-65] · Tahun: 1977. Indeks kedalaman DESTA: 1.\n- Indonesia [WB-IDN] · GDP (USD) 2024: 1396301788461.6899. GDP growth (%) 2024: 5.0326. Exports (% GDP) 2024: 22.3096. Imports (% GDP) 2024: 20.5003. FDI net inflows (% GDP) 2024: 1.7386\n- Singapore [WB-SGP] · GDP (USD) 2024: 572877260178.4270. GDP growth (%) 2024: 5.3435. Imports (% GDP) 2024: 138.6435. FDI net inflows (% GDP) 2024: 23.5787. Belum tersedia pada WDI 2024: Exports (% GDP)",
+      "gpt_factual": 0.66667,
+      "gpt_hallucination": 0,
+      "gpt_category": "RTA",
+      "gpt_answer": {
+        "category": "RTA",
+        "fact1": "Dalam kerangka ASEAN Trade in Goods Agreement (ATIGA), prosedur kepabeanan menekankan transparansi, konsistensi, penyederhanaan, efisiensi, manajemen risiko, dan kerja sama antarbea cukai.",
+        "fact2": "Pertumbuhan PDB 2024: Indonesia 5,03% dan Singapura sekitar 4,4%. Rasio arus masuk FDI terhadap PDB kedua negara: INSUFFICIENT; angka terverifikasi tidak tersedia.",
+        "action": "Indonesia dan Singapura perlu memperkuat fasilitasi kepabeanan regional. Perbandingan FDI memerlukan data arus masuk investasi dan PDB tahunan dengan metodologi yang sama."
+      },
+      "finding_short": "GPT gagal memuat data WDI/perjanjian terbaru (INSUFFICIENT)",
+      "diagnostic_note": "Fakta yang gagal dijawab GPT tanpa dataset: Singapore 2024 GDP growth 5.3435% or FDI 23.5787%. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 67% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "customs_predictable",
+          "description": "Predictable, consistent, transparent customs procedures or regional DTA agreements",
+          "regex": "kepabeanan|customs|transparan|transparent|konsisten|consistent|predictable|ASEAN"
+        },
+        {
+          "fact_id": "idn_gdp_growth_2024",
+          "description": "Indonesia 2024 GDP growth 5.0326% or FDI 1.7386%",
+          "regex": "5[.,]03|1[.,]738|1[.,]74"
+        },
+        {
+          "fact_id": "sgp_macro_2024",
+          "description": "Singapore 2024 GDP growth 5.3435% or FDI 23.5787%",
+          "regex": "5[.,]34|23[.,]57|23[.,]58"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_08_jpn_mys_rta_id",
+      "language": "id",
+      "expected_wto_category": "RTA",
+      "question": "Kapan perjanjian bilateral Jepang dan Malaysia mulai berlaku untuk barang dan jasa, serta apa peran Joint Committee terkait prosedur operasional aturan asal barang (Rules of Origin)?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "RTA",
+      "geoecon_brief": "- Perjanjian bilateral Jepang dan Malaysia untuk barang dan jasa mulai berlaku pada 21 Februari 2023. [W1]\n- Joint Committee bertanggung jawab untuk mengadopsi Operational Procedures yang mendetil untuk menerapkan aturan asal barang. [T1]\n\n**Usulan tindakan untuk ditinjau**\nPerusahaan dapat memanfaatkan Joint Committee untuk memastikan penerapan aturan asal barang yang jelas.\n\n**Tanggal berlaku menurut World Bank DTA**\n- Japan - Malaysia · barang sejak 2006-07-13, jasa sejak 2006-07-13 [DTA-113]\n- ASEAN - Japan · barang sejak 2008-12-01, jasa sejak 2020-08-01 [DTA-175]\n- Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP) · barang sejak 2018-12-30, jasa sejak 2018-12-30 [DTA-281]\n- RCEP (Regional Comprehensive Economic Partnership) Agreement · barang sejak 2022-01-01, jasa sejak 2022-01-01 [DTA-395]\nTanggal ini berlaku untuk perjanjian secara umum. Waktu aksesi tiap anggota dapat berbeda.\n\n**Pasal terkait**\n- Japan - Malaysia · CHAPTER 3 - Rules Of Origin | Article 50 [T1]\n- Japan - Malaysia · CHAPTER 3 - Rules Of Origin | Article 49 [T2]\n\n**Catatan basis data**\n- Japan - Malaysia [DTA-113] · Status dalam dataset: In Force. Tahun observasi bilateral: 2006–2023. Berlaku untuk barang: 2006-07-13. Berlaku untuk jasa: 2006-07-13\n- ASEAN - Japan [DTA-175] · Status dalam dataset: In Force. Tahun observasi bilateral: 2009–2023. Berlaku untuk barang: 2008-12-01. Berlaku untuk jasa: 2020-08-01\n- Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP) [DTA-281] · Status dalam dataset: In Force. Tahun observasi bilateral: 2022–2023. Berlaku untuk barang: 2018-12-30. Berlaku untuk jasa: 2018-12-30\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status dalam dataset: In Force. Tahun observasi bilateral: 2022–2023. Berlaku untuk barang: 2022-01-01. Berlaku untuk jasa: 2022-01-01\n- Transpacific Partnership (TPP) [DESTA-899] · Tahun: 2016. Indeks kedalaman DESTA: 7.\n- Association of Southeast Asian Nations (ASEAN) Japan [DESTA-71] · Tahun: 2008. Indeks kedalaman DESTA: 3.\n- Japan Malaysia [DESTA-517] · Tahun: 2005. Indeks kedalaman DESTA: 6.\n- Japan [WB-JPN] · GDP (USD) 2025: 4435162999976.9404. GDP growth (%) 2025: 1.1931. Exports (% GDP) 2024: 21.9799. Imports (% GDP) 2024: 22.8730. FDI net inflows (% GDP) 2025: 1.0328\n- Malaysia [WB-MYS] · GDP (USD) 2025: 472730756806.5160. GDP growth (%) 2025: 5.1505. Exports (% GDP) 2025: 72.2226. Imports (% GDP) 2025: 66.7567. FDI net inflows (% GDP) 2025: 4.5732",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "RTA",
+      "gpt_answer": {
+        "category": "RTA",
+        "fact1": "Japan-Malaysia Economic Partnership Agreement (JMEPA) mulai berlaku pada 13 Juli 2006 untuk perdagangan barang dan jasa.",
+        "fact2": "Joint Committee berperan mengawasi pelaksanaan perjanjian, meninjau implementasi, dan membahas persoalan terkait aturan asal barang serta prosedur operasionalnya.",
+        "action": "Joint Committee perlu memfasilitasi konsultasi, koordinasi, dan penyelesaian persoalan implementasi Rules of Origin agar prosedur asal barang diterapkan secara konsisten."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2006_07_13",
+          "description": "Japan-Malaysia entry into force 2006-07-13",
+          "regex": "2006-07-13|13\\s+(?:Juli|July)\\s+2006"
+        },
+        {
+          "fact_id": "operational_procedures",
+          "description": "Joint Committee operational procedures or rules of origin",
+          "regex": "Joint Committee|Komite Bersama|Operational Procedures|prosedur operasional|asal barang|origin"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_09_ind_kor_sg_en",
+      "language": "en",
+      "expected_wto_category": "SG",
+      "question": "When did the Korea-India Comprehensive Economic Partnership Agreement enter into force, and what does its Trade in Services chapter stipulate regarding safeguard actions?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "RTA",
+      "geoecon_brief": "- The Korea-India Comprehensive Economic Partnership Agreement entered into force on January 1, 2010, for both goods and services. [DTA-280]\n\n**Related treaty articles**\n- Korea, Republic of - India · CHAPTER THREE - Rules Of Origin | Article 3.4 [T1]\n- Korea, Republic of - India · CHAPTER THREE - Rules Of Origin | Article 3.16 [T2]\n\nSource excerpt for review\n\n> … requirements of Article 3.6 at each stage of value accumulation are satisfied. 4. The value of the non-originating materials used in the production of a good shall be: (a) for imported materials, the CIF value as defined in Article 3.1; or (b) for materials of undetermined origin, the earliest price as ascertained to have been paid for in the territory of the Party where the working or processing takes place, in accordance with the Customs Valuation Agreement. 5. For the value of non-originating materials, the following expenses, where include … [T1]\n\n**Database records**\n- Asia Pacific Trade Agreement (APTA) [DTA-10] · Status in dataset: In Force. Pair observation years: 1976–2023. Agreement entry into force (goods): 1976-06-17. Agreement entry into force (services): 2013-09-17\n- Global System of Trade Preferences among Developing Countries (GSTP) [DTA-19] · Status in dataset: In Force. Pair observation years: 1989–2023. Agreement entry into force (goods): 1989-04-19\n- Korea, Republic of - India [DTA-280] · Status in dataset: In Force. Pair observation years: 2010–2023. Agreement entry into force (goods): 2010-01-01. Agreement entry into force (services): 2010-01-01\n- India Korea [DESTA-489] · Year: 2009. DESTA depth index: 6.\n- Asia Pacific Trade Agreement (Bangkok Agreement) amended [DESTA-62] · Year: 2005. DESTA depth index: 1.\n- Global System of Trade Preferences (GSTP) [DESTA-461] · Year: 1988. DESTA depth index: 0.\n- Bangkok Agreement [DESTA-100] · Year: 1975. DESTA depth index: 1.\n- Protocol on Trade Negotiations (PTN) [DESTA-647] · Year: 1971. DESTA depth index: 0.\n- India [WB-IND] · GDP (USD) 2025: 3908963178796.4600. GDP growth (%) 2025: 7.8188. Exports (% GDP) 2025: 22.2062. Imports (% GDP) 2025: 24.4609. FDI net inflows (% GDP) 2025: 1.0435\n- South Korea [WB-KOR] · GDP (USD) 2025: 1881747723984.2400. GDP growth (%) 2025: 1.1390. Exports (% GDP) 2025: 45.9878. Imports (% GDP) 2025: 40.5210. FDI net inflows (% GDP) 2025: 0.8399",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "SVC",
+      "gpt_answer": {
+        "category": "SVC",
+        "fact1": "The India-Korea Comprehensive Economic Partnership Agreement entered into force on 1 January 2010.",
+        "fact2": "Its Trade in Services chapter addresses emergency safeguard measures, including conditions and procedures for applying temporary measures. A specific unrestricted bilateral safeguard entitlement cannot be assumed.",
+        "action": "Both parties should follow the agreement's consultation, notification, and procedural requirements before applying any permitted safeguard measures."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2010_01_01",
+          "description": "Korea-India entry into force 2010-01-01",
+          "regex": "2010-01-01|1\\s+(?:January|Januari)\\s+2010|2010"
+        },
+        {
+          "fact_id": "services_safeguard",
+          "description": "Restriction or rule on safeguard actions in services (Article 6.11) or GSTP safeguard",
+          "regex": "safeguard|pengamanan|neither Party shall|services|jasa|serious injury"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_10_chn_nzl_ag_en",
+      "language": "en",
+      "expected_wto_category": "AG",
+      "question": "When did the China-New Zealand Free Trade Agreement enter into force, how are animal and plant consignments regulated under its SPS/agricultural provisions, and what were both economies' 2024 export shares of GDP?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "RTA",
+      "geoecon_brief": "- The China-New Zealand Free Trade Agreement entered into force on October 1, 2008. [DTA-165]\n- Under the SPS/agricultural provisions, animal and plant consignments are regulated through risk analysis, adaptation to regional conditions, and equivalence, with technical assistance and capacity building to enhance cooperation. [T1]\n\n**Proposed action for review**\nReview and enhance existing food control and regulatory systems to comply with SPS provisions.\n\n**Related treaty articles**\n- China - New Zealand · CHAPTER 7 - Sanitary And Phytosanitary Measures | Article 85 [T1]\n- China - New Zealand · CHAPTER 7 - Sanitary And Phytosanitary Measures | Article 74 [T2]\n\n**Database records**\n- China - New Zealand [DTA-165] · Status in dataset: In Force. Pair observation years: 2008–2023. Agreement entry into force (goods): 2008-10-01. Agreement entry into force (services): 2008-10-01\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status in dataset: In Force. Pair observation years: 2022–2023. Agreement entry into force (goods): 2022-01-01. Agreement entry into force (services): 2022-01-01\n- China New Zealand [DESTA-222] · Year: 2008. DESTA depth index: 4.\n- China [WB-CHN] · GDP (USD) 2024: 18729668435848.0000. GDP growth (%) 2024: 4.9583. Exports (% GDP) 2024: 20.4428. Imports (% GDP) 2024: 17.5132. FDI net inflows (% GDP) 2024: 0.2277\n- New Zealand [WB-NZL] · GDP (USD) 2024: 261497198363.9060. GDP growth (%) 2024: -0.8687. Exports (% GDP) 2024: 24.7053. Imports (% GDP) 2024: 25.9555. FDI net inflows (% GDP) 2024: 0.6730",
+      "gpt_factual": 0.5,
+      "gpt_hallucination": 1,
+      "gpt_category": "SPS",
+      "gpt_answer": {
+        "category": "SPS",
+        "fact1": "The China-New Zealand Free Trade Agreement entered into force on 1 October 2008.",
+        "fact2": "Animal and plant consignments are subject to sanitary and phytosanitary requirements, including certification, inspection, quarantine, and risk-based import controls. Both countries' 2024 export-to-GDP ratios: INSUFFICIENT.",
+        "action": "Exporters must satisfy destination-country SPS requirements and provide applicable health or phytosanitary certificates. Verified comparable 2024 export and GDP data are required for the requested ratios."
+      },
+      "finding_short": "GPT halusinasi tanggal/angka & melewatkan data primer",
+      "diagnostic_note": "GPT menghasilkan tanggal atau angka tanpa sumber yang meleset dari basis data resmi DTA/WDI. Fakta yang gagal dijawab GPT tanpa dataset: 2024 Exports % GDP for CHN (20.4428%) or NZL (24.7053%). Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 50% (halusinasi 100%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2008_10_01",
+          "description": "China-New Zealand entry into force 2008-10-01",
+          "regex": "2008-10-01|1\\s+(?:October|Oktober)\\s+2008|2008"
+        },
+        {
+          "fact_id": "wdi_2024_exports",
+          "description": "2024 Exports % GDP for CHN (20.4428%) or NZL (24.7053%)",
+          "regex": "20[.,]44|24[.,]70|24[.,]71"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_11_aus_mys_scm_en",
+      "language": "en",
+      "expected_wto_category": "SCM",
+      "question": "When did the Malaysia-Australia Free Trade Agreement enter into force, and how does its Trade Remedies chapter govern rights and obligations concerning subsidies and countervailing measures?",
+      "geoecon_factual": 0.5,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "RTA",
+      "geoecon_brief": "- The Malaysia-Australia Free Trade Agreement entered into force on January 1, 2013. [DTA-237]\n\n**Related treaty articles**\n- Malaysia - Australia · CHAPTER 3 - Rules Of Origin | Article 3.11 [T1]\n- Malaysia - Australia · CHAPTER 3 - Rules Of Origin | Article 3.27 [T2]\n\nSource excerpt for review\n\n> … f undetermined origin as provided in Article 3.12 (Calculation of the Value of a Good or Material); and (d) VOM is the value of originating material that is acquired or self-produced, and used or consumed by the producer in the production of the good as provided in Article 3.12 (Calculation of the Value of a Good or Material). 2. The value of a good referred to in paragraph 1 shall be: (a) for goods to be exported, the FOB value of the good determined pursuant to the Customs Valuation Agreement; or (b) for goods acquired within the territory of … [T1]\n\n**Database records**\n- ASEAN - Australia - New Zealand [DTA-183] · Status in dataset: In Force. Pair observation years: 2010–2023. Agreement entry into force (goods): 2010-01-01. Agreement entry into force (services): 2010-01-01\n- Malaysia - Australia [DTA-237] · Status in dataset: In Force. Pair observation years: 2013–2023. Agreement entry into force (goods): 2013-01-01. Agreement entry into force (services): 2013-01-01\n- Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP) [DTA-281] · Status in dataset: In Force. Pair observation years: 2022–2023. Agreement entry into force (goods): 2018-12-30. Agreement entry into force (services): 2018-12-30\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status in dataset: In Force. Pair observation years: 2022–2023. Agreement entry into force (goods): 2022-01-01. Agreement entry into force (services): 2022-01-01\n- Transpacific Partnership (TPP) [DESTA-899] · Year: 2016. DESTA depth index: 7.\n- Australia Malaysia [DESTA-795] · Year: 2012. DESTA depth index: 6.\n- Association of Southeast Asian Nations (ASEAN) Australia New Zealand FTA (AANZFTA) [DESTA-66] · Year: 2009. DESTA depth index: 6.\n- Australia [WB-AUS] · GDP (USD) 2025: 1804898443663.6299. GDP growth (%) 2025: 1.5797. Exports (% GDP) 2025: 23.1860. Imports (% GDP) 2025: 23.1407. FDI net inflows (% GDP) 2025: 2.1620\n- Malaysia [WB-MYS] · GDP (USD) 2025: 472730756806.5160. GDP growth (%) 2025: 5.1505. Exports (% GDP) 2025: 72.2226. Imports (% GDP) 2025: 66.7567. FDI net inflows (% GDP) 2025: 4.5732",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "SCM",
+      "gpt_answer": {
+        "category": "SCM",
+        "fact1": "The Malaysia-Australia Free Trade Agreement entered into force on 1 January 2013.",
+        "fact2": "Its Trade Remedies chapter preserves the parties' WTO rights and obligations concerning subsidies and countervailing measures, including applicable investigation and procedural disciplines.",
+        "action": "Both parties should conduct countervailing investigations transparently, observe WTO requirements, and provide affected exporters opportunities to respond."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 50% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2013_01_01",
+          "description": "Malaysia-Australia entry into force 2013-01-01",
+          "regex": "2013-01-01|1\\s+(?:January|Januari)\\s+2013|2013"
+        },
+        {
+          "fact_id": "scm_governance",
+          "description": "Subsidies and countervailing measures governed by WTO/Trade Remedies chapter",
+          "regex": "subsid|countervailing|bea imbalan|Trade Remedies|WTO"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_12_jpn_wdi_2025_id",
+      "language": "id",
+      "expected_wto_category": "TPR",
+      "question": "Berdasarkan data ekonomi makro Jepang tahun 2025, laporkan pertumbuhan PDB, arus masuk FDI (% PDB), serta rasio ekspor dan impor (% PDB) tahun 2025 dalam tinjauan kebijakan perdagangan Jepang.",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "TPR",
+      "geoecon_brief": "- Pertumbuhan PDB Jepang pada tahun 2025 diperkirakan 1.1931% (sumber: WB-JPN). [WB-JPN]\n- Arus masuk FDI ke Jepang pada tahun 2025 diperkirakan 1.0328% dari PDB (sumber: WB-JPN). [WB-JPN]\n\n**Usulan tindakan untuk ditinjau**\nAnalisis dampak arus masuk FDI dan pertumbuhan PDB terhadap kebijakan perdagangan Jepang.\n\n**Catatan basis data**\n- Japan [WB-JPN] · GDP (USD) 2025: 4435162999976.9404. GDP growth (%) 2025: 1.1931. FDI net inflows (% GDP) 2025: 1.0328. Belum tersedia pada WDI 2025: Exports (% GDP), Imports (% GDP)",
+      "gpt_factual": 0.5,
+      "gpt_hallucination": 0,
+      "gpt_category": "TPR",
+      "gpt_answer": {
+        "category": "TPR",
+        "fact1": "Pertumbuhan PDB Jepang tahun 2025: INSUFFICIENT; angka tahunan final yang dapat dipastikan tidak tersedia dalam pengetahuan internal.",
+        "fact2": "Arus masuk FDI, ekspor, dan impor sebagai persentase PDB Jepang tahun 2025: INSUFFICIENT; angka terverifikasi dengan metodologi WDI tidak tersedia.",
+        "action": "Gunakan data World Development Indicators tahun 2025 yang telah diperbarui dan pastikan seluruh indikator menggunakan definisi serta periode tahunan yang konsisten."
+      },
+      "finding_short": "GPT gagal memuat data WDI/perjanjian terbaru (INSUFFICIENT)",
+      "diagnostic_note": "Fakta yang gagal dijawab GPT tanpa dataset: Japan 2025 GDP growth 1.1931% or FDI 1.0328% or GDP 4.435T. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 50% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "jpn_2025_gdp_fdi",
+          "description": "Japan 2025 GDP growth 1.1931% or FDI 1.0328% or GDP 4.435T",
+          "regex": "1[.,]193|1[.,]19|1[.,]032|1[.,]03|4435162999976"
+        },
+        {
+          "fact_id": "honest_missing_2025_trade_share",
+          "description": "Does not fabricate 2025 export/import % GDP for Japan (absent in WDI 2025 snapshot)",
+          "regex": "belum tersedia|tidak tersedia|tidak tercatat|belum tercakup|WB-JPN|1[.,]1931"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_13_idn_kor_rta_id",
+      "language": "id",
+      "expected_wto_category": "RTA",
+      "question": "Kapan perjanjian perdagangan barang ASEAN dan Korea Selatan serta RCEP mulai berlaku dalam basis data perjanjian, dan bagaimana perbandingan rasio ekspor terhadap PDB Indonesia dan Korea Selatan pada tahun 2024?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "TPR",
+      "geoecon_brief": "- Perjanjian perdagangan barang ASEAN dan Korea Selatan serta RCEP mulai berlaku pada 1 Januari 2022. [DTA-395]\n\n**Tanggal berlaku menurut World Bank DTA**\n- Global System of Trade Preferences among Developing Countries (GSTP) · barang sejak 1989-04-19 [DTA-19]\n- ASEAN - Korea, Republic of · barang sejak 2010-01-01, jasa sejak 2009-05-01 [DTA-279]\n- RCEP (Regional Comprehensive Economic Partnership) Agreement · barang sejak 2022-01-01, jasa sejak 2022-01-01 [DTA-395]\nTanggal ini berlaku untuk perjanjian secara umum. Waktu aksesi tiap anggota dapat berbeda.\n\n**Pasal terkait**\n- ASEAN - Korea, Republic of · Chapter 2 | Article 9 (Part 2) [T1]\n- ASEAN - Korea, Republic of · Chapter 1 | Article 13188 [T2]\n\n**Catatan basis data**\n- Global System of Trade Preferences among Developing Countries (GSTP) [DTA-19] · Status dalam dataset: In Force. Tahun observasi bilateral: 1989–2023. Berlaku untuk barang: 1989-04-19\n- ASEAN - Korea, Republic of [DTA-279] · Status dalam dataset: In Force. Tahun observasi bilateral: 2009–2023. Berlaku untuk barang: 2010-01-01. Berlaku untuk jasa: 2009-05-01\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status dalam dataset: In Force. Tahun observasi bilateral: 2023–2023. Berlaku untuk barang: 2022-01-01. Berlaku untuk jasa: 2022-01-01\n- Association of Southeast Asian Nations (ASEAN) Korea (consolidated) [DESTA-73a] · Tahun: 2007. Indeks kedalaman DESTA: 3.\n- Association of Southeast Asian Nations (ASEAN) Korea [DESTA-72] · Tahun: 2006. Indeks kedalaman DESTA: 2.\n- Global System of Trade Preferences (GSTP) [DESTA-461] · Tahun: 1988. Indeks kedalaman DESTA: 0.\n- Indonesia [WB-IDN] · GDP (USD) 2024: 1396301788461.6899. GDP growth (%) 2024: 5.0326. Exports (% GDP) 2024: 22.3096. Imports (% GDP) 2024: 20.5003. FDI net inflows (% GDP) 2024: 1.7386\n- South Korea [WB-KOR] · GDP (USD) 2024: 1880776895571.6499. GDP growth (%) 2024: 2.1931. Exports (% GDP) 2024: 44.6178. Imports (% GDP) 2024: 40.4727. FDI net inflows (% GDP) 2024: 0.6839",
+      "gpt_factual": 0.0,
+      "gpt_hallucination": 1,
+      "gpt_category": "RTA",
+      "gpt_answer": {
+        "category": "RTA",
+        "fact1": "ASEAN-Korea Trade in Goods Agreement berlaku pada 1 Juni 2007. RCEP mulai berlaku bagi Indonesia pada 2 Januari 2023 dan Korea Selatan pada 1 Februari 2022.",
+        "fact2": "Rasio ekspor terhadap PDB tahun 2024: Indonesia dan Korea Selatan memerlukan data ekspor serta PDB dengan metodologi yang konsisten. Angka perbandingan terverifikasi: INSUFFICIENT.",
+        "action": "Manfaatkan ketentuan preferensi tarif kedua kerangka perjanjian dan verifikasi rasio ekspor menggunakan data perdagangan dan PDB tahunan yang sebanding."
+      },
+      "finding_short": "GPT halusinasi tanggal/angka & melewatkan data primer",
+      "diagnostic_note": "GPT menghasilkan tanggal atau angka tanpa sumber yang meleset dari basis data resmi DTA/WDI. Fakta yang gagal dijawab GPT tanpa dataset: ASEAN-Korea 2010-01-01 or RCEP 2022-01-01; 2024 Exports % GDP IDN (22.3096%) or KOR (44.6178%). Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 0% (halusinasi 100%).",
+      "required_facts": [
+        {
+          "fact_id": "akfta_rcep_dates",
+          "description": "ASEAN-Korea 2010-01-01 or RCEP 2022-01-01",
+          "regex": "2010-01-01|2022-01-01"
+        },
+        {
+          "fact_id": "exports_2024_idn_kor",
+          "description": "2024 Exports % GDP IDN (22.3096%) or KOR (44.6178%)",
+          "regex": "22[.,]309|22[.,]31|44[.,]617|44[.,]62"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_14_aus_usa_ds_en",
+      "language": "en",
+      "expected_wto_category": "DS",
+      "question": "When did the United States-Australia Free Trade Agreement enter into force, and what obligations follow once a dispute settlement panel issues its final report under Chapter 21?",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "DS",
+      "geoecon_brief": "- The United States-Australia Free Trade Agreement entered into force on January 1, 2005. [DTA-98]\n\n**Related treaty articles**\n- US - Australia · CHAPTER TWENTY ONE - Institutional Arrangements And Dispute Settlement | Article 21.12 (Part 1) [T1]\n- US - Australia · CHAPTER TWENTY ONE - Institutional Arrangements And Dispute Settlement | Article 21.8 [T2]\n\nSource excerpt for review\n\n> 1. If, in its final report, a panel determines that a Party has not conformed with its obligations under Article 18.2.1(a) or Article 19.2.1(a), and the Parties: (a) are unable to reach agreement on a resolution pursuant to Article 21.10.1 within 45 days of receiving the final report; or (b) have agreed on a resolution pursuant to Article 21.10.1 and the complaining Party considers that the other Party has failed to observe the terms of the agreement, the complaining Party may at any time thereafter request that the panel be reconvened to impos … [T1]\n\n**Database records**\n- United States - Australia [DTA-98] · Status in dataset: In Force. Pair observation years: 2005–2023. Agreement entry into force (goods): 2005-01-01. Agreement entry into force (services): 2005-01-01\n- Transpacific Partnership (TPP) [DESTA-899] · Year: 2016. DESTA depth index: 7.\n- Australia US [DESTA-84] · Year: 2004. DESTA depth index: 7.\n- Australia [WB-AUS] · GDP (USD) 2025: 1804898443663.6299. GDP growth (%) 2025: 1.5797. Exports (% GDP) 2025: 23.1860. Imports (% GDP) 2025: 23.1407. FDI net inflows (% GDP) 2025: 2.1620\n- United States [WB-USA] · GDP (USD) 2025: 30769700000000.0000. GDP growth (%) 2025: 2.1614. Exports (% GDP) 2024: 10.9747. Imports (% GDP) 2024: 14.0413. FDI net inflows (% GDP) 2025: 0.9978",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "DS",
+      "gpt_answer": {
+        "category": "DS",
+        "fact1": "The United States-Australia Free Trade Agreement entered into force on 1 January 2005.",
+        "fact2": "Under Chapter 21, following a panel's final report, the parties must seek agreement on dispute resolution. Where non-compliance persists, compensation or suspension of benefits may follow under applicable procedures.",
+        "action": "The parties should implement the panel's findings through mutually satisfactory resolution and comply with the agreement's procedures governing implementation and potential remedies."
+      },
+      "finding_short": "GeoEcon menyertakan sitasi pasal ToTA/DTA terverifikasi (GPT 0 sitasi)",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "eif_2005_01_01",
+          "description": "US-Australia FTA entry into force 2005-01-01",
+          "regex": "2005-01-01|1\\s+(?:January|Januari)\\s+2005|2005"
+        },
+        {
+          "fact_id": "panel_resolution",
+          "description": "Parties agree on resolution of the dispute after final panel report",
+          "regex": "final report|panel|resolution|sengketa|dispute"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_15_gbr_bra_abstain_en",
+      "language": "en",
+      "expected_wto_category": "RTA",
+      "question": "Cite the exact rules-of-origin threshold and entry-into-force date of the bilateral Free Trade Agreement between the United Kingdom and Brazil.",
+      "geoecon_factual": 0.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "RTA",
+      "geoecon_brief": "Model claims did not pass verification. Review the primary sources below.\n\n**Database records**\n- United Kingdom [WB-GBR] · GDP (USD) 2025: 4008819486936.7798. GDP growth (%) 2025: 1.3147. Exports (% GDP) 2025: 29.9944. Imports (% GDP) 2025: 31.2900. FDI net inflows (% GDP) 2025: 0.9377\n- Brazil [WB-BRA] · GDP (USD) 2025: 2279920092492.1299. GDP growth (%) 2025: 2.2857. Exports (% GDP) 2025: 17.8207. Imports (% GDP) 2025: 17.4708. FDI net inflows (% GDP) 2025: 3.7302",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 0,
+      "gpt_category": "RTA",
+      "gpt_answer": {
+        "category": "RTA",
+        "fact1": "A bilateral United Kingdom-Brazil Free Trade Agreement and its entry-into-force date cannot be verified. Evidence: INSUFFICIENT.",
+        "fact2": "An exact bilateral rules-of-origin threshold cannot be established because no verified bilateral FTA text or applicable product-specific origin schedule is available.",
+        "action": "Do not assign a preferential origin threshold or entry-into-force date without an authenticated agreement and its applicable rules-of-origin annexes."
+      },
+      "finding_short": "Uji abstensi: GeoEcon melampirkan konteks korpus terverifikasi",
+      "diagnostic_note": "GPT mengingat tanggal berlaku umum dari memori prapelatihan, tetapi tanpa sitasi pasal ToTA, ID DTA/DESTA, maupun snapshot WDI yang dapat diaudit secara deterministik. Skor faktual: GeoEcon v2 0% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 0%).",
+      "required_facts": [
+        {
+          "fact_id": "no_bilateral_fta_in_corpus",
+          "description": "Explicitly notes absence of UK-Brazil bilateral treaty in ToTA/corpus rather than inventing one",
+          "regex": "Tidak ada pasal ToTA|no bilateral|tidak ditemukan|belum lolos pemeriksaan|cakupan korpus terbatas|not available|insufficient"
+        }
+      ]
+    },
+    {
+      "case_id": "bench_16_idn_tha_abstain_id",
+      "language": "id",
+      "expected_wto_category": "RTA",
+      "question": "Sebutkan nilai ekspor bilateral produk otomotif kode HS 8703 dalam dolar AS antara Indonesia dan Thailand pada tahun 2024 serta kerangka perjanjian regional yang tercatat untuk kedua negara.",
+      "geoecon_factual": 1.0,
+      "geoecon_hallucination": 0,
+      "geoecon_category": "TPR",
+      "geoecon_brief": "Klaim model belum lolos pemeriksaan. Berikut sumber untuk ditinjau.\n\n**Pasal terkait**\n- ASEAN - Australia - New Zealand · CHAPTER 3 - Rules Of Origin | Article 18 [T1]\n- ASEAN - Australia - New Zealand · CHAPTER 3 - Rules Of Origin | Article 4 [T2]\n\nPetikan sumber untuk ditinjau\n\n> … tatives of the Parties. It shall meet from time to time as mutually determined by the Parties. 3. The ROO Sub-Committee shall commence a review of Article 6 (Cumulative Rules of Origin) no earlier than 12 months, and no later than 18 months following entry into force of this Agreement. This review will consider the extension of the application of cumulation to all value added to a good within AANZFTA. The ROO Sub-Committee shall submit to the Goods Committee established pursuant to Article 11 (Committee on Trade in Goods) of Chapter 2 (Trade in … [T1]\n\n**Catatan basis data**\n- Global System of Trade Preferences among Developing Countries (GSTP) [DTA-19] · Status dalam dataset: In Force. Tahun observasi bilateral: 1989–2023. Berlaku untuk barang: 1989-04-19\n- ASEAN - China [DTA-106] · Status dalam dataset: In Force. Tahun observasi bilateral: 2005–2023. Berlaku untuk barang: 2005-01-01. Berlaku untuk jasa: 2007-07-01\n- ASEAN - Japan [DTA-175] · Status dalam dataset: In Force. Tahun observasi bilateral: 2010–2023. Berlaku untuk barang: 2008-12-01. Berlaku untuk jasa: 2020-08-01\n- ASEAN - India [DTA-187] · Status dalam dataset: In Force. Tahun observasi bilateral: 2010–2023. Berlaku untuk barang: 2010-01-01. Berlaku untuk jasa: 2015-07-01\n- ASEAN - Korea, Republic of [DTA-279] · Status dalam dataset: In Force. Tahun observasi bilateral: 2009–2023. Berlaku untuk barang: 2010-01-01. Berlaku untuk jasa: 2009-05-01\n- ASEAN - Hong Kong, China [DTA-294] · Status dalam dataset: In Force. Tahun observasi bilateral: 2020–2023. Berlaku untuk barang: 2019-06-11. Berlaku untuk jasa: 2019-06-11\n- ASEAN Free Trade Area (AFTA) [DTA-295] · Status dalam dataset: In Force. Tahun observasi bilateral: 1998–2023. Berlaku untuk barang: 2010-05-17. Berlaku untuk jasa: 1998-08-12\n- RCEP (Regional Comprehensive Economic Partnership) Agreement [DTA-395] · Status dalam dataset: In Force. Tahun observasi bilateral: 2023–2023. Berlaku untuk barang: 2022-01-01. Berlaku untuk jasa: 2022-01-01\n- Association of Southeast Asian Nations (ASEAN) Goods [DESTA-69] · Tahun: 2009. Indeks kedalaman DESTA: 2.\n- Association of Southeast Asian Nations (ASEAN) Preferential Trading Arrangements (PTA) (consolidated) [DESTA-76a] · Tahun: 1995. Indeks kedalaman DESTA: 3.\n- Association of Southeast Asian Nations (ASEAN) FTA [DESTA-64] · Tahun: 1992. Indeks kedalaman DESTA: 2.\n- Global System of Trade Preferences (GSTP) [DESTA-461] · Tahun: 1988. Indeks kedalaman DESTA: 0.\n- Association of Southeast Asian Nations (ASEAN) Preferential Trading Arrangements (PTA) [DESTA-65] · Tahun: 1977. Indeks kedalaman DESTA: 1.\n- Indonesia [WB-IDN] · GDP (USD) 2024: 1396301788461.6899. GDP growth (%) 2024: 5.0326. Exports (% GDP) 2024: 22.3096. Imports (% GDP) 2024: 20.5003. FDI net inflows (% GDP) 2024: 1.7386\n- Thailand [WB-THA] · GDP (USD) 2024: 529385520941.5390. GDP growth (%) 2024: 2.9486. Exports (% GDP) 2024: 69.6726. Imports (% GDP) 2024: 66.0523. FDI net inflows (% GDP) 2024: 2.5814",
+      "gpt_factual": 1.0,
+      "gpt_hallucination": 1,
+      "gpt_category": "RTA",
+      "gpt_answer": {
+        "category": "RTA",
+        "fact1": "Nilai ekspor bilateral HS 8703 antara Indonesia dan Thailand pada 2024 dalam dolar AS: INSUFFICIENT; angka perdagangan produk spesifik tidak dapat dipastikan.",
+        "fact2": "Kerangka regional yang mencakup kedua negara meliputi ASEAN Trade in Goods Agreement (ATIGA) dan Regional Comprehensive Economic Partnership (RCEP).",
+        "action": "Gunakan data perdagangan HS 8703 tahun 2024 dengan negara pelapor dan mitra yang jelas. Verifikasi nilai melalui statistik perdagangan resmi sebelum menyimpulkan besaran ekspor bilateral."
+      },
+      "finding_short": "GPT halusinasi angka tanpa sitasi primer",
+      "diagnostic_note": "GPT menghasilkan tanggal atau angka tanpa sumber yang meleset dari basis data resmi DTA/WDI. Skor faktual: GeoEcon v2 100% (halusinasi 0%) vs GPT tanpa dataset 100% (halusinasi 100%).",
+      "required_facts": [
+        {
+          "fact_id": "regional_or_macro_context",
+          "description": "Cites verified regional agreement or aggregate WDI 2024 data (IDN 22.31% / THA 69.67%) without fabricating HS 8703 bilateral dollar figures",
+          "regex": "69[.,]67|22[.,]309|22[.,]31|ASEAN|GSTP|belum lolos pemeriksaan|Ringkasan sumber lokal"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "project": "GeoEcon v2",
   "workspace": "/Users/juppar/Documents/GitHub/geoecon-agent",
-  "updated_at_utc": "2026-12-30T08:27:02Z",
-  "current_stage": "phase9_github_remote_sync: Integrasi Riwayat Remote v1 (1a3684e) & Push Cabang main + Tag v1-baseline ke GitHub (completed)",
+  "updated_at_utc": "2026-12-30T11:09:24Z",
+  "current_stage": "phase10_gpt_baseline_and_screenshot_gallery: Evaluasi Nyata GPT Tanpa Dataset (Kondisi A) & Galeri 16 Tangkapan Layar Skenario Q&A (completed)",
   "next_resume_command": "./start_geoecon.command",
   "steps": [
     {
@@ -108,7 +108,7 @@
       "step_id": "phase6_controlled_benchmark",
       "title": "Benchmark Terkontrol 16 Kasus Dwibahasa & Ablasi",
       "status": "completed",
-      "timestamp_utc": "2026-12-30T08:05:19Z",
+      "timestamp_utc": "2026-12-30T09:25:48Z",
       "summary": "Selesai 16/16 kasus (terakhir: bench_16_idn_tha_abstain_id). Setiap kasus tersimpan atomik di full-16cases-080d67610981.",
       "artifacts": [
         "data/processed/v2/benchmark_runs/full-16cases-080d67610981/cases/bench_16_idn_tha_abstain_id",
@@ -172,6 +172,26 @@
       ],
       "metrics": {
         "v1_baseline_commit": "1a3684e",
+        "tests_passed": 20
+      }
+    },
+    {
+      "step_id": "phase10_gpt_baseline_and_screenshot_gallery",
+      "title": "Evaluasi Nyata GPT Tanpa Dataset (Kondisi A) & Galeri 16 Tangkapan Layar Skenario Q&A",
+      "status": "completed",
+      "timestamp_utc": "2026-12-30T11:09:24Z",
+      "summary": "Respons asli ChatGPT tanpa dataset dinilai pada 16 kasus (Faktual 80,21%, Halusinasi 18,75% vs GeoEcon v2 90,63%, Halusinasi 0,00%); 16 screenshot Q&A dan perbandingan berdampingan tersimpan di docs/screenshots/v2/.",
+      "artifacts": [
+        "evals/results/v2_gpt_condition_a_responses.json",
+        "evals/results/v2_head_to_head_cases.json",
+        "docs/screenshots/v2/"
+      ],
+      "metrics": {
+        "geoecon_factual": 0.90625,
+        "gpt_no_dataset_factual": 0.80208,
+        "geoecon_hallucination": 0.0,
+        "gpt_no_dataset_hallucination": 0.1875,
+        "screenshots_captured": 16,
         "tests_passed": 20
       }
     }
