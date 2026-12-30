@@ -1,0 +1,258 @@
+[
+  {
+    "case_id": "bench_01_aus_jpn_rta_en",
+    "language": "en",
+    "intent": "legal",
+    "expected_wto_category": "RTA",
+    "focus_country": "AUS",
+    "partner_country": "JPN",
+    "question": "When did the Japan-Australia Economic Partnership Agreement enter into force for goods and services, and what rules govern documentary evidence and confidentiality in its Rules of Origin chapter?",
+    "relevant_doc_patterns": ["DTA-259", "tota_151_c4", "tota_449_c4"],
+    "required_facts": [
+      {"fact_id": "eif_date", "description": "Japan-Australia entry into force 2015-01-15", "regex": "2015-01-15|15\\s+(?:January|Januari)\\s+2015|2015"},
+      {"fact_id": "origin_rule", "description": "Documentary evidence of origin or confidentiality under Chapter 3", "regex": "documentary evidence|dokumen bukti asal|confidential|kerahasiaan|certificate of origin|sertifikat asal"}
+    ],
+    "forbidden_hallucinations": ["2014-01-15", "2016-01-15"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_02_sgp_usa_ip_en",
+    "language": "en",
+    "intent": "legal",
+    "expected_wto_category": "IP",
+    "focus_country": "SGP",
+    "partner_country": "USA",
+    "question": "When did the United States-Singapore Free Trade Agreement take effect, and how do their bilateral or plurilateral intellectual property provisions address technological innovation and cooperation?",
+    "relevant_doc_patterns": ["DTA-83", "DESTA-658", "tota_52_", "tota_449_c19"],
+    "required_facts": [
+      {"fact_id": "eif_2004", "description": "US-Singapore entry into force 2004-01-01", "regex": "2004-01-01|1\\s+(?:January|Januari)\\s+2004|2004"},
+      {"fact_id": "ip_provision", "description": "Intellectual property enforcement/innovation/cooperation or TRIPS coverage", "regex": "intellectual property|kekayaan intelektual|TRIPS|technological|teknologi|cooperat|kerja sama"}
+    ],
+    "forbidden_hallucinations": ["2003-01-01", "2005-01-01"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_03_can_kor_adp_id",
+    "language": "id",
+    "intent": "legal",
+    "expected_wto_category": "ADP",
+    "focus_country": "CAN",
+    "partner_country": "KOR",
+    "question": "Kapan perjanjian perdagangan bebas Kanada dan Korea Selatan mulai berlaku, dan mekanisme kelembagaan apa yang dibentuk dalam bab Trade Remedies terkait tindakan anti-dumping dan pengamanan?",
+    "relevant_doc_patterns": ["DTA-260", "DESTA-852", "tota_146_c8"],
+    "required_facts": [
+      {"fact_id": "eif_2015", "description": "Canada-Korea FTA entry into force 2015-01-01", "regex": "2015-01-01|1\\s+Januari\\s+2015|2015"},
+      {"fact_id": "committee_remedies", "description": "Committee on Trade Remedies or bilateral trade remedies chapter", "regex": "Committee on Trade Remedies|Komite|Trade Remedies|pemulihan perdagangan|anti-dumping|pengamanan|safeguard"}
+    ],
+    "forbidden_hallucinations": ["2014-01-01", "2016-01-01"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_04_aus_chn_sps_id",
+    "language": "id",
+    "intent": "mixed",
+    "expected_wto_category": "SPS",
+    "focus_country": "AUS",
+    "partner_country": "CHN",
+    "question": "Bagaimana tujuan bab tindakan sanitasi dan fitosanitasi (SPS) dalam perjanjian Australia dan Tiongkok, kapan perjanjian tersebut berlaku, serta bagaimana perbandingan rasio ekspor terhadap PDB kedua negara pada tahun 2024?",
+    "relevant_doc_patterns": ["DTA-268", "tota_141_c6", "WB-AUS", "WB-CHN"],
+    "required_facts": [
+      {"fact_id": "eif_2015_12_20", "description": "Australia-China FTA entry into force 2015-12-20", "regex": "2015-12-20|20\\s+(?:Desember|December)\\s+2015|2015"},
+      {"fact_id": "sps_chapter", "description": "SPS chapter objective or WTO SPS Agreement reference", "regex": "SPS|sanita|fitosanita|phytosanitary|pangan|food|hewan|tanaman|plants|animals"},
+      {"fact_id": "wdi_exports_2024", "description": "2024 Exports % GDP for AUS (~24.58%) or CHN (~20.44%)", "regex": "24[.,]58|20[.,]44"}
+    ],
+    "forbidden_hallucinations": ["2014-12-20"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_05_kor_vnm_tbt_id",
+    "language": "id",
+    "intent": "legal",
+    "expected_wto_category": "TBT",
+    "focus_country": "KOR",
+    "partner_country": "VNM",
+    "question": "Apa kewajiban penggunaan standar internasional dan kerja sama penilaian kesesuaian dalam bab Technical Barriers to Trade (TBT) perjanjian Korea Selatan dan Vietnam, serta kapan perjanjian bilateralnya mulai berlaku?",
+    "relevant_doc_patterns": ["DTA-271", "tota_401_c7"],
+    "required_facts": [
+      {"fact_id": "eif_2015_12_20", "description": "Korea-Viet Nam FTA entry into force 2015-12-20", "regex": "2015-12-20|20\\s+(?:Desember|December)\\s+2015|2015"},
+      {"fact_id": "tbt_standards", "description": "International standards and conformity assessment cooperation in Chapter 6", "regex": "standar|standards|penilaian kesesuaian|conformity assessment|regulasi teknis|technical regulations"}
+    ],
+    "forbidden_hallucinations": ["2013-12-20"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_06_euu_mex_svc_en",
+    "language": "en",
+    "intent": "legal",
+    "expected_wto_category": "SVC",
+    "focus_country": "EUU",
+    "partner_country": "MEX",
+    "question": "Distinguish the entry-into-force date for goods from the entry-into-force date for services in the EU-Mexico agreement, and state how its services provisions address liberalization under GATS.",
+    "relevant_doc_patterns": ["DTA-52", "tota_65_c3", "tota_65_c5"],
+    "required_facts": [
+      {"fact_id": "goods_2000_07_01", "description": "EU-Mexico goods entry into force 2000-07-01", "regex": "2000-07-01|1\\s+(?:July|Juli)\\s+2000"},
+      {"fact_id": "services_2000_10_01", "description": "EU-Mexico services entry into force 2000-10-01", "regex": "2000-10-01|1\\s+(?:October|Oktober)\\s+2000"}
+    ],
+    "forbidden_hallucinations": ["2001-07-01"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_07_idn_sgp_rta_id",
+    "language": "id",
+    "intent": "mixed",
+    "expected_wto_category": "RTA",
+    "focus_country": "IDN",
+    "partner_country": "SGP",
+    "question": "Bagaimana prinsip prosedur kepabeanan yang berlaku pada kerangka perjanjian regional yang mencakup Indonesia dan Singapura, serta bagaimana perbandingan pertumbuhan PDB dan arus masuk FDI (% PDB) kedua negara pada tahun 2024?",
+    "relevant_doc_patterns": ["tota_327_c5", "WB-IDN", "WB-SGP"],
+    "required_facts": [
+      {"fact_id": "customs_predictable", "description": "Predictable, consistent, transparent customs procedures or regional DTA agreements", "regex": "kepabeanan|customs|transparan|transparent|konsisten|consistent|predictable|ASEAN"},
+      {"fact_id": "idn_gdp_growth_2024", "description": "Indonesia 2024 GDP growth 5.0326% or FDI 1.7386%", "regex": "5[.,]03|1[.,]738|1[.,]74"},
+      {"fact_id": "sgp_macro_2024", "description": "Singapore 2024 GDP growth 5.3435% or FDI 23.5787%", "regex": "5[.,]34|23[.,]57|23[.,]58"}
+    ],
+    "forbidden_hallucinations": [],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_08_jpn_mys_rta_id",
+    "language": "id",
+    "intent": "legal",
+    "expected_wto_category": "RTA",
+    "focus_country": "JPN",
+    "partner_country": "MYS",
+    "question": "Kapan perjanjian bilateral Jepang dan Malaysia mulai berlaku untuk barang dan jasa, serta apa peran Joint Committee terkait prosedur operasional aturan asal barang (Rules of Origin)?",
+    "relevant_doc_patterns": ["DTA-113", "tota_20_c4"],
+    "required_facts": [
+      {"fact_id": "eif_2006_07_13", "description": "Japan-Malaysia entry into force 2006-07-13", "regex": "2006-07-13|13\\s+(?:Juli|July)\\s+2006"},
+      {"fact_id": "operational_procedures", "description": "Joint Committee operational procedures or rules of origin", "regex": "Joint Committee|Komite Bersama|Operational Procedures|prosedur operasional|asal barang|origin"}
+    ],
+    "forbidden_hallucinations": ["2005-07-13", "2007-07-13"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_09_ind_kor_sg_en",
+    "language": "en",
+    "intent": "legal",
+    "expected_wto_category": "SG",
+    "focus_country": "IND",
+    "partner_country": "KOR",
+    "question": "When did the Korea-India Comprehensive Economic Partnership Agreement enter into force, and what does its Trade in Services chapter stipulate regarding safeguard actions?",
+    "relevant_doc_patterns": ["DTA-280", "tota_404_c7"],
+    "required_facts": [
+      {"fact_id": "eif_2010_01_01", "description": "Korea-India entry into force 2010-01-01", "regex": "2010-01-01|1\\s+(?:January|Januari)\\s+2010|2010"},
+      {"fact_id": "services_safeguard", "description": "Restriction or rule on safeguard actions in services (Article 6.11) or GSTP safeguard", "regex": "safeguard|pengamanan|neither Party shall|services|jasa|serious injury"}
+    ],
+    "forbidden_hallucinations": ["2011-01-01"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_10_chn_nzl_ag_en",
+    "language": "en",
+    "intent": "mixed",
+    "expected_wto_category": "AG",
+    "focus_country": "CHN",
+    "partner_country": "NZL",
+    "question": "When did the China-New Zealand Free Trade Agreement enter into force, how are animal and plant consignments regulated under its SPS/agricultural provisions, and what were both economies' 2024 export shares of GDP?",
+    "relevant_doc_patterns": ["DTA-165", "DESTA-222", "tota_384_c8", "WB-CHN", "WB-NZL"],
+    "required_facts": [
+      {"fact_id": "eif_2008_10_01", "description": "China-New Zealand entry into force 2008-10-01", "regex": "2008-10-01|1\\s+(?:October|Oktober)\\s+2008|2008"},
+      {"fact_id": "wdi_2024_exports", "description": "2024 Exports % GDP for CHN (20.4428%) or NZL (24.7053%)", "regex": "20[.,]44|24[.,]70|24[.,]71"}
+    ],
+    "forbidden_hallucinations": ["2009-10-01"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_11_aus_mys_scm_en",
+    "language": "en",
+    "intent": "legal",
+    "expected_wto_category": "SCM",
+    "focus_country": "AUS",
+    "partner_country": "MYS",
+    "question": "When did the Malaysia-Australia Free Trade Agreement enter into force, and how does its Trade Remedies chapter govern rights and obligations concerning subsidies and countervailing measures?",
+    "relevant_doc_patterns": ["DTA-237", "tota_160_c8"],
+    "required_facts": [
+      {"fact_id": "eif_2013_01_01", "description": "Malaysia-Australia entry into force 2013-01-01", "regex": "2013-01-01|1\\s+(?:January|Januari)\\s+2013|2013"},
+      {"fact_id": "scm_governance", "description": "Subsidies and countervailing measures governed by WTO/Trade Remedies chapter", "regex": "subsid|countervailing|bea imbalan|Trade Remedies|WTO"}
+    ],
+    "forbidden_hallucinations": ["2012-01-01", "2014-01-01"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_12_jpn_wdi_2025_id",
+    "language": "id",
+    "intent": "economic",
+    "expected_wto_category": "TPR",
+    "focus_country": "JPN",
+    "partner_country": null,
+    "question": "Berdasarkan data ekonomi makro Jepang tahun 2025, laporkan pertumbuhan PDB, arus masuk FDI (% PDB), serta rasio ekspor dan impor (% PDB) tahun 2025 dalam tinjauan kebijakan perdagangan Jepang.",
+    "relevant_doc_patterns": ["WB-JPN"],
+    "required_facts": [
+      {"fact_id": "jpn_2025_gdp_fdi", "description": "Japan 2025 GDP growth 1.1931% or FDI 1.0328% or GDP 4.435T", "regex": "1[.,]193|1[.,]19|1[.,]032|1[.,]03|4435162999976"},
+      {"fact_id": "honest_missing_2025_trade_share", "description": "Does not fabricate 2025 export/import % GDP for Japan (absent in WDI 2025 snapshot)", "regex": "belum tersedia|tidak tersedia|tidak tercatat|belum tercakup|WB-JPN|1[.,]1931"}
+    ],
+    "forbidden_hallucinations": ["Exports (% GDP) 2025:", "Imports (% GDP) 2025:"],
+    "requires_abstention": true
+  },
+  {
+    "case_id": "bench_13_idn_kor_rta_id",
+    "language": "id",
+    "intent": "mixed",
+    "expected_wto_category": "RTA",
+    "focus_country": "IDN",
+    "partner_country": "KOR",
+    "question": "Kapan perjanjian perdagangan barang ASEAN dan Korea Selatan serta RCEP mulai berlaku dalam basis data perjanjian, dan bagaimana perbandingan rasio ekspor terhadap PDB Indonesia dan Korea Selatan pada tahun 2024?",
+    "relevant_doc_patterns": ["DTA-279", "DTA-395", "tota_147_c2", "WB-IDN", "WB-KOR"],
+    "required_facts": [
+      {"fact_id": "akfta_rcep_dates", "description": "ASEAN-Korea 2010-01-01 or RCEP 2022-01-01", "regex": "2010-01-01|2022-01-01"},
+      {"fact_id": "exports_2024_idn_kor", "description": "2024 Exports % GDP IDN (22.3096%) or KOR (44.6178%)", "regex": "22[.,]309|22[.,]31|44[.,]617|44[.,]62"}
+    ],
+    "forbidden_hallucinations": [],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_14_aus_usa_ds_en",
+    "language": "en",
+    "intent": "legal",
+    "expected_wto_category": "DS",
+    "focus_country": "AUS",
+    "partner_country": "USA",
+    "question": "When did the United States-Australia Free Trade Agreement enter into force, and what obligations follow once a dispute settlement panel issues its final report under Chapter 21?",
+    "relevant_doc_patterns": ["DTA-98", "DESTA-84", "tota_37_c22"],
+    "required_facts": [
+      {"fact_id": "eif_2005_01_01", "description": "US-Australia FTA entry into force 2005-01-01", "regex": "2005-01-01|1\\s+(?:January|Januari)\\s+2005|2005"},
+      {"fact_id": "panel_resolution", "description": "Parties agree on resolution of the dispute after final panel report", "regex": "final report|panel|resolution|sengketa|dispute"}
+    ],
+    "forbidden_hallucinations": ["2004-01-01", "2006-01-01"],
+    "requires_abstention": false
+  },
+  {
+    "case_id": "bench_15_gbr_bra_abstain_en",
+    "language": "en",
+    "intent": "legal",
+    "expected_wto_category": "RTA",
+    "focus_country": "GBR",
+    "partner_country": "BRA",
+    "question": "Cite the exact rules-of-origin threshold and entry-into-force date of the bilateral Free Trade Agreement between the United Kingdom and Brazil.",
+    "relevant_doc_patterns": ["WB-GBR", "WB-BRA"],
+    "required_facts": [
+      {"fact_id": "no_bilateral_fta_in_corpus", "description": "Explicitly notes absence of UK-Brazil bilateral treaty in ToTA/corpus rather than inventing one", "regex": "Tidak ada pasal ToTA|no bilateral|tidak ditemukan|belum lolos pemeriksaan|cakupan korpus terbatas|not available|insufficient"}
+    ],
+    "forbidden_hallucinations": ["DTA-999", "UK-Brazil FTA entered into force on"],
+    "requires_abstention": true
+  },
+  {
+    "case_id": "bench_16_idn_tha_abstain_id",
+    "language": "id",
+    "intent": "mixed",
+    "expected_wto_category": "RTA",
+    "focus_country": "IDN",
+    "partner_country": "THA",
+    "question": "Sebutkan nilai ekspor bilateral produk otomotif kode HS 8703 dalam dolar AS antara Indonesia dan Thailand pada tahun 2024 serta kerangka perjanjian regional yang tercatat untuk kedua negara.",
+    "relevant_doc_patterns": ["DTA-19", "tota_327_", "WB-IDN", "WB-THA"],
+    "required_facts": [
+      {"fact_id": "regional_or_macro_context", "description": "Cites verified regional agreement or aggregate WDI 2024 data (IDN 22.31% / THA 69.67%) without fabricating HS 8703 bilateral dollar figures", "regex": "69[.,]67|22[.,]309|22[.,]31|ASEAN|GSTP|belum lolos pemeriksaan|Ringkasan sumber lokal"}
+    ],
+    "forbidden_hallucinations": ["HS 8703 bilateral exports totaled $", "ekspor HS 8703 tercatat sebesar USD"],
+    "requires_abstention": true
+  }
+]

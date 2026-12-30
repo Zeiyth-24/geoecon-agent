@@ -1,0 +1,48 @@
+{
+  "colab_archive_status": "expired_ephemeral_runtime_reproduced_locally_from_pinned_revision",
+  "colab_reference_sha256": "59f69f913d978670e1ad14bf5b4d9bf69ecf6357a0ce8810660494dc2af64f2a",
+  "snapshots_verified": {
+    "IDN-20261229T140246837369Z.json": {
+      "expected_sha256": "76d307340aba9d720458bca9e7872434b7e9b5d3cee6bf8e005ee49771e3efe9",
+      "actual_sha256": "76d307340aba9d720458bca9e7872434b7e9b5d3cee6bf8e005ee49771e3efe9",
+      "exact_match": true
+    },
+    "JPN-20261229T140246838340Z.json": {
+      "expected_sha256": "80bfa3199d80e327925508ab3d2d0ff63c7a399ccaae0c6839f51dcbc12290b4",
+      "actual_sha256": "80bfa3199d80e327925508ab3d2d0ff63c7a399ccaae0c6839f51dcbc12290b4",
+      "exact_match": true
+    }
+  },
+  "components": {
+    "e5": {
+      "installed": true,
+      "colab_expected": {
+        "n": 320,
+        "roc_auc": 0.9951953125
+      },
+      "local_measured": {
+        "n": 320,
+        "roc_auc": 0.995195
+      },
+      "parity_verified": true
+    },
+    "rank": {
+      "installed": true,
+      "colab_expected": {
+        "n": 320,
+        "roc_auc": 0.99515625
+      },
+      "local_measured": {
+        "n": 320,
+        "roc_auc": 0.995156
+      },
+      "parity_verified": true
+    },
+    "nli": {
+      "installed": false
+    },
+    "intent": {
+      "installed": false
+    }
+  }
+}

@@ -1,0 +1,1036 @@
+{
+  "generated_at_utc": "2026-12-30T01:17:18.745450+00:00",
+  "provenance_hashes": {
+    "geoecon.duckdb": "d4f60010f7c5bc714e8eafc4dfbb2daa91ea21efed08308a3e03a844f0310fe1",
+    "rag_chunks.parquet": "b4a459d0abfdef2546037985e0abbac7195c7e9a97118c8dbac90df0aca29fb3",
+    "passages-v1.sqlite": "cad18755546b85f5faf04e84e10f4fe492e6219c36bff52ce52d46602f4edfd8",
+    "lora_train.jsonl": "a551f2de5fe767b1213de8a5e7a3528910d084d206517c5853a2237143d77b91",
+    "lora_val.jsonl": "7cf51a86ecbdae6362facfd4b534ff3c331b96cc8235b1070b03e321c259c944",
+    "lora_test.jsonl": "ea24797a18e4a27d63238a6736ac396635331f291ec197fea1a8dfc5c0eefb39"
+  },
+  "duckdb_tables": {
+    "desta_dyads": 20569,
+    "desta_indices": 692,
+    "desta_treaties": 1410,
+    "tota_treaties": 450,
+    "wb_dta_agreements": 400,
+    "wb_dta_bilateral": 294165,
+    "wb_dta_wto_plus_ac": 391,
+    "wb_dta_wto_x_ac": 391,
+    "wto_documents_meta": 16670
+  },
+  "agreement_dates_audit": {
+    "wb_dta": {
+      "total": 400,
+      "missing_both_eif": 1,
+      "future_goods_eif": 0,
+      "future_services_eif": 0,
+      "pre1945_eif": 0
+    },
+    "desta": {
+      "total": 1410,
+      "missing_year": 78,
+      "missing_eif_year": 360,
+      "invalid_year_outside_1945_2026": 0
+    },
+    "tota": {
+      "total": 450,
+      "missing_date_signed": 0,
+      "missing_date_into_force": 3
+    }
+  },
+  "parquet_vs_fts5_metadata": {
+    "parquet_by_source": [
+      {
+        "source": "tota",
+        "chunks": 42242,
+        "unique_chunk_ids": 42242,
+        "repeated_normalized_texts": 2222,
+        "null_years": 5092,
+        "outlier_years": 0
+      },
+      {
+        "source": "wto",
+        "chunks": 42092,
+        "unique_chunk_ids": 42092,
+        "repeated_normalized_texts": 46,
+        "null_years": 2290,
+        "outlier_years": 5
+      }
+    ],
+    "fts5_repaired_index": {
+      "total_chunks": 84334,
+      "future_years_gt_2026": 0,
+      "truncated_doc_G_slash_A": 0,
+      "tota_chunks_with_cross_references": 1932,
+      "tota_chunks_with_legal_exceptions": 2984
+    }
+  },
+  "wto_dual_symbol_prefix_review": {
+    "total_prefix_vs_primary_category_mismatches": 198,
+    "root_cause": "Joint WTO Trade Remedies notifications (e.g., G/ADP/Q1/* + G/SCM/Q1/*) and Dispute Settlement circulations carry two official WTO symbols on the cover page; single-label assignment matched DS or SCM ahead of ADP in WTO_CATEGORY_PATTERNS.",
+    "breakdown": [
+      {
+        "symbol_prefix": "G/ADP/Q1",
+        "assigned_category": "SCM",
+        "count": 144
+      },
+      {
+        "symbol_prefix": "G/ADP/N/",
+        "assigned_category": "SCM",
+        "count": 35
+      },
+      {
+        "symbol_prefix": "G/ADP/W/",
+        "assigned_category": "SCM",
+        "count": 6
+      },
+      {
+        "symbol_prefix": "G/SCM/D2",
+        "assigned_category": "DS",
+        "count": 3
+      },
+      {
+        "symbol_prefix": "G/ADP/M/",
+        "assigned_category": "SCM",
+        "count": 2
+      },
+      {
+        "symbol_prefix": "G/SCM/N/",
+        "assigned_category": "DS",
+        "count": 2
+      },
+      {
+        "symbol_prefix": "G/TBT/D/",
+        "assigned_category": "DS",
+        "count": 2
+      },
+      {
+        "symbol_prefix": "G/TBT/W/",
+        "assigned_category": "RTA",
+        "count": 1
+      },
+      {
+        "symbol_prefix": "G/ADP/D6",
+        "assigned_category": "DS",
+        "count": 1
+      },
+      {
+        "symbol_prefix": "G/SPS/GE",
+        "assigned_category": "TBT",
+        "count": 1
+      },
+      {
+        "symbol_prefix": "G/SPS/N/",
+        "assigned_category": "TBT",
+        "count": 1
+      }
+    ]
+  },
+  "lora_split_leakage_audit": {
+    "counts": {
+      "train": 5280,
+      "val": 660,
+      "test": 660
+    },
+    "exact_duplicates_within_split": {
+      "train": 3,
+      "val": 0,
+      "test": 0
+    },
+    "exact_leakage_across_splits": {
+      "val_in_train": 1,
+      "test_in_train": 1,
+      "test_in_val": 0
+    },
+    "near_duplicate_cosine_ge_0_80": {
+      "within_train": 232,
+      "val_vs_train": 43,
+      "test_vs_train": 52
+    },
+    "document_family_overlap": {
+      "train_val_shared_families": 32,
+      "train_test_shared_families": 46,
+      "val_test_shared_families": 11
+    },
+    "rag_corpus_id_overlap": {
+      "train": 5280,
+      "val": 660,
+      "test": 660
+    }
+  },
+  "country_mapping_audit": {
+    "AUS": {
+      "canonical_name": "Australia",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "BRA": {
+      "canonical_name": "Brazil",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "CAN": {
+      "canonical_name": "Canada",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "CHN": {
+      "canonical_name": "China",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "DEU": {
+      "canonical_name": "Germany",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "EUU": {
+      "canonical_name": "European Union",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "FRA": {
+      "canonical_name": "France",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "GBR": {
+      "canonical_name": "United Kingdom",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "IDN": {
+      "canonical_name": "Indonesia",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "IND": {
+      "canonical_name": "India",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "JPN": {
+      "canonical_name": "Japan",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "KOR": {
+      "canonical_name": "South Korea",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "MEX": {
+      "canonical_name": "Mexico",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "MYS": {
+      "canonical_name": "Malaysia",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "NZL": {
+      "canonical_name": "New Zealand",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "PHL": {
+      "canonical_name": "Philippines",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "SGP": {
+      "canonical_name": "Singapore",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "THA": {
+      "canonical_name": "Thailand",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "USA": {
+      "canonical_name": "United States",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    },
+    "VNM": {
+      "canonical_name": "Vietnam",
+      "in_dta_bilateral": true,
+      "in_desta_dyads": true,
+      "in_tota_parties": true,
+      "has_wdi_snapshot": true
+    }
+  },
+  "wdi_snapshots_coverage": {
+    "economies_covered": 20,
+    "economies_total": 20,
+    "per_economy": {
+      "AUS": {
+        "available": true,
+        "snapshot_file": "AUS-20261230T010822473146Z.json",
+        "sha256": "e7e3451eaf665a16b37806e4638c57a1f4243a02a60862e4e96b9cd33a918db0",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "BRA": {
+        "available": true,
+        "snapshot_file": "BRA-20261230T010852672885Z.json",
+        "sha256": "3d6bd82223da1ee74722f6866dc9410cda968ab4279b5dc7b6451330fd7ebec0",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "CAN": {
+        "available": true,
+        "snapshot_file": "CAN-20261230T010901318673Z.json",
+        "sha256": "1fea91e4caa05b9e2d5e2b94c269c6815a63685920f23d997642d7570bdf53eb",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "CHN": {
+        "available": true,
+        "snapshot_file": "CHN-20261230T010953258907Z.json",
+        "sha256": "7a3d6439d0fe0edd419db09ba8736740e9130d845989db572fd7bc9304c907d9",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "DEU": {
+        "available": true,
+        "snapshot_file": "DEU-20261230T010856357121Z.json",
+        "sha256": "4c9bd79d7029b7cfc13f8497afc3026313100e193a77d20c2f8bd5d65f006b58",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "EUU": {
+        "available": true,
+        "snapshot_file": "EUU-20261230T010954100801Z.json",
+        "sha256": "f3362da114bd77e652d92f9141d069c5b72754c60cb30eec667649a5cbdbaed0",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "FRA": {
+        "available": true,
+        "snapshot_file": "FRA-20261230T010903735331Z.json",
+        "sha256": "252fadb0ac804dcaf5094126f21d161a3936fb78b51746ce05a53f5877410e59",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "GBR": {
+        "available": true,
+        "snapshot_file": "GBR-20261230T010848015517Z.json",
+        "sha256": "a75ebbe40d1a59bb33dd75290afe7da87ba9730c45cf65b3a157050d7e90e1f9",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "IDN": {
+        "available": true,
+        "snapshot_file": "IDN-20261229T140246837369Z.json",
+        "sha256": "76d307340aba9d720458bca9e7872434b7e9b5d3cee6bf8e005ee49771e3efe9",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "IND": {
+        "available": true,
+        "snapshot_file": "IND-20261230T010758284857Z.json",
+        "sha256": "93904828679ba925afdd68415f95061a479133ecf183af4c8eaf2deea2435ed8",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "JPN": {
+        "available": true,
+        "snapshot_file": "JPN-20261229T140246838340Z.json",
+        "sha256": "80bfa3199d80e327925508ab3d2d0ff63c7a399ccaae0c6839f51dcbc12290b4",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 9,
+            "min_year": 2016,
+            "max_year": 2024
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 9,
+            "min_year": 2016,
+            "max_year": 2024
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": [
+          "NE.EXP.GNFS.ZS",
+          "NE.IMP.GNFS.ZS"
+        ]
+      },
+      "KOR": {
+        "available": true,
+        "snapshot_file": "KOR-20261230T010819324427Z.json",
+        "sha256": "80157c8abc4687a162393ff006619191748299626e2977e6e1a77a568f7c73c5",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "MEX": {
+        "available": true,
+        "snapshot_file": "MEX-20261230T010927055948Z.json",
+        "sha256": "95f8cf185950aaf3a6693eda79e9bbf6dbfb6ae606aca77bd8bcc1b95d54761b",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "MYS": {
+        "available": true,
+        "snapshot_file": "MYS-20261230T010816319760Z.json",
+        "sha256": "3a238319ee0f23bbc32f86a041c79d02d6dcc7a6921319485349184fc7b081b7",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "NZL": {
+        "available": true,
+        "snapshot_file": "NZL-20261230T010956872302Z.json",
+        "sha256": "d6835b5ca7359b755a8f6fc0fbc6ec770574a2a03e366d8f1bf868dfda8c7666",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2015,
+            "max_year": 2024
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2015,
+            "max_year": 2024
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": [
+          "NE.EXP.GNFS.ZS",
+          "NE.IMP.GNFS.ZS"
+        ]
+      },
+      "PHL": {
+        "available": true,
+        "snapshot_file": "PHL-20261230T010906842032Z.json",
+        "sha256": "67f6cf3d4850976fa33a74c5ae34b96613ea15c713acd9937764bb12a4fd0dd3",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "SGP": {
+        "available": true,
+        "snapshot_file": "SGP-20261230T010813000193Z.json",
+        "sha256": "562f618feb09883ab3aa5c958f7adc528c15b7e03d0afc9c2946398ac5c2d81a",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 1,
+            "min_year": 2025,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "THA": {
+        "available": true,
+        "snapshot_file": "THA-20261230T010954791890Z.json",
+        "sha256": "11922f7fbae7ce1763e4d0cf3689e015ae80ebe5ef947c2f9a020a4ffc023257",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      },
+      "USA": {
+        "available": true,
+        "snapshot_file": "USA-20261230T010703344704Z.json",
+        "sha256": "958b3373522bc0f0380987d6fb7b80a5247c8037a3876f48f8675bae1c987569",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2015,
+            "max_year": 2024
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2015,
+            "max_year": 2024
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": [
+          "NE.EXP.GNFS.ZS",
+          "NE.IMP.GNFS.ZS"
+        ]
+      },
+      "VNM": {
+        "available": true,
+        "snapshot_file": "VNM-20261230T010826407390Z.json",
+        "sha256": "e2d627edfa07e4a7a39366e9b6e3cd6abf46dabd72d2756db584b64582cd4dbf",
+        "indicators": {
+          "NY.GDP.MKTP.CD": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NY.GDP.MKTP.KD.ZG": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.EXP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "NE.IMP.GNFS.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "count": 10,
+            "min_year": 2016,
+            "max_year": 2025
+          }
+        },
+        "honestly_missing_2025": []
+      }
+    }
+  },
+  "bilateral_source_coverage_sample": {
+    "IDN-JPN": {
+      "dta_records": 3,
+      "desta_records": 2,
+      "tota_fulltext_hits": 5
+    },
+    "IDN-AUS": {
+      "dta_records": 3,
+      "desta_records": 1,
+      "tota_fulltext_hits": 5
+    },
+    "IDN-CHN": {
+      "dta_records": 2,
+      "desta_records": 2,
+      "tota_fulltext_hits": 5
+    },
+    "IDN-EUU": {
+      "dta_records": 0,
+      "desta_records": 0,
+      "tota_fulltext_hits": 0
+    },
+    "IDN-KOR": {
+      "dta_records": 3,
+      "desta_records": 3,
+      "tota_fulltext_hits": 5
+    },
+    "KOR-USA": {
+      "dta_records": 1,
+      "desta_records": 1,
+      "tota_fulltext_hits": 5
+    },
+    "AUS-JPN": {
+      "dta_records": 3,
+      "desta_records": 2,
+      "tota_fulltext_hits": 5
+    },
+    "AUS-CHN": {
+      "dta_records": 2,
+      "desta_records": 1,
+      "tota_fulltext_hits": 5
+    },
+    "SGP-USA": {
+      "dta_records": 1,
+      "desta_records": 2,
+      "tota_fulltext_hits": 5
+    },
+    "USA-CHN": {
+      "dta_records": 0,
+      "desta_records": 0,
+      "tota_fulltext_hits": 0
+    },
+    "GBR-BRA": {
+      "dta_records": 0,
+      "desta_records": 0,
+      "tota_fulltext_hits": 0
+    }
+  }
+}

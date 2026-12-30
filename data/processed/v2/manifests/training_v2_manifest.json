@@ -1,0 +1,182 @@
+{
+  "generated_at_utc": "2026-12-30T01:17:19.230310+00:00",
+  "seed": 42,
+  "holdout_wbids": [
+    52,
+    83,
+    98,
+    113,
+    139,
+    165,
+    175,
+    183,
+    211,
+    237,
+    259,
+    260,
+    268,
+    271,
+    279,
+    280,
+    281,
+    395
+  ],
+  "holdout_tota_docs": [
+    "141",
+    "146",
+    "147",
+    "151",
+    "159",
+    "160",
+    "20",
+    "327",
+    "37",
+    "384",
+    "401",
+    "404",
+    "449",
+    "450",
+    "52",
+    "65"
+  ],
+  "tasks": {
+    "intent": {
+      "train": {
+        "count": 288,
+        "label_distribution": {
+          "mixed": 96,
+          "economic": 96,
+          "legal": 96
+        },
+        "sha256": "aba38cc04986445c962bdc4c32282dae498a5f7ad7aa01f2b38236a6cd52afa0"
+      },
+      "val": {
+        "count": 72,
+        "label_distribution": {
+          "legal": 24,
+          "mixed": 24,
+          "economic": 24
+        },
+        "sha256": "5387e8f7982924dcd4e87afcd70d3ebb6aa37d8989625538f0f81d468fff4b99"
+      },
+      "test": {
+        "count": 72,
+        "label_distribution": {
+          "legal": 24,
+          "economic": 24,
+          "mixed": 24
+        },
+        "sha256": "b6e0670b626623cba1173b1e42f77c2da6ec0478bb98a4e4d91c82a2316ea909"
+      }
+    },
+    "rank": {
+      "train": {
+        "count": 2598,
+        "label_distribution": {
+          "0": 1299,
+          "1": 1299
+        },
+        "sha256": "ae2de6bd9a7b6c5c86c4d94c557560b781011a61db8be405fe3f6b948f6a5e24"
+      },
+      "val": {
+        "count": 328,
+        "label_distribution": {
+          "1": 164,
+          "0": 164
+        },
+        "sha256": "b440e3472ab7ca485042cee29e88273252073249a3624934ad5a2310d507a8d1"
+      },
+      "test": {
+        "count": 320,
+        "label_distribution": {
+          "1": 160,
+          "0": 160
+        },
+        "sha256": "211e015b53040ba89ace4dd18c355f2a4a673a290ad7d63c374b0f11bf410eba"
+      }
+    },
+    "nli": {
+      "train": {
+        "count": 3897,
+        "label_distribution": {
+          "neutral": 1299,
+          "entailment": 1299,
+          "contradiction": 1299
+        },
+        "sha256": "ae6abf3948f489ac82641b20159d962f3a90f70325ee18213967c5a4d3425bbe"
+      },
+      "val": {
+        "count": 492,
+        "label_distribution": {
+          "contradiction": 164,
+          "neutral": 164,
+          "entailment": 164
+        },
+        "sha256": "3e60015d7f5014dfcc34dfdc4f4206ad52c4adfa0828ff2be51cd3833537abb3"
+      },
+      "test": {
+        "count": 480,
+        "label_distribution": {
+          "entailment": 160,
+          "contradiction": 160,
+          "neutral": 160
+        },
+        "sha256": "e4eb5ebdbf60bc3a3d83a6910bbee961a54cc772a80f100384ac6a1bad4c2866"
+      }
+    },
+    "wto": {
+      "train": {
+        "count": 5229,
+        "label_distribution": {
+          "RTA": 470,
+          "ADP": 473,
+          "DS": 462,
+          "TBT": 490,
+          "SPS": 480,
+          "IP": 467,
+          "SVC": 481,
+          "SCM": 476,
+          "TPR": 473,
+          "AG": 477,
+          "SG": 480
+        },
+        "sha256": "91232d50e511ed9aa93e640d585c7e8dfae5f99cbb863f339788ecb354acdb91"
+      },
+      "val": {
+        "count": 660,
+        "label_distribution": {
+          "TPR": 48,
+          "SG": 60,
+          "DS": 64,
+          "SPS": 60,
+          "RTA": 59,
+          "IP": 71,
+          "SCM": 61,
+          "SVC": 57,
+          "ADP": 62,
+          "TBT": 55,
+          "AG": 63
+        },
+        "sha256": "2a9e5be72dbc33ff575e0da11b803fbd39f63439616e117cb853e51c4e56ee9e"
+      },
+      "test": {
+        "count": 706,
+        "label_distribution": {
+          "ADP": 65,
+          "TBT": 55,
+          "SG": 60,
+          "IP": 62,
+          "DS": 71,
+          "RTA": 71,
+          "SVC": 62,
+          "TPR": 77,
+          "AG": 60,
+          "SCM": 63,
+          "SPS": 60
+        },
+        "sha256": "3641c4935e9502b4905ec5b4349736836a2575b2ea013efc93cabc2979aafc80"
+      }
+    }
+  },
+  "wto_family_disjoint_verified": true
+}

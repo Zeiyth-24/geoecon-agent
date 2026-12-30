@@ -1,0 +1,57 @@
+{
+  "components": {
+    "MiniLM_reranker": {
+      "eval_split": "training_v2/rank/test.jsonl (320 treaty-disjoint pairs)",
+      "before": {
+        "n": 320,
+        "roc_auc": 0.97895,
+        "accuracy": 0.87813
+      },
+      "after": {
+        "n": 320,
+        "roc_auc": 0.98934,
+        "accuracy": 0.94063,
+        "promoted_to_rank_v2": true
+      },
+      "summary": "Held-out test ROC-AUC: 0.97895 -> 0.98934 (promoted=True)."
+    },
+    "WTO_family_disjoint_classifier": {
+      "eval_split": "training_v2/wto/{val,test}.jsonl (strictly 0 shared WTO symbol families)",
+      "before": {
+        "legacy_leaky_dev_macro_f1": 0.98201,
+        "colab_70word_val_macro_f1": 0.95745
+      },
+      "after": {
+        "family_disjoint_val_n": 660,
+        "family_disjoint_val_accuracy": 0.96061,
+        "family_disjoint_val_macro_f1": 0.96096,
+        "family_disjoint_test_n": 706,
+        "family_disjoint_test_accuracy": 0.94901,
+        "family_disjoint_test_macro_f1": 0.94794
+      },
+      "summary": "Verified WTO LinearSVC generalization after removing all 89 cross-split document-family leaks."
+    },
+    "mDeBERTa_NLI_verifier": {
+      "eval_split": "pending_checkpoint_download (558 MB)",
+      "before": {
+        "colab_dev_accuracy": 0.61667,
+        "colab_dev_macro_f1": 0.49547,
+        "neutral_recall": "0/160"
+      },
+      "after": {
+        "status": "fail_closed_guard_active_in_engine_until_nli_v2_trained"
+      },
+      "summary": "Engine blocks uncalibrated NLI auto-approval; run setup_geoecon_models.command + src.v2.model_improvements to complete nli-v2."
+    },
+    "XLM_RoBERTa_intent": {
+      "eval_split": "pending_checkpoint_download (1.12 GB)",
+      "before": {
+        "colab_synthetic_12_accuracy": 1.0
+      },
+      "after": {
+        "status": "bilingual_lexical_intent_router_active_until_intent_v2_trained"
+      },
+      "summary": "288/72/72 country-disjoint bilingual split and 20-tensor reconstruction pipeline ready."
+    }
+  }
+}

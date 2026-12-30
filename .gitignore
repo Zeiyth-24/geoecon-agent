@@ -13,3 +13,22 @@ data/processed/rag_chunks.parquet
 data/processed/*.sqlite
 data/processed/lora/
 .ipynb_checkpoints/
+
+# GeoEcon v2 - local model files, raw/processed datasets, and dataset-bearing notebooks
+/.venv-v2/
+/models/v2/
+/models/qwen25_3b_wto_lora/adapter/tokenizer.json
+/models/qwen25_3b_wto_lora/adapter/tokenizer_config.json
+/models/qwen25_3b_wto_lora/adapter/chat_template.jinja
+/data/processed/v2/*
+!/data/processed/v2/snapshots/
+/data/processed/v2/snapshots/*
+!/data/processed/v2/snapshots/*.json
+!/data/processed/v2/manifests/
+/data/processed/v2/manifests/*
+!/data/processed/v2/manifests/*.json
+/notebooks/GeoEcon-v2-Colab.ipynb
+*.joblib
+*.duckdb.wal
+*.zip
+.streamlit/secrets.toml
