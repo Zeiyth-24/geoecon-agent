@@ -102,12 +102,17 @@ class TestOffline(unittest.TestCase):
     def test_streamlit(self):
         from streamlit.testing.v1 import AppTest
         app=AppTest.from_file(str(corpus.ROOT/"app/geoecon_v2.py"),default_timeout=30).run()
-        app.radio[0].set_value("Bukti saja")
-        app.checkbox[0].set_value(False).run()
-        app.button[0].click().run()
+        app.button(key="starter_0").click().run()
+        app.radio(key="mode_radio").set_value("Bukti saja")
+        app.checkbox(key="extra_neural_cb").set_value(False).run()
+        app.button(key="geoecon_send_btn").click().run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
-        self.assertEqual(app.metric[0].value,"RTA")
+        self.assertEqual(app.session_state["report_v2"]["category"],"RTA")
+        app.button(key="nav_v2_eval").click().run()
+        self.assertFalse(app.exception)
+        app.button(key="nav_v2_diag").click().run()
+        self.assertFalse(app.exception)
 
 
 if __name__=="__main__":

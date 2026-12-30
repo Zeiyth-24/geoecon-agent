@@ -1,4 +1,4 @@
-"""Unified local GeoEcon research workspace, evidence explorer, WDI visualizer, and benchmark dashboard."""
+"""Unified local GeoEcon research workspace, evidence explorer, WDI visualizer, and GPT benchmark dashboard."""
 from __future__ import annotations
 
 import hashlib
@@ -17,17 +17,31 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.ui.theme import apply_geoecon_chart_layout, get_chart_palette, inject_global_styles
+from app.ui.theme import (
+    apply_geoecon_chart_layout,
+    get_chart_palette,
+    inject_global_styles,
+    render_brand_header_html,
+)
 from src.v2 import corpus, economy, neural
 from src.v2.__main__ import status
 from src.v2.engine import analyze
 from src.v2.local import CATEGORIES, peak_memory_mb, should_use_metal
 
+LOGO_PATH = ROOT / "assets" / "geoecon_logo.svg"
+
 st.set_page_config(
     page_title="GeoEcon | Ruang Riset Kebijakan Perdagangan",
-    page_icon=":material/public:",
+    page_icon=str(LOGO_PATH) if LOGO_PATH.is_file() else ":material/public:",
     layout="wide",
     initial_sidebar_state="expanded",
+)
+
+NAV_PAGES: tuple[tuple[str, str, str], ...] = (
+    ("research", "Asisten Riset", ":material/chat_bubble_outline:"),
+    ("explorer", "Penjelajah Bukti & Ekonomi", ":material/travel_explore:"),
+    ("eval", "Evaluasi & Benchmark", ":material/bar_chart:"),
+    ("diag", "Diagnostik Sistem", ":material/tune:"),
 )
 
 PRESET_QUESTIONS: dict[str, tuple[str, str | None, str | None]] = {
@@ -67,6 +81,13 @@ PRESET_QUESTIONS: dict[str, tuple[str, str | None, str | None]] = {
         "BRA",
     ),
 }
+
+STARTER_CARDS: tuple[tuple[str, str], ...] = (
+    ("Indonesia - Jepang: Asal barang IJEPA (RTA)", "1. Indonesia - Jepang: Ketentuan asal barang (RTA)"),
+    ("Uni Eropa - Meksiko: Barang vs jasa (Vs GPT)", "5. Uni Eropa - Meksiko: Tanggal berlaku barang vs jasa (SVC)"),
+    ("Australia - Tiongkok: SPS & ekspor 2024 (Vs GPT)", "3. Australia - Tiongkok: SPS & rasio ekspor 2024 (SPS)"),
+    ("Jepang 2025: Makro WDI & batas kosong (Vs GPT)", "6. Jepang 2025: Ekonomi makro WDI & batas data kosong (TPR)"),
+)
 
 SHOWCASE_CACHE_DIR = corpus.HOME / "showcase_cache"
 
@@ -113,6 +134,11 @@ def _showcase_cache_path(query_txt: str, focus_iso: str | None, partner_iso: str
     key_raw = json.dumps([query_txt.strip(), focus_iso, partner_iso, "local", True], ensure_ascii=False)
     digest = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()[:16]
     return SHOWCASE_CACHE_DIR / f"{digest}.json"
+
+
+def _truncate_label(text: str, max_len: int = 36) -> str:
+    clean = " ".join(text.strip().split())
+    return clean if len(clean) <= max_len else f"{clean[: max_len - 3].rstrip()}..."
 
 
 def _format_gpt_entry(entry: dict[str, Any]) -> str:
@@ -225,6 +251,14 @@ def _country_label(iso: str | None) -> str:
     return f"{economy.name(iso)} ({iso})"
 
 
+def _short_country_pair(focus_iso: str | None, partner_iso: str | None) -> str:
+    if focus_iso is None and partner_iso is None:
+        return "Negara: Otomatis"
+    left = economy.name(focus_iso) if focus_iso else "Auto"
+    right = economy.name(partner_iso) if partner_iso else "Auto"
+    return f"{left} ↔ {right}"
+
+
 def _format_markdown_export(report: dict[str, Any]) -> str:
     audit = report["audit"]
     supported_txt = f"{audit['supported']}/{audit['total']}" if audit["total"] else "Mode ekstraktif (tanpa klaim generatif)"
@@ -263,7 +297,7 @@ def _render_wdi_charts(selected_isos: list[str], key_prefix: str) -> None:
     if not available_isos:
         st.info(
             "Snapshot World Bank WDI belum tersedia untuk negara yang dipilih. "
-            "Jalankan `.venv/bin/python -m src.v2 refresh <ISO>` saat terhubung ke internet."
+            "Jalankan `.venv-v2/bin/python -m src.v2 refresh <ISO>` saat terhubung ke internet."
         )
         return
 
@@ -332,306 +366,438 @@ def _render_wdi_charts(selected_isos: list[str], key_prefix: str) -> None:
         st.caption("Nilai tahun 2025 yang belum dilaporkan di WDI (dibiarkan kosong tanpa interpolasi): " + " | ".join(missing_2025_notes))
 
 
-inject_global_styles()
-config = status()
-choices: list[str | None] = [None, *sorted(economy.NAMES, key=economy.name)]
+def _init_session_state() -> None:
+    st.session_state.setdefault("active_page", "research")
+    st.session_state.setdefault("query_input", "")
+    st.session_state.setdefault("focus_input", None)
+    st.session_state.setdefault("partner_input", None)
+    st.session_state.setdefault("mode_radio", "Analisis Qwen")
+    st.session_state.setdefault("extra_neural_cb", True)
+    st.session_state.setdefault("draft_preset_label", None)
+    st.session_state.setdefault("validation_msg", None)
+    st.session_state.setdefault("session_reports", [])
+    st.session_state.setdefault("active_report_idx", None)
 
-with st.sidebar:
+
+def _apply_preset_choice(preset_key: str) -> None:
+    q_txt, f_iso, p_iso = PRESET_QUESTIONS[preset_key]
+    st.session_state["query_input"] = q_txt
+    st.session_state["focus_input"] = f_iso
+    st.session_state["partner_input"] = p_iso
+    st.session_state["draft_preset_label"] = preset_key
+    st.session_state["validation_msg"] = None
+
+
+def _start_new_session_view() -> None:
+    st.session_state["active_page"] = "research"
+    st.session_state["active_report_idx"] = None
+    st.session_state["query_input"] = ""
+    st.session_state["focus_input"] = None
+    st.session_state["partner_input"] = None
+    st.session_state["draft_preset_label"] = None
+    st.session_state["validation_msg"] = None
+
+
+def _execute_query(query: str, focus: str | None, partner: str | None, mode_label: str, use_extra: bool) -> None:
+    if not query.strip():
+        st.session_state["validation_msg"] = "Masukkan pertanyaan kebijakan perdagangan sebelum menjalankan analisis."
+        return
+    st.session_state["validation_msg"] = None
+
+    with st.container(key="geoecon_reading_shell_status"):
+        with st.status("Menjalankan alur riset lokal 9-agen...", expanded=True) as box:
+            def _show_step(item: dict[str, Any]) -> None:
+                st.write(f"{item['stage']} ({item['backend']}) · {item['seconds']:.2f} dtk")
+
+            try:
+                computed: dict[str, Any] | None = None
+                cache_file = (
+                    _showcase_cache_path(query, focus, partner)
+                    if (mode_label == "Analisis Qwen" and use_extra)
+                    else None
+                )
+                if cache_file is not None and cache_file.is_file():
+                    cached_rep = _read_json_optional(cache_file)
+                    if cached_rep is not None:
+                        for trace_item in cached_rep.get("trace", []):
+                            _show_step(trace_item)
+                        computed = cached_rep
+                if computed is None:
+                    computed = analyze(
+                        query,
+                        focus,
+                        partner,
+                        mode="local" if mode_label == "Analisis Qwen" else "evidence",
+                        use_neural=use_extra,
+                        progress=_show_step,
+                    )
+                    if cache_file is not None:
+                        cache_file.parent.mkdir(parents=True, exist_ok=True)
+                        cache_file.write_text(json.dumps(computed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                box.update(label="Analisis selesai", state="complete", expanded=False)
+            except Exception as exc:
+                box.update(label="Analisis terhenti karena kendala input atau komponen", state="error", expanded=True)
+                st.error(f"Gagal memproses permintaan: {exc}")
+                return
+
+    history: list[dict[str, Any]] = list(st.session_state.get("session_reports", []))
+    history.append(computed)
+    st.session_state["session_reports"] = history
+    st.session_state["active_report_idx"] = len(history) - 1
+    st.session_state["report_v2"] = computed
+    st.session_state["draft_preset_label"] = None
+    st.rerun()
+
+
+def _render_composer(choices: list[str | None], *, is_followup: bool = False) -> None:
+    mode_label: str = st.session_state.get("mode_radio", "Analisis Qwen")
+    focus_val: str | None = st.session_state.get("focus_input")
+    partner_val: str | None = st.session_state.get("partner_input")
+
+    with st.container(key="geoecon_composer_shell"):
+        with st.container(border=True, key="geoecon_composer_box"):
+            query_val = st.text_area(
+                "Pertanyaan riset kebijakan perdagangan (Bahasa Indonesia atau Inggris)",
+                key="query_input",
+                max_chars=1800,
+                height=96 if not is_followup else 84,
+                placeholder="Tanyakan ketentuan asal barang, tanggal berlaku FTA, aturan SPS/TBT/ADP, atau perbandingan WDI...",
+                label_visibility="collapsed",
+            )
+
+            left_bar, right_bar = st.columns([4.1, 1.15], vertical_alignment="center")
+            with left_bar:
+                with st.container(horizontal=True, gap="small", wrap=True):
+                    with st.popover(
+                        _short_country_pair(focus_val, partner_val),
+                        icon=":material/public:",
+                        help="Atur negara fokus dan mitra dagang (kosongkan untuk deteksi otomatis)",
+                    ):
+                        st.selectbox(
+                            "Negara fokus",
+                            choices,
+                            format_func=_country_label,
+                            key="focus_input",
+                        )
+                        st.selectbox(
+                            "Mitra dagang",
+                            choices,
+                            format_func=_country_label,
+                            key="partner_input",
+                        )
+                        st.caption("Kosongkan pilihan jika ingin negara dideteksi otomatis dari teks pertanyaan.")
+
+                    with st.popover(
+                        mode_label,
+                        icon=":material/tune:",
+                        help="Pilih mode analisis penuh 9-agen Qwen atau ekstraksi bukti cepat",
+                    ):
+                        st.radio(
+                            "Mesin analisis",
+                            ["Analisis Qwen", "Bukti saja"],
+                            key="mode_radio",
+                            help="Analisis Qwen menjalankan seluruh 9 peran agen secara lokal; Bukti saja mengekstrak bukti terverifikasi tanpa generasi LLM.",
+                        )
+                        st.checkbox(
+                            "Gunakan model tambahan yang tersedia",
+                            key="extra_neural_cb",
+                        )
+                        st.caption("Model tambahan mencakup XLM-R intent-v2, E5, MiniLM rank-v2, dan mDeBERTa nli-v2.")
+
+                    with st.popover(
+                        "Skenario",
+                        icon=":material/bookmark_border:",
+                        help="Isi draf dari 7 skenario contoh (tidak langsung menjalankan analisis)",
+                    ):
+                        st.caption("Memilih skenario mengisi draf pertanyaan dan konteks negara.")
+                        for idx_p, preset_title in enumerate(PRESET_QUESTIONS):
+                            st.button(
+                                preset_title,
+                                key=f"preset_pop_{idx_p}",
+                                type="tertiary",
+                                width="stretch",
+                                on_click=_apply_preset_choice,
+                                args=(preset_title,),
+                            )
+
+            with right_bar:
+                btn_label = "Analisis" if st.session_state.get("mode_radio") == "Analisis Qwen" else "Cari bukti"
+                send_clicked = st.button(
+                    btn_label,
+                    key="geoecon_send_btn",
+                    type="primary",
+                    icon=":material/arrow_upward:",
+                    width="stretch",
+                )
+
+        if st.session_state.get("validation_msg"):
+            st.warning(str(st.session_state["validation_msg"]))
+        elif st.session_state.get("draft_preset_label"):
+            st.caption(
+                f"Draf diisi dari skenario: {st.session_state['draft_preset_label']}. "
+                "Tinjau pertanyaan lalu tekan tombol eksekusi di kanan bawah komposer."
+            )
+
+        if send_clicked:
+            _execute_query(
+                query=query_val,
+                focus=st.session_state.get("focus_input"),
+                partner=st.session_state.get("partner_input"),
+                mode_label=str(st.session_state.get("mode_radio", "Analisis Qwen")),
+                use_extra=bool(st.session_state.get("extra_neural_cb", True)),
+            )
+
+
+def _render_active_report(report: dict[str, Any]) -> None:
+    audit = report["audit"]
+    supported_str = f"{audit['supported']} / {audit['total']}" if audit["total"] else "Mode bukti"
+
     st.markdown(
-        """
-        <div class="geoecon-brand-header">
-          <div class="geoecon-brand-mark" aria-hidden="true">GE</div>
-          <div>
-            <div class="geoecon-brand-name">GeoEcon</div>
-            <div class="geoecon-brand-sub">Diplomasi Ekonomi &amp; Hukum WTO</div>
+        f'<div class="geoecon-report-question">{html.escape(report["query"])}</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        f"""
+        <div class="geoecon-kpi-row">
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Kategori awal</div>
+            <div class="geoecon-kpi-value">{html.escape(str(report["category"] or "Tidak tersedia"))}</div>
+          </div>
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Sumber primer</div>
+            <div class="geoecon-kpi-value">{len(report["evidence"])}</div>
+          </div>
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Klaim terverifikasi</div>
+            <div class="geoecon-kpi-value">{html.escape(supported_str)}</div>
+          </div>
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Durasi eksekusi</div>
+            <div class="geoecon-kpi-value">{report["seconds"]:.1f} dtk</div>
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    mode = st.radio(
-        "Mesin analisis",
-        ["Analisis Qwen", "Bukti saja"],
-        help="Analisis Qwen menjalankan seluruh 9 peran agen secara lokal; Bukti saja mengekstrak bukti terverifikasi tanpa generasi LLM.",
-    )
-    extra = st.checkbox("Gunakan model tambahan yang tersedia", value=True)
 
-    def _apply_preset() -> None:
-        chosen = st.session_state.get("preset_selector")
-        if chosen and chosen in PRESET_QUESTIONS:
-            q_txt, f_iso, p_iso = PRESET_QUESTIONS[chosen]
-            st.session_state["query_input"] = q_txt
-            st.session_state["focus_input"] = f_iso
-            st.session_state["partner_input"] = p_iso
-
-    st.selectbox(
-        "Skenario contoh (mengisi draf)",
-        options=list(PRESET_QUESTIONS.keys()),
-        key="preset_selector",
-        on_change=_apply_preset,
-    )
-    st.divider()
-    st.markdown("**Kesiapan komponen lokal**")
-    ready_bool_count = sum(1 for v in config.values() if isinstance(v, bool) and v)
-    total_bool_count = sum(1 for v in config.values() if isinstance(v, bool))
-    st.caption(f"{ready_bool_count}/{total_bool_count} komponen aktif · {config['WDI snapshots']} snapshot WDI")
-    for comp_key, comp_val in config.items():
-        if isinstance(comp_val, bool):
-            short_name = comp_key.split("/")[-1]
-            marker = "Tersedia" if comp_val else "Belum aktif"
-            st.caption(f"[{'OK' if comp_val else '--'}] {short_name}: {marker}")
-    metal_label = "Apple Metal GPU aktif" if should_use_metal() else "Mode CPU"
-    st.caption(f"Akselerasi lokal: {metal_label}")
-
-st.title("Ruang Riset Kebijakan Perdagangan & Hukum WTO")
-st.caption(
-    "Sistem multi-agen lokal 9 peran berbasis bukti primer ToTA, dokumen WTO, DuckDB (World Bank DTA & DESTA), "
-    "dan snapshot indikator makro World Bank WDI tanpa ketergantungan API cloud."
-)
-
-if not config["FTS5 index"]:
-    st.error("Indeks FTS5 lokal belum tersedia. Jalankan `.venv/bin/python -m src.v2 prepare` dari direktori proyek.")
-    st.stop()
-
-tab_research, tab_explorer, tab_eval, tab_diag = st.tabs(
-    [
-        "Asisten Riset",
-        "Penjelajah Bukti & Ekonomi",
-        "Evaluasi & Benchmark",
-        "Diagnostik Sistem",
-    ]
-)
-
-with tab_research:
-    if "query_input" not in st.session_state:
-        st.session_state["query_input"] = "Apa ketentuan asal barang dalam perjanjian Indonesia dan Jepang?"
-    if "focus_input" not in st.session_state:
-        st.session_state["focus_input"] = None
-    if "partner_input" not in st.session_state:
-        st.session_state["partner_input"] = None
-
-    with st.form("query", border=True):
-        query = st.text_area(
-            "Pertanyaan riset kebijakan perdagangan (Bahasa Indonesia atau Inggris)",
-            key="query_input",
-            max_chars=1800,
-            height=105,
-        )
-        left_col, right_col = st.columns(2)
-        focus = left_col.selectbox("Negara fokus", choices, format_func=_country_label, key="focus_input")
-        partner = right_col.selectbox("Mitra dagang", choices, format_func=_country_label, key="partner_input")
-        submit_label = "Jalankan analisis 9-agen" if mode == "Analisis Qwen" else "Cari bukti korpus"
-        submit = st.form_submit_button(submit_label, type="primary")
-
-    if submit:
-        if not query.strip():
-            st.warning("Masukkan pertanyaan kebijakan perdagangan sebelum menjalankan analisis.")
-        else:
-            st.session_state.pop("report_v2", None)
-            with st.status("Menjalankan alur riset lokal...", expanded=True) as box:
-                def _show_step(item: dict[str, Any]) -> None:
-                    st.write(f"{item['stage']} ({item['backend']}) · {item['seconds']:.2f} dtk")
-
-                try:
-                    cache_file = _showcase_cache_path(query, focus, partner) if (mode == "Analisis Qwen" and extra) else None
-                    if cache_file is not None and cache_file.is_file():
-                        cached_rep = _read_json_optional(cache_file)
-                        if cached_rep is not None:
-                            for trace_item in cached_rep.get("trace", []):
-                                _show_step(trace_item)
-                            st.session_state["report_v2"] = cached_rep
-                    if "report_v2" not in st.session_state:
-                        computed = analyze(
-                            query,
-                            focus,
-                            partner,
-                            mode="local" if mode == "Analisis Qwen" else "evidence",
-                            use_neural=extra,
-                            progress=_show_step,
-                        )
-                        st.session_state["report_v2"] = computed
-                        if cache_file is not None:
-                            cache_file.parent.mkdir(parents=True, exist_ok=True)
-                            cache_file.write_text(json.dumps(computed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-                    box.update(label="Analisis selesai", state="complete", expanded=False)
-                except Exception as exc:
-                    box.update(label="Analisis terhenti karena kendala input atau komponen", state="error", expanded=True)
-                    st.error(f"Gagal memproses permintaan: {exc}")
-
-    report: dict[str, Any] | None = st.session_state.get("report_v2")
-    if report is None:
-        st.info(
-            "Belum ada laporan aktif pada sesi ini. Tulis pertanyaan kebijakan di atas atau pilih salah satu skenario contoh "
-            "di panel kiri, lalu tekan tombol eksekusi untuk melihat sintesis terverifikasi, pasal rujukan, grafik makro, dan jejak 9 agen."
+    if report["mode"] == "evidence":
+        badge_html = _status_badge_html("Mode ekstraktif tanpa generasi LLM", "neutral")
+    elif audit["passed"]:
+        badge_html = _status_badge_html(f"Seluruh klaim model lolos verifikasi ({audit['backend']})", "pass")
+    elif audit["supported"] > 0:
+        badge_html = _status_badge_html(
+            f"Verifikasi parsial: {audit['supported']}/{audit['total']} klaim lolos, sisanya ditahan",
+            "warn",
         )
     else:
-        st.divider()
-        st.subheader(report["query"])
-        audit = report["audit"]
+        badge_html = _status_badge_html("Klaim generatif ditahan oleh pemeriksa fakta; menampilkan bukti primer", "warn")
 
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Kategori awal", report["category"] or "Tidak tersedia")
-        m2.metric("Sumber primer", len(report["evidence"]))
-        m3.metric(
-            "Klaim terverifikasi",
-            f"{audit['supported']} / {audit['total']}" if audit["total"] else "Mode bukti",
+    intents_meta = (
+        f"Intent: {html.escape(str(report.get('intent', 'mixed')))} · "
+        f"Negara: {html.escape(', '.join(report.get('countries', [])) or 'Tidak terdeteksi')} · "
+        f"Kategori dicari: {html.escape(', '.join(report.get('categories_searched', [report.get('category') or ''])))}"
+    )
+    st.markdown(f"{badge_html} &nbsp; <small>{intents_meta}</small>", unsafe_allow_html=True)
+
+    if report["warnings"]:
+        for warning_msg in report["warnings"]:
+            st.warning(warning_msg)
+
+    gpt_match = _lookup_gpt_baseline(report["query"])
+    sub_tab_titles = [
+        "Ringkasan & Rekomendasi",
+        f"Sitasi & Bukti ({len(report['evidence'])})",
+        "Indikator Ekonomi (WDI)",
+        f"Jejak 9 Agen ({len(report['trace'])})",
+    ]
+    if gpt_match is not None:
+        sub_tab_titles.append("Vs GPT Tanpa Dataset")
+    rendered_sub_tabs = st.tabs(sub_tab_titles)
+    sub_summary, sub_sources, sub_macro, sub_trace = rendered_sub_tabs[:4]
+
+    with sub_summary:
+        st.markdown(report["brief"])
+        st.caption(
+            "Catatan verifikasi: klaim hasil generasi yang tidak didukung angka, melewatkan klausul pengecualian, "
+            "atau memuat rujukan silang antar-pasal otomatis ditahan oleh agen pemeriksa. Rekomendasi kebijakan tetap memerlukan tinjauan analis manusia."
         )
-        m4.metric("Durasi eksekusi", f"{report['seconds']:.1f} dtk")
+        dl_col1, dl_col2 = st.columns(2)
+        dl_col1.download_button(
+            "Unduh laporan analisis (.md)",
+            data=_format_markdown_export(report),
+            file_name="geoecon_policy_report.md",
+            mime="text/markdown",
+            width="stretch",
+        )
+        dl_col2.download_button(
+            "Unduh paket bukti & jejak (.json)",
+            data=json.dumps(report, ensure_ascii=False, indent=2),
+            file_name="geoecon_v2_audit_bundle.json",
+            mime="application/json",
+            width="stretch",
+        )
 
-        # Uncertainty and verification status bar
-        if report["mode"] == "evidence":
-            badge_html = _status_badge_html("Mode ekstraktif tanpa generasi LLM", "neutral")
-        elif audit["passed"]:
-            badge_html = _status_badge_html(f"Seluruh klaim model lolos verifikasi ({audit['backend']})", "pass")
-        elif audit["supported"] > 0:
-            badge_html = _status_badge_html(
-                f"Verifikasi parsial: {audit['supported']}/{audit['total']} klaim lolos, sisanya ditahan",
-                "warn",
+    with sub_sources:
+        if not report["evidence"]:
+            st.info("Tidak ada sumber yang cocok untuk kueri ini.")
+        for row in report["evidence"]:
+            meta_line = " · ".join(
+                str(x)
+                for x in (row.get("source"), row.get("year"), row.get("chunk"), f"skor {row['rank_score']}" if "rank_score" in row else None)
+                if x
             )
-        else:
-            badge_html = _status_badge_html("Klaim generatif ditahan oleh pemeriksa fakta; menampilkan bukti primer", "warn")
+            with st.expander(f"[{row['id']}] {row['title']} · {row['section']}"):
+                st.caption(meta_line)
+                if row.get("excerpt") and row.get("excerpt") != row.get("body"):
+                    st.markdown("**Cuplikan paling relevan:**")
+                    st.text(row["excerpt"])
+                    st.markdown("**Teks lengkap unit korpus:**")
+                st.text(row["body"])
 
-        intents_meta = (
-            f"Intent: {html.escape(str(report.get('intent', 'mixed')))} · "
-            f"Negara: {html.escape(', '.join(report.get('countries', [])))} · "
-            f"Kategori dicari: {html.escape(', '.join(report.get('categories_searched', [report.get('category') or ''])))}"
-        )
-        st.markdown(f"{badge_html} &nbsp; <small>{intents_meta}</small>", unsafe_allow_html=True)
+    with sub_macro:
+        _render_wdi_charts(report.get("countries", []), key_prefix="report_macro")
 
-        if report["warnings"]:
-            for warning_msg in report["warnings"]:
-                st.warning(warning_msg)
+    with sub_trace:
+        for step_idx, step in enumerate(report["trace"], start=1):
+            with st.expander(f"{step_idx:02d}. {step['stage']} · {step['backend']} · {step['seconds']:.2f} dtk"):
+                st.json(step)
+        if report["draft_claims"]:
+            st.markdown("**Audit per klaim draf (termasuk klaim yang ditahan)**")
+            claim_audit_rows = []
+            conf_list = audit.get("confidences") or [None] * len(report["draft_claims"])
+            for idx_c, ((c_text, c_ref), c_lbl) in enumerate(zip(report["draft_claims"], audit["labels"], strict=False)):
+                human_lbl, _ = AUDIT_LABEL_DESCRIPTIONS.get(c_lbl, (c_lbl, "neutral"))
+                prob_info = conf_list[idx_c] if idx_c < len(conf_list) else None
+                claim_audit_rows.append(
+                    {
+                        "Rujukan": c_ref,
+                        "Klaim Draf": c_text,
+                        "Putusan": human_lbl,
+                        "Kode Audit": c_lbl,
+                        "Probabilitas NLI": json.dumps(prob_info) if prob_info else "Pemeriksaan deterministik / LLM",
+                    }
+                )
+            st.dataframe(pd.DataFrame(claim_audit_rows), width="stretch", hide_index=True)
 
-        gpt_match = _lookup_gpt_baseline(report["query"])
-        sub_tab_titles = [
-            "Ringkasan & Rekomendasi",
-            f"Sitasi & Bukti ({len(report['evidence'])})",
-            "Indikator Ekonomi (WDI)",
-            f"Jejak 9 Agen ({len(report['trace'])})",
-        ]
-        if gpt_match is not None:
-            sub_tab_titles.append("Vs GPT Tanpa Dataset")
-        rendered_sub_tabs = st.tabs(sub_tab_titles)
-        sub_summary, sub_sources, sub_macro, sub_trace = rendered_sub_tabs[:4]
-
-        with sub_summary:
-            st.markdown(report["brief"])
+    if gpt_match is not None and len(rendered_sub_tabs) == 5:
+        with rendered_sub_tabs[4]:
+            st.markdown("**Perbandingan Langsung pada Pertanyaan Ini: GeoEcon-Agent v2 vs GPT Tanpa Dataset**")
             st.caption(
-                "Catatan verifikasi: klaim hasil generasi yang tidak didukung angka, melewatkan klausul pengecualian, "
-                "atau memuat rujukan silang antar-pasal otomatis ditahan oleh agen pemeriksa. Rekomendasi kebijakan tetap memerlukan tinjauan analis manusia."
+                f"Respons GPT diambil langsung tanpa penyuntingan dari `{gpt_match['model']}` "
+                "tanpa akses pencarian web dan tanpa basis data proyek (Kondisi A)."
             )
-            dl_col1, dl_col2 = st.columns(2)
-            dl_col1.download_button(
-                "Unduh laporan analisis (.md)",
-                data=_format_markdown_export(report),
-                file_name="geoecon_policy_report.md",
-                mime="text/markdown",
-                width="stretch",
-            )
-            dl_col2.download_button(
-                "Unduh paket bukti & jejak (.json)",
-                data=json.dumps(report, ensure_ascii=False, indent=2),
-                file_name="geoecon_v2_audit_bundle.json",
-                mime="application/json",
-                width="stretch",
+            st.info(gpt_match["note"])
+            cmp_left, cmp_right = st.columns(2)
+            with cmp_left:
+                with st.container(border=True):
+                    st.markdown("#### GeoEcon-Agent v2 (9 Agen Lokal + Korpus)")
+                    geo_m = gpt_match.get("geoecon_metrics")
+                    if geo_m:
+                        st.markdown(
+                            _status_badge_html(
+                                f"Faktual {geo_m['factual_correctness'] * 100:.0f}% · Halusinasi {geo_m['hallucination'] * 100:.0f}% · {len(report['evidence'])} Sumber Primer",
+                                "pass",
+                            ),
+                            unsafe_allow_html=True,
+                        )
+                    else:
+                        st.markdown(
+                            _status_badge_html(f"Terverifikasi Korpus · {len(report['evidence'])} Sumber Primer", "pass"),
+                            unsafe_allow_html=True,
+                        )
+                    st.markdown(report["brief"])
+            with cmp_right:
+                with st.container(border=True):
+                    st.markdown("#### GPT Tanpa Dataset (Kondisi A · Zero-Context)")
+                    gpt_m = gpt_match.get("gpt_metrics")
+                    if gpt_m:
+                        tone_val = "err" if gpt_m["hallucination"] else ("warn" if gpt_m["factual_correctness"] < 1.0 else "neutral")
+                        st.markdown(
+                            _status_badge_html(
+                                f"Faktual {gpt_m['factual_correctness'] * 100:.0f}% · Halusinasi {gpt_m['hallucination'] * 100:.0f}% · 0 Sitasi Primer",
+                                tone_val,
+                            ),
+                            unsafe_allow_html=True,
+                        )
+                    else:
+                        st.markdown(
+                            _status_badge_html("Pengetahuan Umum Prapelatihan · 0 Sitasi Primer", "warn"),
+                            unsafe_allow_html=True,
+                        )
+                    st.caption(f"Kategori prediksi GPT: `{gpt_match['answer'].get('category', 'N/A')}`")
+                    st.markdown(_format_gpt_entry(gpt_match["answer"]))
+
+
+def _render_research_workspace(choices: list[str | None], config_map: dict[str, Any]) -> None:
+    mode_label = str(st.session_state.get("mode_radio", "Analisis Qwen"))
+    pair_ctx = _short_country_pair(st.session_state.get("focus_input"), st.session_state.get("partner_input"))
+    st.markdown(
+        f"""
+        <div class="geoecon-topbar">
+          <div class="geoecon-topbar-left">GeoEcon v2 · {html.escape(mode_label)}</div>
+          <div class="geoecon-topbar-right">{html.escape(pair_ctx)} · 84.334 cuplikan FTS5 · {config_map['WDI snapshots']} snapshot WDI</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    history: list[dict[str, Any]] = st.session_state.get("session_reports", [])
+    active_idx = st.session_state.get("active_report_idx")
+    active_report = (
+        history[active_idx]
+        if (isinstance(active_idx, int) and 0 <= active_idx < len(history))
+        else None
+    )
+
+    if active_report is None:
+        with st.container(key="geoecon_empty_shell"):
+            st.markdown(
+                """
+                <div class="geoecon-greeting">
+                  <h1>Apa yang sedang Anda teliti?</h1>
+                  <p>Telusuri perjanjian perdagangan, regulasi WTO, dan indikator makro 20 negara berbasis bukti primer lokal.</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
 
-        with sub_sources:
-            if not report["evidence"]:
-                st.info("Tidak ada sumber yang cocok untuk kueri ini.")
-            for row in report["evidence"]:
-                meta_line = " · ".join(
-                    str(x)
-                    for x in (row.get("source"), row.get("year"), row.get("chunk"), f"skor {row['rank_score']}" if "rank_score" in row else None)
-                    if x
-                )
-                with st.expander(f"[{row['id']}] {row['title']} · {row['section']}"):
-                    st.caption(meta_line)
-                    if row.get("excerpt") and row.get("excerpt") != row.get("body"):
-                        st.markdown("**Cuplikan paling relevan:**")
-                        st.text(row["excerpt"])
-                        st.markdown("**Teks lengkap unit korpus:**")
-                    st.text(row["body"])
+        _render_composer(choices, is_followup=False)
 
-        with sub_macro:
-            _render_wdi_charts(report.get("countries", []), key_prefix="report_macro")
-
-        with sub_trace:
-            for step_idx, step in enumerate(report["trace"], start=1):
-                with st.expander(f"{step_idx:02d}. {step['stage']} · {step['backend']} · {step['seconds']:.2f} dtk"):
-                    st.json(step)
-            if report["draft_claims"]:
-                st.markdown("**Audit per klaim draf (termasuk klaim yang ditahan)**")
-                claim_audit_rows = []
-                conf_list = audit.get("confidences") or [None] * len(report["draft_claims"])
-                for idx_c, ((c_text, c_ref), c_lbl) in enumerate(zip(report["draft_claims"], audit["labels"], strict=False)):
-                    human_lbl, _ = AUDIT_LABEL_DESCRIPTIONS.get(c_lbl, (c_lbl, "neutral"))
-                    prob_info = conf_list[idx_c] if idx_c < len(conf_list) else None
-                    claim_audit_rows.append(
-                        {
-                            "Rujukan": c_ref,
-                            "Klaim Draf": c_text,
-                            "Putusan": human_lbl,
-                            "Kode Audit": c_lbl,
-                            "Probabilitas NLI": json.dumps(prob_info) if prob_info else "Pemeriksaan deterministik / LLM",
-                        }
+        with st.container(key="geoecon_reading_shell"):
+            st.caption("Contoh kasus riset (memilih kasus hanya mengisi draf):")
+            card_cols = st.columns(2)
+            for idx_s, (card_title, preset_key) in enumerate(STARTER_CARDS):
+                with card_cols[idx_s % 2]:
+                    st.button(
+                        card_title,
+                        key=f"starter_{idx_s}",
+                        type="secondary",
+                        width="stretch",
+                        on_click=_apply_preset_choice,
+                        args=(preset_key,),
                     )
-                st.dataframe(pd.DataFrame(claim_audit_rows), width="stretch", hide_index=True)
 
-        if gpt_match is not None and len(rendered_sub_tabs) == 5:
-            with rendered_sub_tabs[4]:
-                st.markdown("**Perbandingan Langsung pada Pertanyaan Ini: GeoEcon-Agent v2 vs GPT Tanpa Dataset**")
-                st.caption(
-                    f"Respons GPT diambil langsung tanpa penyuntingan dari `{gpt_match['model']}` "
-                    "tanpa akses pencarian web dan tanpa basis data proyek (Kondisi A)."
-                )
-                st.info(gpt_match["note"])
-                cmp_left, cmp_right = st.columns(2)
-                with cmp_left:
-                    with st.container(border=True):
-                        st.markdown("#### GeoEcon-Agent v2 (9 Agen Lokal + Korpus)")
-                        geo_m = gpt_match.get("geoecon_metrics")
-                        if geo_m:
-                            st.markdown(
-                                _status_badge_html(
-                                    f"Faktual {geo_m['factual_correctness'] * 100:.0f}% · Halusinasi {geo_m['hallucination'] * 100:.0f}% · {len(report['evidence'])} Sumber Primer",
-                                    "pass",
-                                ),
-                                unsafe_allow_html=True,
-                            )
-                        else:
-                            st.markdown(
-                                _status_badge_html(f"Terverifikasi Korpus · {len(report['evidence'])} Sumber Primer", "pass"),
-                                unsafe_allow_html=True,
-                            )
-                        st.markdown(report["brief"])
-                with cmp_right:
-                    with st.container(border=True):
-                        st.markdown("#### GPT Tanpa Dataset (Kondisi A · Zero-Context)")
-                        gpt_m = gpt_match.get("gpt_metrics")
-                        if gpt_m:
-                            tone_val = "err" if gpt_m["hallucination"] else ("warn" if gpt_m["factual_correctness"] < 1.0 else "neutral")
-                            st.markdown(
-                                _status_badge_html(
-                                    f"Faktual {gpt_m['factual_correctness'] * 100:.0f}% · Halusinasi {gpt_m['hallucination'] * 100:.0f}% · 0 Sitasi Primer",
-                                    tone_val,
-                                ),
-                                unsafe_allow_html=True,
-                            )
-                        else:
-                            st.markdown(
-                                _status_badge_html("Pengetahuan Umum Prapelatihan · 0 Sitasi Primer", "warn"),
-                                unsafe_allow_html=True,
-                            )
-                        st.caption(f"Kategori prediksi GPT: `{gpt_match['answer'].get('category', 'N/A')}`")
-                        st.markdown(_format_gpt_entry(gpt_match["answer"]))
+        st.markdown(
+            '<div class="geoecon-disclaimer">Riset berbantuan AI lokal (biaya API USD 0,00). Verifikasi pasal hukum dan sumber data primer sebelum mengambil kesimpulan kebijakan.</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        _render_active_report(active_report)
+        st.divider()
+        _render_composer(choices, is_followup=True)
 
-with tab_explorer:
+
+def _render_explorer_workspace() -> None:
     st.subheader("Penjelajah Indeks Perjanjian (ToTA), Dokumen WTO & Ekonomi Makro")
     st.caption("Telusuri langsung 84.334 cuplikan FTS5 lokal, catatan DTA/DESTA DuckDB, dan grafik World Bank WDI 20 ekonomi.")
     ex_col1, ex_col2, ex_col3 = st.columns([2, 1, 1])
     search_kw = ex_col1.text_input("Kata kunci pencarian korpus (Inggris)", value="rules of origin certificate")
-    source_pick = ex_col2.selectbox("Sumber korpus", ["tota", "wto"], format_func=lambda s: "ToTA (Pasal Perjanjian)" if s == "tota" else "WTO (Dokumen Resmi)")
+    source_pick = ex_col2.selectbox(
+        "Sumber korpus",
+        ["tota", "wto"],
+        format_func=lambda s: "ToTA (Pasal Perjanjian)" if s == "tota" else "WTO (Dokumen Resmi)",
+    )
     if source_pick == "tota":
         party_filter = ex_col3.multiselect("Filter pihak (ISO-3)", options=sorted(economy.NAMES), default=["IDN", "JPN"], max_selections=2)
         cat_filter: list[str] = []
@@ -679,9 +845,10 @@ with tab_explorer:
         else:
             st.info("Tidak ditemukan perjanjian perdagangan preferensial untuk pasangan negara ini pada tabel World Bank DTA atau DESTA.")
 
-with tab_eval:
+
+def _render_eval_workspace() -> None:
     st.subheader("Dasbor Evaluasi Model, Kualitas Data & Benchmark Terkontrol")
-    st.caption("Seluruh angka di bawah dibaca langsung dari artefak evaluasi terverifikasi tanpa nilai sintetis atau klaim tanpa pengujian.")
+    st.caption("Seluruh angka dibaca langsung dari artefak evaluasi terverifikasi tanpa nilai sintetis atau klaim tanpa pengujian.")
 
     bench_data = _read_json_optional(ROOT / "evals/results/v2_controlled_benchmark.json")
     improve_data = _read_json_optional(ROOT / "evals/results/v2_model_improvements.json")
@@ -691,7 +858,7 @@ with tab_eval:
     st.markdown("### 1. Benchmark Terkontrol & Studi Ablasi (Kondisi A-E)")
     if bench_data is None:
         st.info(
-            "Hasil benchmark terkontrol penuh (`evals/results/v2_controlled_benchmark.json`) sedang atau belum dijalankan. "
+            "Hasil benchmark terkontrol penuh (`evals/results/v2_controlled_benchmark.json`) belum dijalankan. "
             "Jalankan `.venv-v2/bin/python -m evals.v2.benchmark` untuk mengeksekusi Kondisi B-E beserta seluruh studi ablasi."
         )
     else:
@@ -700,7 +867,7 @@ with tab_eval:
         if cond_a.get("status") == "pending_external_gpt":
             st.warning(
                 f"Kondisi A (GPT tanpa sumber proyek): Menunggu impor respons GPT eksternal. "
-                f"Paket prompt buta telah disiapkan secara otomatis di `{cond_a.get('prompt_pack_dir')}` tanpa pemalsuan skor."
+                f"Paket prompt buta tersedia di `{cond_a.get('prompt_pack_dir')}` tanpa pemalsuan skor."
             )
         elif cond_a.get("status") == "completed_external_gpt":
             gen_a = cond_a["generation_and_verification"]
@@ -839,20 +1006,19 @@ with tab_eval:
                 "yang tidak diberi akses korpus ToTA, WTO, DuckDB DTA/DESTA, maupun snapshot World Bank WDI 2024-2025."
             )
             h2h_cases: list[dict[str, Any]] = h2h_bundle["cases"]
-            overview_rows = []
-            for item in h2h_cases:
-                overview_rows.append(
-                    {
-                        "Kasus": item["case_id"],
-                        "Bhs": item["language"].upper(),
-                        "Kategori": item["expected_wto_category"],
-                        "Faktual GeoEcon v2": f"{item['geoecon_factual'] * 100:.0f}%",
-                        "Faktual GPT Tanpa Dataset": f"{item['gpt_factual'] * 100:.0f}%",
-                        "Halusinasi GeoEcon v2": "Ya" if item["geoecon_hallucination"] else "Tidak (0%)",
-                        "Halusinasi GPT": "Ya (Klaim Meleset)" if item["gpt_hallucination"] else "Tidak",
-                        "Temuan Utama": item["finding_short"],
-                    }
-                )
+            overview_rows = [
+                {
+                    "Kasus": item["case_id"],
+                    "Bhs": item["language"].upper(),
+                    "Kategori": item["expected_wto_category"],
+                    "Faktual GeoEcon v2": f"{item['geoecon_factual'] * 100:.0f}%",
+                    "Faktual GPT Tanpa Dataset": f"{item['gpt_factual'] * 100:.0f}%",
+                    "Halusinasi GeoEcon v2": "Ya" if item["geoecon_hallucination"] else "Tidak (0%)",
+                    "Halusinasi GPT": "Ya (Klaim Meleset)" if item["gpt_hallucination"] else "Tidak",
+                    "Temuan Utama": item["finding_short"],
+                }
+                for item in h2h_cases
+            ]
             st.dataframe(pd.DataFrame(overview_rows), width="stretch", hide_index=True)
 
             chosen_h2h_idx = st.selectbox(
@@ -895,17 +1061,16 @@ with tab_eval:
     st.divider()
     st.markdown("### 2. Perbaikan Model Spesialis (Sebelum vs Sesudah Pelatihan & Kalibrasi)")
     if improve_data is not None:
-        imp_rows = []
-        for comp_id, comp_entry in improve_data.get("components", {}).items():
-            imp_rows.append(
-                {
-                    "Komponen": comp_id,
-                    "Split Uji": comp_entry.get("eval_split", ""),
-                    "Sebelum": json.dumps(comp_entry.get("before", {})),
-                    "Sesudah": json.dumps(comp_entry.get("after", {})),
-                    "Catatan": comp_entry.get("summary", ""),
-                }
-            )
+        imp_rows = [
+            {
+                "Komponen": comp_id,
+                "Split Uji": comp_entry.get("eval_split", ""),
+                "Sebelum": json.dumps(comp_entry.get("before", {})),
+                "Sesudah": json.dumps(comp_entry.get("after", {})),
+                "Catatan": comp_entry.get("summary", ""),
+            }
+            for comp_id, comp_entry in improve_data.get("components", {}).items()
+        ]
         if imp_rows:
             st.dataframe(pd.DataFrame(imp_rows), width="stretch", hide_index=True)
     elif colab_dev is not None:
@@ -925,22 +1090,64 @@ with tab_eval:
         with st.expander("Lihat manifes lengkap audit kualitas data (JSON)"):
             st.json(audit_manifest)
 
-with tab_diag:
-    st.subheader("Diagnostik Ketersediaan Model & Arsitektur 9 Agen")
-    d1, d2, d3 = st.columns(3)
-    d1.metric("Akselerasi Inferensi", "Apple Metal GPU" if should_use_metal() else "CPU")
-    d2.metric("Jejak Memori Puncak Proses", f"{peak_memory_mb():.1f} MB")
-    d3.metric("Biaya API Inferensi Lokal", "USD 0.00")
 
+def _render_diag_workspace(config_map: dict[str, Any]) -> None:
+    st.subheader("Diagnostik Ketersediaan Model, Perangkat Keras & Arsitektur 9 Agen")
+    st.caption("Seluruh komponen berikut dijalankan secara luring di mesin lokal tanpa biaya API eksternal.")
+
+    ready_bool_count = sum(1 for v in config_map.values() if isinstance(v, bool) and v)
+    total_bool_count = sum(1 for v in config_map.values() if isinstance(v, bool))
+
+    metal_status = "Apple Metal GPU" if should_use_metal() else "Mode CPU"
+    st.markdown(
+        f"""
+        <div class="geoecon-kpi-row" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Kesiapan Komponen</div>
+            <div class="geoecon-kpi-value">{ready_bool_count} / {total_bool_count}</div>
+          </div>
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Akselerasi Inferensi</div>
+            <div class="geoecon-kpi-value">{metal_status}</div>
+          </div>
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Jejak Memori Proses</div>
+            <div class="geoecon-kpi-value">{peak_memory_mb():.1f} MB</div>
+          </div>
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Snapshot WDI</div>
+            <div class="geoecon-kpi-value">{config_map["WDI snapshots"]} ekonomi</div>
+          </div>
+          <div class="geoecon-kpi-cell">
+            <div class="geoecon-kpi-label">Biaya API Lokal</div>
+            <div class="geoecon-kpi-value">USD 0.00</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("**Status Komponen & Model Lokal**")
+    comp_rows = [
+        {
+            "Komponen": comp_key,
+            "Status": "Tersedia" if comp_val else "Belum aktif (opsional)",
+        }
+        for comp_key, comp_val in config_map.items()
+        if isinstance(comp_val, bool)
+    ]
+    st.dataframe(pd.DataFrame(comp_rows), width="stretch", hide_index=True)
+
+    st.markdown("**Peta Arsitektur 9 Peran Agen**")
     role_table = [
         {"Peran": "1. Query Understanding Agent", "Model / Mesin": "XLM-RoBERTa + kosakata dwibahasa & alias ISO-3", "Status": "Aktif (neural)" if neural.available("intent") else "Aktif (fallback leksikal)"},
-        {"Peran": "2. WTO Classification Agent", "Model / Mesin": "Qwen2.5-3B WTO QLoRA (GGUF) + TF-IDF LinearSVC", "Status": "Aktif" if config["Qwen 3B classifier"] and config["SVM"] else "Parsial"},
-        {"Peran": "3. Orchestrator Agent", "Model / Mesin": "Qwen2.5-7B-Instruct (perencanaan & rekonsiliasi kategori)", "Status": "Aktif" if config["Qwen 7B"] else "Mode aturan"},
-        {"Peran": "4. Treaty Retrieval Agent", "Model / Mesin": "ToTA · SQLite FTS5 BM25 (filter pihak ISO presisi)", "Status": "Aktif" if config["FTS5 index"] else "Belum dibangun"},
-        {"Peran": "5. Economic Analysis Agent", "Model / Mesin": f"DuckDB (DTA + DESTA) + {config['WDI snapshots']} snapshot World Bank WDI", "Status": "Aktif"},
-        {"Peran": "6. WTO Specialist Agent", "Model / Mesin": "Qwen2.5-3B MLX 4-bit LoRA adapter (ekspansi kueri WTO)", "Status": "Aktif (adapter)" if config["Qwen 3B specialist"] else "Fallback FTS5 WTO"},
+        {"Peran": "2. WTO Classification Agent", "Model / Mesin": "Qwen2.5-3B WTO QLoRA (GGUF) + TF-IDF LinearSVC", "Status": "Aktif" if config_map["Qwen 3B classifier"] and config_map["SVM"] else "Parsial"},
+        {"Peran": "3. Orchestrator Agent", "Model / Mesin": "Qwen2.5-7B-Instruct (perencanaan & rekonsiliasi kategori)", "Status": "Aktif" if config_map["Qwen 7B"] else "Mode aturan"},
+        {"Peran": "4. Treaty Retrieval Agent", "Model / Mesin": "ToTA · SQLite FTS5 BM25 (filter pihak ISO presisi)", "Status": "Aktif" if config_map["FTS5 index"] else "Belum dibangun"},
+        {"Peran": "5. Economic Analysis Agent", "Model / Mesin": f"DuckDB (DTA + DESTA) + {config_map['WDI snapshots']} snapshot World Bank WDI", "Status": "Aktif"},
+        {"Peran": "6. WTO Specialist Agent", "Model / Mesin": "Qwen2.5-3B MLX 4-bit LoRA adapter (ekspansi kueri WTO)", "Status": "Aktif (adapter)" if config_map["Qwen 3B specialist"] else "Fallback FTS5 WTO"},
         {"Peran": "7. Evidence Reranking Agent", "Model / Mesin": "Multilingual E5-small + mMiniLMv2 Cross-Encoder + BM25 RRF", "Status": "Aktif (neural)" if (neural.available("e5") and neural.available("rank")) else "Aktif (BM25 + fitur bab)"},
-        {"Peran": "8. Policy Brief Writer Agent", "Model / Mesin": "Qwen2.5-7B-Instruct (klaim atomik bersitasi & pengecualian hukum)", "Status": "Aktif" if config["Qwen 7B"] else "Ekstraktif"},
+        {"Peran": "8. Policy Brief Writer Agent", "Model / Mesin": "Qwen2.5-7B-Instruct (klaim atomik bersitasi & pengecualian hukum)", "Status": "Aktif" if config_map["Qwen 7B"] else "Ekstraktif"},
         {"Peran": "9. Critic & Verification Agent", "Model / Mesin": "Validasi angka/rujukan/pengecualian + mDeBERTa NLI terkalibrasi + Qwen 7B", "Status": "Aktif (NLI-v2 terkalibrasi)" if neural.is_calibrated_verifier_ready() else "Aktif (deterministik + Qwen 7B)"},
     ]
     st.dataframe(pd.DataFrame(role_table), width="stretch", hide_index=True)
@@ -961,3 +1168,108 @@ with tab_diag:
                 }
             )
         st.dataframe(pd.DataFrame(ckpt_rows), width="stretch", hide_index=True)
+
+
+def _render_sidebar(config_map: dict[str, Any]) -> None:
+    with st.sidebar:
+        st.markdown(render_brand_header_html("Diplomasi Ekonomi &amp; Hukum WTO"), unsafe_allow_html=True)
+
+        st.button(
+            "Penelitian baru",
+            key="v2_new_research_btn",
+            icon=":material/edit_square:",
+            type="secondary",
+            width="stretch",
+            on_click=_start_new_session_view,
+        )
+
+        st.markdown('<div class="geoecon-sidebar-section-label">Ruang kerja</div>', unsafe_allow_html=True)
+        active_page = str(st.session_state.get("active_page", "research"))
+        for page_id, label, icon in NAV_PAGES:
+            is_active = active_page == page_id
+            if st.button(
+                label,
+                key=f"nav_v2_{page_id}",
+                icon=icon,
+                type="secondary" if is_active else "tertiary",
+                width="stretch",
+            ):
+                if active_page != page_id:
+                    st.session_state["active_page"] = page_id
+                    st.rerun()
+
+        st.divider()
+        st.markdown('<div class="geoecon-sidebar-section-label">Riwayat sesi</div>', unsafe_allow_html=True)
+        history: list[dict[str, Any]] = st.session_state.get("session_reports", [])
+        if history:
+            filter_txt = st.text_input(
+                "Cari riwayat sesi",
+                key="v2_history_search",
+                placeholder="Cari riwayat...",
+                label_visibility="collapsed",
+            ).strip().lower()
+            active_idx = st.session_state.get("active_report_idx")
+            matched_any = False
+            for idx in range(len(history) - 1, -1, -1):
+                rep = history[idx]
+                q_str = str(rep.get("query", ""))
+                cat_str = str(rep.get("category") or "GEN")
+                if filter_txt and filter_txt not in q_str.lower() and filter_txt not in cat_str.lower():
+                    continue
+                matched_any = True
+                is_sel = active_page == "research" and active_idx == idx
+                btn_lbl = _truncate_label(f"[{cat_str}] {q_str}", max_len=34)
+                if st.button(
+                    btn_lbl,
+                    key=f"hist_rep_{idx}",
+                    icon=":material/chat_bubble:" if is_sel else ":material/chat_bubble_outline:",
+                    type="secondary" if is_sel else "tertiary",
+                    width="stretch",
+                ):
+                    st.session_state["active_page"] = "research"
+                    st.session_state["active_report_idx"] = idx
+                    st.session_state["report_v2"] = rep
+                    st.rerun()
+            if not matched_any:
+                st.caption("Tidak ada riwayat yang cocok.")
+        else:
+            st.caption("Belum ada sesi riset aktif.")
+
+        st.divider()
+        ready_bool = sum(1 for v in config_map.values() if isinstance(v, bool) and v)
+        total_bool = sum(1 for v in config_map.values() if isinstance(v, bool))
+        metal_txt = "Apple Metal GPU aktif" if should_use_metal() else "Mode CPU"
+        with st.expander(f"{ready_bool}/{total_bool} komponen · {config_map['WDI snapshots']} WDI", expanded=False):
+            for comp_key, comp_val in config_map.items():
+                if isinstance(comp_val, bool):
+                    short_name = comp_key.split("/")[-1]
+                    marker = "Tersedia" if comp_val else "Belum aktif"
+                    st.caption(f"[{'OK' if comp_val else '--'}] {short_name}: {marker}")
+            st.caption(f"Akselerasi lokal: {metal_txt}")
+
+
+def main() -> None:
+    _init_session_state()
+    inject_global_styles()
+    config_map = status()
+    choices: list[str | None] = [None, *sorted(economy.NAMES, key=economy.name)]
+
+    _render_sidebar(config_map)
+
+    if not config_map["FTS5 index"]:
+        st.error("Indeks FTS5 lokal belum tersedia. Jalankan `.venv-v2/bin/python -m src.v2 prepare` dari direktori proyek.")
+        st.stop()
+
+    page = str(st.session_state.get("active_page", "research"))
+    if page == "research":
+        _render_research_workspace(choices, config_map)
+    elif page == "explorer":
+        _render_explorer_workspace()
+    elif page == "eval":
+        _render_eval_workspace()
+    else:
+        _render_diag_workspace(config_map)
+
+
+if __name__ == "__main__":
+    main()

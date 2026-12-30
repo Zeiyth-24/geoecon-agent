@@ -58,6 +58,46 @@ def get_chart_palette() -> ChartPalette:
     return DARK_PALETTE if is_dark_theme() else LIGHT_PALETTE
 
 
+def geoecon_logo_svg(*, size: int = 34) -> str:
+    """Render theme-adaptive geometric Globe + WTO Law Balance Scale SVG emblem."""
+    dark = is_dark_theme()
+    tile_bg = "#252525" if dark else "#FFFFFF"
+    tile_border = "#3E3E3E" if dark else "#E2E6E5"
+    pine = "#80CBB9" if dark else "#176B60"
+    steel = "#7FA6D1" if dark else "#3B5B7E"
+    pan_fill_opacity = "0.28" if dark else "0.20"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="{size}" height="{size}" '
+        f'fill="none" aria-hidden="true" style="display:block;flex-shrink:0;">'
+        f'<rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="{tile_bg}" stroke="{tile_border}" stroke-width="1.2"/>'
+        f'<circle cx="20" cy="20" r="14.2" stroke="{pine}" stroke-width="1.85"/>'
+        f'<path d="M 8.2 12.6 Q 20 16.4 31.8 12.6" stroke="{pine}" stroke-width="1.15" stroke-opacity="0.35" stroke-linecap="round"/>'
+        f'<path d="M 8.2 27.4 Q 20 23.8 31.8 27.4" stroke="{pine}" stroke-width="1.15" stroke-opacity="0.35" stroke-linecap="round"/>'
+        f'<line x1="20" y1="8.8" x2="20" y2="31.2" stroke="{steel}" stroke-width="1.85" stroke-linecap="round"/>'
+        f'<line x1="10.8" y1="13.8" x2="29.2" y2="13.8" stroke="{steel}" stroke-width="1.85" stroke-linecap="round"/>'
+        f'<circle cx="20" cy="13.8" r="2.1" fill="{pine}"/>'
+        f'<path d="M 12.2 13.8 L 9.4 21.2 M 12.2 13.8 L 15.0 21.2" stroke="{steel}" stroke-width="1.3" stroke-linecap="round"/>'
+        f'<path d="M 8.8 21.2 A 3.4 3.4 0 0 0 15.6 21.2 Z" fill="{pine}" fill-opacity="{pan_fill_opacity}" stroke="{pine}" stroke-width="1.45" stroke-linejoin="round"/>'
+        f'<path d="M 27.8 13.8 L 25.0 21.2 M 27.8 13.8 L 30.6 21.2" stroke="{steel}" stroke-width="1.3" stroke-linecap="round"/>'
+        f'<path d="M 24.4 21.2 A 3.4 3.4 0 0 0 31.2 21.2 Z" fill="{pine}" fill-opacity="{pan_fill_opacity}" stroke="{pine}" stroke-width="1.45" stroke-linejoin="round"/>'
+        f'<line x1="15.8" y1="31.2" x2="24.2" y2="31.2" stroke="{steel}" stroke-width="1.9" stroke-linecap="round"/>'
+        f'</svg>'
+    )
+
+
+def render_brand_header_html(subtitle: str = "Diplomasi Ekonomi &amp; Hukum WTO") -> str:
+    """Return consistent sidebar brand header markup using the custom Globe + WTO Scale mark."""
+    return (
+        '<div class="geoecon-brand-header">'
+        f"{geoecon_logo_svg(size=36)}"
+        "<div>"
+        '<div class="geoecon-brand-name">GeoEcon</div>'
+        f'<div class="geoecon-brand-sub">{subtitle}</div>'
+        "</div>"
+        "</div>"
+    )
+
+
 def apply_geoecon_chart_layout(
     fig: go.Figure,
     *,
@@ -151,11 +191,34 @@ def inject_global_styles() -> None:
             margin-right: auto;
           }}
 
-          /* ChatGPT-inspired rounded composer surface */
+          /* Editorial workspace top context bar */
+          .geoecon-topbar {{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem 1rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
+            border-bottom: 1px solid var(--geoecon-border);
+          }}
+
+          .geoecon-topbar-left {{
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+          }}
+
+          .geoecon-topbar-right {{
+            font-size: 0.82rem;
+            opacity: 0.78;
+          }}
+
+          /* Editorial rounded composer surface */
           .st-key-geoecon_composer_box {{
             border-radius: var(--geoecon-radius-composer);
-            padding: 0.35rem 0.5rem 0.45rem 0.5rem;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            padding: 0.45rem 0.65rem 0.55rem 0.65rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
             transition: border-color var(--geoecon-transition), box-shadow var(--geoecon-transition);
           }}
 
@@ -167,6 +230,49 @@ def inject_global_styles() -> None:
           .st-key-geoecon_composer_box textarea {{
             font-size: 0.98rem;
             line-height: 1.55;
+          }}
+
+          /* Sidebar compact footer telemetry */
+          .geoecon-sidebar-footer {{
+            font-size: 0.76rem;
+            line-height: 1.45;
+            opacity: 0.78;
+            padding: 0.45rem 0.35rem 0.1rem 0.35rem;
+          }}
+
+          /* Report header summary strip */
+          .geoecon-report-question {{
+            font-size: 1.32rem;
+            font-weight: 600;
+            line-height: 1.32;
+            letter-spacing: -0.015em;
+            margin: 0.35rem 0 0.75rem 0;
+          }}
+
+          .geoecon-kpi-row {{
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin: 0.5rem 0 0.85rem 0;
+          }}
+
+          .geoecon-kpi-cell {{
+            border: 1px solid var(--geoecon-border);
+            border-radius: var(--geoecon-radius-sm);
+            padding: 0.55rem 0.75rem;
+            background: var(--geoecon-subtle);
+          }}
+
+          .geoecon-kpi-label {{
+            font-size: 0.74rem;
+            opacity: 0.78;
+            margin-bottom: 0.18rem;
+          }}
+
+          .geoecon-kpi-value {{
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.25;
           }}
 
           /* Comfortable prose measure inside chat messages */
@@ -345,7 +451,19 @@ def inject_global_styles() -> None:
             outline-offset: 2px !important;
           }}
 
-          /* Responsive adjustments for tablets & mobile (390x844) */
+          /* Responsive intermediate tablet state (600px to 1024px) */
+          @media (max-width: 1024px) {{
+            [data-testid="stMain"] .block-container {{
+              padding-left: 1.35rem;
+              padding-right: 1.35rem;
+            }}
+
+            .geoecon-kpi-row {{
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }}
+          }}
+
+          /* Responsive adjustments for mobile (390x844) */
           @media (max-width: 768px) {{
             [data-testid="stMain"] .block-container {{
               padding-left: 1rem;
@@ -359,11 +477,17 @@ def inject_global_styles() -> None:
             }}
 
             .geoecon-greeting h1 {{
-              font-size: 1.5rem;
+              font-size: clamp(1.38rem, 5.2vw, 1.65rem);
+            }}
+
+            .geoecon-kpi-row {{
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 0.5rem;
             }}
 
             [data-testid="stMain"] button[data-testid^="stBaseButton"],
             [data-testid="stSidebar"] button[data-testid^="stBaseButton"],
+            [data-testid="stMain"] [data-testid="stPopover"] button,
             [data-testid="stMain"] [role="tab"],
             [data-testid="stMain"] [data-baseweb="tab"],
             [data-testid="stMain"] [data-testid="stSelectbox"] div:has(> [role="combobox"]),

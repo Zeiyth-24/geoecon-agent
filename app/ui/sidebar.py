@@ -10,6 +10,7 @@ from app.ui.state import (
     make_thread_title,
     start_new_research,
 )
+from app.ui.theme import render_brand_header_html
 from src.memory.store import AgentMemoryStore
 
 NAV_ITEMS: tuple[tuple[PageId, str, str], ...] = (
@@ -34,18 +35,7 @@ def render_sidebar(
 ) -> None:
     """Render ChatGPT-inspired compact sidebar focused on navigation and research history."""
     with st.sidebar:
-        st.markdown(
-            """
-            <div class="geoecon-brand-header">
-              <div class="geoecon-brand-mark" aria-hidden="true">GE</div>
-              <div>
-                <div class="geoecon-brand-name">GeoEcon</div>
-                <div class="geoecon-brand-sub">Trade Policy Research</div>
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        st.markdown(render_brand_header_html("Trade Policy Research"), unsafe_allow_html=True)
 
         def _on_new_research_click() -> None:
             start_new_research(core_memory, force=False)
