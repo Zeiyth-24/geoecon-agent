@@ -423,12 +423,45 @@ def train_and_evaluate_rank_v2() -> dict[str, Any]:
     }
 
 
+def evaluate_wto_family_disjoint() -> dict[str, Any]:
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.pipeline import make_pipeline
+    from sklearn.svm import LinearSVC
+
+    wto_train = load_v2_split("wto", "train")
+    wto_val = load_v2_split("wto", "val")
+    wto_test = load_v2_split("wto", "test")
+    clf = make_pipeline(
+        TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=100000, sublinear_tf=True),
+        LinearSVC(dual=True, random_state=SEED),
+    )
+    clf.fit([r["excerpt"] for r in wto_train], [r["label"] for r in wto_train])
+    val_preds = clf.predict([r["excerpt"] for r in wto_val]).tolist()
+    test_preds = clf.predict([r["excerpt"] for r in wto_test]).tolist()
+    val_f1 = round(float(f1_score([r["label"] for r in wto_val], val_preds, average="macro")), 5)
+    test_acc = round(float(accuracy_score([r["label"] for r in wto_test], test_preds)), 5)
+    test_f1 = round(float(f1_score([r["label"] for r in wto_test], test_preds, average="macro")), 5)
+    return {
+        "eval_split": "training_v2/wto/{val,test}.jsonl (strictly 0 shared WTO symbol families)",
+        "before": {"legacy_leaky_dev_macro_f1": 0.98201, "colab_70word_val_macro_f1": 0.95745},
+        "after": {
+            "family_disjoint_val_n": len(wto_val),
+            "family_disjoint_val_macro_f1": val_f1,
+            "family_disjoint_test_n": len(wto_test),
+            "family_disjoint_test_accuracy": test_acc,
+            "family_disjoint_test_macro_f1": test_f1,
+        },
+        "summary": f"Family-disjoint independent test accuracy={test_acc:.4f}, Macro-F1={test_f1:.4f} (0 shared families).",
+    }
+
+
 def run_all_improvements() -> dict[str, Any]:
     report = {
         "components": {
             "mDeBERTa_NLI_verifier": train_and_evaluate_nli_v2(),
             "XLM_RoBERTa_intent": train_and_evaluate_intent_v2(),
             "MiniLM_reranker": train_and_evaluate_rank_v2(),
+            "WTO_family_disjoint_classifier": evaluate_wto_family_disjoint(),
         }
     }
     RESULTS_OUT.parent.mkdir(parents=True, exist_ok=True)

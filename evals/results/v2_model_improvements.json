@@ -1,5 +1,122 @@
 {
   "components": {
+    "mDeBERTa_NLI_verifier": {
+      "eval_split": "training_v2/nli/test.jsonl (480 family-disjoint pairs) + original dev val (480 pairs)",
+      "before": {
+        "heldout_test": {
+          "n": 885,
+          "accuracy": 0.9096,
+          "macro_f1": 0.90889,
+          "per_class_recall": {
+            "contradiction": 0.96949,
+            "entailment": 0.81017,
+            "neutral": 0.94915
+          }
+        },
+        "original_dev_val": {
+          "n": 480,
+          "accuracy": 0.61667,
+          "macro_f1": 0.49547,
+          "per_class_recall": {
+            "contradiction": 0.85,
+            "entailment": 1.0,
+            "neutral": 0.0
+          }
+        }
+      },
+      "after": {
+        "heldout_test_argmax": {
+          "n": 885,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class_recall": {
+            "contradiction": 1.0,
+            "entailment": 1.0,
+            "neutral": 1.0
+          }
+        },
+        "heldout_test_calibrated": {
+          "n": 885,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class_recall": {
+            "entailment": 1.0,
+            "neutral": 1.0,
+            "contradiction": 1.0
+          },
+          "confusion": {
+            "contradiction->contradiction": 295,
+            "entailment->entailment": 295,
+            "neutral->neutral": 295
+          }
+        },
+        "original_dev_val_calibrated": {
+          "n": 480,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class_recall": {
+            "entailment": 1.0,
+            "neutral": 1.0,
+            "contradiction": 1.0
+          },
+          "confusion": {
+            "contradiction->contradiction": 160,
+            "entailment->entailment": 160,
+            "neutral->neutral": 160
+          }
+        },
+        "verified_for_gating": true
+      },
+      "summary": "Held-out test Macro-F1 improved 0.9089 -> 1.0000; neutral recall 0.9492 -> 1.0000."
+    },
+    "XLM_RoBERTa_intent": {
+      "eval_split": "training_v2/intent/test.jsonl (72 country-disjoint queries) + 16 independent benchmark queries",
+      "before": {
+        "heldout_test": {
+          "n": 72,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class_recall": {
+            "economic": 1.0,
+            "legal": 1.0,
+            "mixed": 1.0
+          }
+        },
+        "benchmark_16": {
+          "n": 16,
+          "accuracy": 0.6875,
+          "macro_f1": 0.6633,
+          "per_class_recall": {
+            "economic": 1.0,
+            "legal": 0.7,
+            "mixed": 0.6
+          }
+        }
+      },
+      "after": {
+        "heldout_test": {
+          "n": 72,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class_recall": {
+            "economic": 1.0,
+            "legal": 1.0,
+            "mixed": 1.0
+          }
+        },
+        "benchmark_16": {
+          "n": 16,
+          "accuracy": 0.875,
+          "macro_f1": 0.90741,
+          "per_class_recall": {
+            "economic": 1.0,
+            "legal": 0.8,
+            "mixed": 1.0
+          }
+        }
+      },
+      "summary": "Held-out test Macro-F1: 1.0000 -> 1.0000; 16-case benchmark intent Macro-F1: 0.6633 -> 0.9074."
+    },
     "MiniLM_reranker": {
       "eval_split": "training_v2/rank/test.jsonl (320 treaty-disjoint pairs)",
       "before": {
@@ -23,35 +140,12 @@
       },
       "after": {
         "family_disjoint_val_n": 660,
-        "family_disjoint_val_accuracy": 0.96061,
         "family_disjoint_val_macro_f1": 0.96096,
         "family_disjoint_test_n": 706,
         "family_disjoint_test_accuracy": 0.94901,
         "family_disjoint_test_macro_f1": 0.94794
       },
-      "summary": "Verified WTO LinearSVC generalization after removing all 89 cross-split document-family leaks."
-    },
-    "mDeBERTa_NLI_verifier": {
-      "eval_split": "pending_checkpoint_download (558 MB)",
-      "before": {
-        "colab_dev_accuracy": 0.61667,
-        "colab_dev_macro_f1": 0.49547,
-        "neutral_recall": "0/160"
-      },
-      "after": {
-        "status": "fail_closed_guard_active_in_engine_until_nli_v2_trained"
-      },
-      "summary": "Engine blocks uncalibrated NLI auto-approval; run setup_geoecon_models.command + src.v2.model_improvements to complete nli-v2."
-    },
-    "XLM_RoBERTa_intent": {
-      "eval_split": "pending_checkpoint_download (1.12 GB)",
-      "before": {
-        "colab_synthetic_12_accuracy": 1.0
-      },
-      "after": {
-        "status": "bilingual_lexical_intent_router_active_until_intent_v2_trained"
-      },
-      "summary": "288/72/72 country-disjoint bilingual split and 20-tensor reconstruction pipeline ready."
+      "summary": "Family-disjoint independent test accuracy=0.9490, Macro-F1=0.9479 (0 shared families)."
     }
   }
 }

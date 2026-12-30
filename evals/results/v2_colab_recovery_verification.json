@@ -39,10 +39,51 @@
       "parity_verified": true
     },
     "nli": {
-      "installed": false
+      "installed": true,
+      "colab_expected": {
+        "n": 480,
+        "correct": 296,
+        "accuracy": 0.6166666666666667,
+        "macro_f1": 0.4954739708432885,
+        "labels": [
+          "entailment",
+          "neutral",
+          "contradiction"
+        ]
+      },
+      "local_measured": {
+        "n": 480,
+        "correct": 296,
+        "accuracy": 0.616667,
+        "macro_f1": 0.495474
+      },
+      "parity_verified": true
     },
     "intent": {
-      "installed": false
+      "installed": true,
+      "colab_expected": {
+        "train": 96,
+        "n": 12,
+        "correct_by_epoch": [
+          6,
+          8,
+          11,
+          12
+        ],
+        "macro_f1": 1.0
+      },
+      "local_measured": {
+        "n": 12,
+        "correct": 12,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "parity_verified": true,
+      "portable_20_tensor_reconstruction": {
+        "exact_prediction_match": true,
+        "reconstructed_accuracy": 1.0,
+        "reconstructed_macro_f1": 1.0
+      }
     }
   }
 }

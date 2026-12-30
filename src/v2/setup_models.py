@@ -1,6 +1,11 @@
 """Explicit download/training step. Run in the isolated v2 environment, never at app import."""
+from __future__ import annotations
+
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
+import os
 import random
 import shutil
 import tempfile
@@ -10,11 +15,112 @@ from .corpus import MODELS
 from .neural import IDS
 from .training import OUT
 
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
 PINNED_REVISIONS: dict[str, str] = {
     "intent": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
 }
 INTENT_LABELS: list[str] = ["economic", "legal", "mixed"]
 PORTABLE_PREFIXES: tuple[str, ...] = ("classifier.", "roberta.encoder.layer.11.")
+ALLOWED_REPO_FILES: frozenset[str] = frozenset(
+    {
+        "config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "sentencepiece.bpe.model",
+        "spm.model",
+        "vocab.txt",
+        "merges.txt",
+        "model.safetensors",
+    }
+)
+
+
+def _download_large_file_parallel(url: str, dest: Path, expected_size: int, expected_sha256: str | None) -> None:
+    import httpx
+
+    with httpx.Client(follow_redirects=True, timeout=45.0) as client:
+        head = client.head(url)
+        head.raise_for_status()
+        cdn_url = str(head.url)
+        total_bytes = int(head.headers.get("content-length") or expected_size)
+
+    chunk_size = 8 * 1024 * 1024
+    ranges = [
+        (idx, start, min(start + chunk_size - 1, total_bytes - 1))
+        for idx, start in enumerate(range(0, total_bytes, chunk_size))
+    ]
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("wb") as handle:
+        handle.truncate(total_bytes)
+
+    def fetch_and_write(item: tuple[int, int, int]) -> int:
+        idx, start_b, end_b = item
+        for attempt in range(4):
+            try:
+                with httpx.Client(timeout=60.0) as c:
+                    resp = c.get(cdn_url, headers={"Range": f"bytes={start_b}-{end_b}"})
+                    resp.raise_for_status()
+                    payload = resp.content
+                if len(payload) != (end_b - start_b + 1):
+                    raise IOError(f"Short read on chunk {idx}")
+                with dest.open("r+b") as writer:
+                    writer.seek(start_b)
+                    writer.write(payload)
+                return len(payload)
+            except Exception:
+                if attempt == 3:
+                    raise
+        return 0
+
+    downloaded = 0
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for got in pool.map(fetch_and_write, ranges):
+            downloaded += got
+            if downloaded % (64 * 1024 * 1024) < chunk_size or downloaded == total_bytes:
+                print(f"  {dest.name}: {downloaded / (1024 * 1024):.1f} / {total_bytes / (1024 * 1024):.1f} MiB", flush=True)
+
+    if expected_sha256:
+        with dest.open("rb") as reader:
+            actual_sha = hashlib.file_digest(reader, "sha256").hexdigest()
+        if actual_sha != expected_sha256:
+            dest.unlink(missing_ok=True)
+            raise ValueError(f"SHA-256 mismatch for {dest.name}: expected {expected_sha256}, got {actual_sha}")
+
+
+def prefetch_hf_snapshot(repo_id: str, revision: str | None, cache_dir: Path) -> tuple[Path, str]:
+    """Download required tokenizer/config/safetensors files bypassing hf_xet 16 MiB stalls."""
+    from huggingface_hub import HfApi, hf_hub_download
+
+    if (cache_dir / "config.json").is_file() and (cache_dir / "model.safetensors").is_file():
+        meta_rev = (cache_dir / ".commit_hash").read_text(encoding="utf-8").strip() if (cache_dir / ".commit_hash").is_file() else (revision or "")
+        return cache_dir, meta_rev
+
+    api = HfApi()
+    info = api.model_info(repo_id, revision=revision, files_metadata=True)
+    commit_sha = info.sha
+    cache_dir.mkdir(parents=True, exist_ok=True)
+
+    for sibling in info.siblings or []:
+        fname = sibling.rfilename
+        if fname not in ALLOWED_REPO_FILES:
+            continue
+        target_file = cache_dir / fname
+        size_b = int(sibling.size or 0)
+        lfs_sha = sibling.lfs.sha256 if sibling.lfs else None
+        if target_file.is_file() and (size_b == 0 or target_file.stat().st_size == size_b):
+            continue
+        if size_b >= 8 * 1024 * 1024:
+            url = f"https://huggingface.co/{repo_id}/resolve/{commit_sha}/{fname}"
+            print(f"Downloading {repo_id}/{fname} ({size_b / (1024 * 1024):.1f} MiB) via 10-stream HTTPS...", flush=True)
+            _download_large_file_parallel(url, target_file, size_b, lfs_sha)
+        else:
+            hf_hub_download(repo_id=repo_id, filename=fname, revision=commit_sha, local_dir=str(cache_dir))
+
+    (cache_dir / ".commit_hash").write_text(commit_sha, encoding="utf-8")
+    return cache_dir, commit_sha
 
 
 def load_rows(key: str, split: str) -> list[dict]:
@@ -110,11 +216,12 @@ def reconstruct_intent(
     ready_meta = json.loads(ready_file.read_text(encoding="utf-8")) if ready_file.is_file() else {}
     resolved_revision = revision or ready_meta.get("revision") or PINNED_REVISIONS["intent"]
     src = IDS["intent"]
+    base_cache, commit_sha = prefetch_hf_snapshot(src, resolved_revision, MODELS / ".base-cache" / "intent")
 
-    tok = AutoTokenizer.from_pretrained(src, revision=resolved_revision, trust_remote_code=False)
+    tok = AutoTokenizer.from_pretrained(base_cache, local_files_only=True, trust_remote_code=False)
     model = AutoModelForSequenceClassification.from_pretrained(
-        src,
-        revision=resolved_revision,
+        base_cache,
+        local_files_only=True,
         trust_remote_code=False,
         num_labels=len(INTENT_LABELS),
         id2label=dict(enumerate(INTENT_LABELS)),
@@ -170,9 +277,10 @@ def install(key: str, tune: bool = False, revision: str | None = None) -> None:
         }
     src = IDS[key]
     resolved_revision = revision or PINNED_REVISIONS.get(key)
-    tok = AutoTokenizer.from_pretrained(src, revision=resolved_revision, trust_remote_code=False)
+    base_cache, commit_sha = prefetch_hf_snapshot(src, resolved_revision, MODELS / ".base-cache" / key)
+    tok = AutoTokenizer.from_pretrained(base_cache, local_files_only=True, trust_remote_code=False)
     cls = AutoModel if key == "e5" else AutoModelForSequenceClassification
-    model = cls.from_pretrained(src, revision=resolved_revision, trust_remote_code=False, **kwargs)
+    model = cls.from_pretrained(base_cache, local_files_only=True, trust_remote_code=False, **kwargs)
     history = []
     if key == "intent" or tune:
         history = fit(key, model, tok, epochs=4 if key == "intent" else 1)
@@ -185,7 +293,7 @@ def install(key: str, tune: bool = False, revision: str | None = None) -> None:
             json.dumps(
                 {
                     "base": src,
-                    "revision": resolved_revision or getattr(model.config, "_commit_hash", None),
+                    "revision": commit_sha or resolved_revision or getattr(model.config, "_commit_hash", None),
                     "pilot_metrics": history,
                 },
                 indent=2,
@@ -193,6 +301,8 @@ def install(key: str, tune: bool = False, revision: str | None = None) -> None:
             encoding="utf-8",
         )
         stage.rename(target)
+    if key != "intent":
+        shutil.rmtree(MODELS / ".base-cache" / key, ignore_errors=True)
     if key == "intent" and not tune:
         export_portable_intent(target)
 

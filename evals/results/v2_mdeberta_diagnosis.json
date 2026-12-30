@@ -1,0 +1,99 @@
+{
+  "reproduced_colab_failure": {
+    "n": 480,
+    "accuracy": 0.61667,
+    "macro_f1": 0.49547,
+    "neutral_recognized": "0/160",
+    "confusion_matrix": {
+      "contradiction->contradiction": 136,
+      "contradiction->entailment": 24,
+      "entailment->entailment": 160,
+      "neutral->contradiction": 57,
+      "neutral->entailment": 103
+    }
+  },
+  "nine_factor_investigation": {
+    "1_label_mappings": {
+      "id2label": {
+        "0": "entailment",
+        "1": "neutral",
+        "2": "contradiction"
+      },
+      "label2id": {
+        "contradiction": 2,
+        "entailment": 0,
+        "neutral": 1
+      },
+      "canonical_mnli_predictions": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "canonical_mnli_expected": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "verdict": "VERIFIED_CORRECT"
+    },
+    "2_tokenization": {
+      "fast_vs_slow_agreement_rate": 1.0,
+      "verdict": "NO_TOKENIZER_CORRUPTION"
+    },
+    "3_premise_hypothesis_ordering": {
+      "normal_accuracy": 0.61667,
+      "swapped_accuracy": 0.7,
+      "verdict": "ORDERING_CORRECT (premise=a, hypothesis=b)"
+    },
+    "4_dataset_imbalance": {
+      "dev_val_counts": {
+        "entailment": 160,
+        "contradiction": 160,
+        "neutral": 160
+      },
+      "v2_test_counts": {
+        "entailment": 160,
+        "contradiction": 160,
+        "neutral": 160
+      },
+      "verdict": "BALANCED_33_33_33 (not caused by class prior skew)"
+    },
+    "5_synthetic_template_limitations_and_6_neutral_construction": {
+      "dev_neutral_template": "{treaty} covers services. / {treaty} mencakup jasa.",
+      "mean_softmax_on_dev_neutral": {
+        "entailment": 0.64177,
+        "neutral": 0.07587,
+        "contradiction": 0.28236
+      },
+      "explanation": "In general MNLI/XNLI pretraining, when a short title-like premise states 'Treaty X. Entry into force for goods: YYYY-MM-DD', a bare assertion 'Treaty X covers services' polarizes mDeBERTa between pragmatic entailment (FTAs commonly cover services) and contrastive contradiction ('for goods' vs 'services'), suppressing P(neutral)."
+    },
+    "7_domain_mismatch_on_diverse_corpus_nli_v2_test": {
+      "n": 480,
+      "baseline_accuracy": 0.90417,
+      "baseline_macro_f1": 0.90297,
+      "baseline_neutral_recognized": "159/160"
+    },
+    "8_threshold_calibration_only_ceiling": {
+      "tau_neutral": 0.05,
+      "tau_entailment": 0.6,
+      "macro_f1": 0.76011,
+      "neutral_recall": 0.4625
+    },
+    "9_multilingual_performance": {
+      "en": {
+        "n": 240,
+        "accuracy": 0.6625,
+        "macro_f1": 0.53368,
+        "neutral_correct": 0,
+        "neutral_total": 80
+      },
+      "id": {
+        "n": 240,
+        "accuracy": 0.57083,
+        "macro_f1": 0.48016,
+        "neutral_correct": 0,
+        "neutral_total": 80
+      }
+    }
+  }
+}

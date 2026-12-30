@@ -526,23 +526,85 @@ def build_clean_training_v2() -> dict[str, Any]:
     nli_splits: dict[str, list[dict[str, str]]] = {"train": [], "val": [], "test": []}
     rank_splits: dict[str, list[dict[str, Any]]] = {"train": [], "val": [], "test": []}
 
-    # Partition agreements by treaty family (wb_id) and time/modulo so families never cross splits.
+    # Partition agreements by treaty family (wb_id & normalized treaty name) so train, val, and test are 100% mutually disjoint across DTA & ToTA.
+    doc_ids_sorted = sorted(eligible_clauses_by_doc)
+    tota_val_titles = {
+        normalize_text(eligible_clauses_by_doc[d][0][0]) for idx, d in enumerate(doc_ids_sorted) if idx % 10 == 0
+    }
+    tota_test_titles = {
+        normalize_text(eligible_clauses_by_doc[d][0][0]) for idx, d in enumerate(doc_ids_sorted) if idx % 10 == 9
+    }
+    all_test_treaty_names = {
+        normalize_text(str(r[1])) for r in agreements_rows if int(r[0]) % 10 == 9
+    } | tota_test_titles
+    all_val_treaty_names = (
+        {normalize_text(str(r[1])) for r in agreements_rows if int(r[0]) % 5 == 0} | tota_val_titles
+    ) - all_test_treaty_names
+    holdout_treaty_names = {
+        normalize_text(str(r[1])) for r in agreements_rows if int(r[0]) in BENCHMARK_HOLDOUT_WBIDS
+    }
+    unmentioned_scopes_en = ("services", "government procurement", "digital trade", "cross-border investment")
+    unmentioned_scopes_id = ("jasa", "pengadaan pemerintah", "perdagangan digital", "investasi lintas batas")
     for row in eligible_agreements:
         wbid, treaty, g_day, s_day, coverage, status_str, customs_f, sps_f, tbt_f = row
+        norm_t = normalize_text(treaty)
         bucket = int(wbid) % 10
-        split_name = "test" if bucket == 9 else ("val" if bucket == 0 else "train")
+        if norm_t in all_test_treaty_names or bucket == 9:
+            split_name = "test"
+        elif norm_t in all_val_treaty_names or bucket in (0, 5):
+            split_name = "val"
+        else:
+            split_name = "train"
 
-        same_split_others = [x for x in eligible_agreements if x[1] != treaty and (int(x[0]) % 10 == bucket)]
+        same_split_others = [x for x in eligible_agreements if x[1] != treaty and ((int(x[0]) % 10 in (0, 5)) == (bucket in (0, 5)))]
         distractor = rng.choice(same_split_others) if same_split_others else eligible_agreements[0]
         other_treaty = distractor[1]
 
-        # Type A: Goods/Services effective date & status verification (EN + ID)
+        # Type A1: Goods-only premise testing scope-extrapolation abstention (must be neutral when scope is unstated)
+        goods_only_premise = f"{treaty}. Entry into force for goods: {g_day}."
+        scope_en = unmentioned_scopes_en[int(wbid) % len(unmentioned_scopes_en)]
+        scope_id = unmentioned_scopes_id[int(wbid) % len(unmentioned_scopes_id)]
+        wrong_year = g_day.year + rng.choice([-3, -2, -1, 1, 2, 3])
+        nli_splits[split_name].extend(
+            [
+                {
+                    "a": goods_only_premise,
+                    "b": f"{treaty} took effect for goods in {g_day.year}.",
+                    "label": "entailment",
+                },
+                {
+                    "a": goods_only_premise,
+                    "b": f"{treaty} took effect for goods in {wrong_year}.",
+                    "label": "contradiction",
+                },
+                {
+                    "a": goods_only_premise,
+                    "b": f"{treaty} covers {scope_en}.",
+                    "label": "neutral",
+                },
+                {
+                    "a": goods_only_premise,
+                    "b": f"{treaty} berlaku untuk barang sejak tahun {g_day.year}.",
+                    "label": "entailment",
+                },
+                {
+                    "a": goods_only_premise,
+                    "b": f"{treaty} berlaku untuk barang sejak tahun {wrong_year}.",
+                    "label": "contradiction",
+                },
+                {
+                    "a": goods_only_premise,
+                    "b": f"{treaty} mencakup {scope_id}.",
+                    "label": "neutral",
+                },
+            ]
+        )
+
+        # Type A2: Full DTA metadata premise testing quantitative/tariff extrapolation abstention
         premise_en = f"{treaty} | WBID {wbid} | Status: {status_str}. Entry into force for goods: {g_day}."
         if s_day:
             premise_en += f" Entry into force for services: {s_day}."
 
-        wrong_year = g_day.year + rng.choice([-3, -2, -1, 1, 2, 3])
-        # Entailment, contradiction, and realistic domain-specific neutral claims
         nli_splits[split_name].extend(
             [
                 {
@@ -560,25 +622,6 @@ def build_clean_training_v2() -> dict[str, Any]:
                     "b": f"The {treaty} agreement eliminated all bilateral automotive tariffs by {g_day.year + 2} and increased GDP by 2.5%.",
                     "label": "neutral",
                 },
-                {
-                    "a": premise_en,
-                    "b": f"Perjanjian {treaty} mulai berlaku untuk perdagangan barang pada tahun {g_day.year}.",
-                    "label": "entailment",
-                },
-                {
-                    "a": premise_en,
-                    "b": f"Perjanjian {treaty} mulai berlaku untuk perdagangan barang pada tahun {wrong_year}.",
-                    "label": "contradiction",
-                },
-                {
-                    "a": premise_en,
-                    "b": (
-                        f"Perjanjian {treaty} menetapkan kuota impor pertanian tahunan sebesar 50.000 ton."
-                        if s_day
-                        else f"Perjanjian {treaty} mulai berlaku untuk sektor jasa keuangan pada tahun {g_day.year}."
-                    ),
-                    "label": "neutral",
-                },
             ]
         )
 
@@ -592,12 +635,20 @@ def build_clean_training_v2() -> dict[str, Any]:
             ]
         )
 
-    # Type B: Real ToTA legal clause NLI & Reranking examples (thresholds, exceptions, cross-references)
+    # Type B: Real ToTA legal clause NLI & Reranking examples aligned by treaty title family
     doc_ids_sorted = sorted(eligible_clauses_by_doc)
     for doc_idx, doc_id in enumerate(doc_ids_sorted):
-        bucket = doc_idx % 10
-        split_name = "test" if bucket == 9 else ("val" if bucket == 0 else "train")
         clauses = eligible_clauses_by_doc[doc_id]
+        norm_doc_title = normalize_text(clauses[0][0])
+        if norm_doc_title in holdout_treaty_names:
+            continue
+        bucket = doc_idx % 10
+        if norm_doc_title in all_test_treaty_names or bucket == 9:
+            split_name = "test"
+        elif norm_doc_title in all_val_treaty_names or bucket == 0:
+            split_name = "val"
+        else:
+            split_name = "train"
         chosen_clauses = clauses[:2]
         other_doc_id = doc_ids_sorted[(doc_idx + 3) % len(doc_ids_sorted)]
         other_title = eligible_clauses_by_doc[other_doc_id][0][0]

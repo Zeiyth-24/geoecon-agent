@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T01:17:19.230310+00:00",
+  "generated_at_utc": "2026-12-30T07:00:23.019077+00:00",
   "seed": 42,
   "holdout_wbids": [
     52,
@@ -44,55 +44,55 @@
       "train": {
         "count": 288,
         "label_distribution": {
-          "mixed": 96,
           "economic": 96,
-          "legal": 96
+          "legal": 96,
+          "mixed": 96
         },
-        "sha256": "aba38cc04986445c962bdc4c32282dae498a5f7ad7aa01f2b38236a6cd52afa0"
+        "sha256": "f210fc32c2040f18d825307884fd574e1f5528e49d9fa3174843ad2e2023e107"
       },
       "val": {
         "count": 72,
         "label_distribution": {
-          "legal": 24,
+          "economic": 24,
           "mixed": 24,
-          "economic": 24
+          "legal": 24
         },
-        "sha256": "5387e8f7982924dcd4e87afcd70d3ebb6aa37d8989625538f0f81d468fff4b99"
+        "sha256": "302a64ccece68c00df7db49059d283d39bbbadc15125da6685eaa4b64b95a5df"
       },
       "test": {
         "count": 72,
         "label_distribution": {
-          "legal": 24,
           "economic": 24,
-          "mixed": 24
+          "mixed": 24,
+          "legal": 24
         },
-        "sha256": "b6e0670b626623cba1173b1e42f77c2da6ec0478bb98a4e4d91c82a2316ea909"
+        "sha256": "03b2eb4174852abb923769b4974bdec1e1c9bb32588589b086d9cdc5538c4465"
       }
     },
     "rank": {
       "train": {
-        "count": 2598,
+        "count": 2122,
         "label_distribution": {
-          "0": 1299,
-          "1": 1299
+          "0": 1061,
+          "1": 1061
         },
-        "sha256": "ae2de6bd9a7b6c5c86c4d94c557560b781011a61db8be405fe3f6b948f6a5e24"
+        "sha256": "4a71d502211f1aff5fd3e023f6ca2a49355741102a65d07cc85527ad8448643b"
       },
       "val": {
-        "count": 328,
+        "count": 640,
         "label_distribution": {
-          "1": 164,
-          "0": 164
+          "0": 320,
+          "1": 320
         },
-        "sha256": "b440e3472ab7ca485042cee29e88273252073249a3624934ad5a2310d507a8d1"
+        "sha256": "b82b67e9234edd51468a24ec851c02dc08520b9badf09466f17d808bea9d3d02"
       },
       "test": {
-        "count": 320,
+        "count": 476,
         "label_distribution": {
-          "1": 160,
-          "0": 160
+          "1": 238,
+          "0": 238
         },
-        "sha256": "211e015b53040ba89ace4dd18c355f2a4a673a290ad7d63c374b0f11bf410eba"
+        "sha256": "d214bc3eb999f180e8325a491aa7ae44a61484ba79ed4013ebdb6a3004828bfe"
       }
     },
     "nli": {
@@ -100,81 +100,81 @@
         "count": 3897,
         "label_distribution": {
           "neutral": 1299,
-          "entailment": 1299,
-          "contradiction": 1299
+          "contradiction": 1299,
+          "entailment": 1299
         },
-        "sha256": "ae6abf3948f489ac82641b20159d962f3a90f70325ee18213967c5a4d3425bbe"
+        "sha256": "99b3c7a06b9747fd2facca35a8b09c207e869f703ad5f95e202e24d2f7b2b54c"
       },
       "val": {
-        "count": 492,
+        "count": 1212,
         "label_distribution": {
-          "contradiction": 164,
-          "neutral": 164,
-          "entailment": 164
+          "contradiction": 404,
+          "neutral": 404,
+          "entailment": 404
         },
-        "sha256": "3e60015d7f5014dfcc34dfdc4f4206ad52c4adfa0828ff2be51cd3833537abb3"
+        "sha256": "bd360b4566a4f5481e2890824a44aecee78c400c93a288906eb0286235c60627"
       },
       "test": {
-        "count": 480,
+        "count": 885,
         "label_distribution": {
-          "entailment": 160,
-          "contradiction": 160,
-          "neutral": 160
+          "neutral": 295,
+          "entailment": 295,
+          "contradiction": 295
         },
-        "sha256": "e4eb5ebdbf60bc3a3d83a6910bbee961a54cc772a80f100384ac6a1bad4c2866"
+        "sha256": "ce59fc5b78929f03488c03eda52b90b6e6dc126cd721f4b3132f31589d7308eb"
       }
     },
     "wto": {
       "train": {
         "count": 5229,
         "label_distribution": {
-          "RTA": 470,
-          "ADP": 473,
-          "DS": 462,
+          "SG": 480,
           "TBT": 490,
+          "DS": 462,
+          "ADP": 473,
+          "RTA": 470,
           "SPS": 480,
-          "IP": 467,
-          "SVC": 481,
-          "SCM": 476,
-          "TPR": 473,
           "AG": 477,
-          "SG": 480
+          "SCM": 476,
+          "IP": 467,
+          "TPR": 473,
+          "SVC": 481
         },
-        "sha256": "91232d50e511ed9aa93e640d585c7e8dfae5f99cbb863f339788ecb354acdb91"
+        "sha256": "7a3e3ff9a4fd9b443a5313e41bae2b5df8e094e2dd5e452eaf67d78d0d43249f"
       },
       "val": {
         "count": 660,
         "label_distribution": {
-          "TPR": 48,
-          "SG": 60,
-          "DS": 64,
-          "SPS": 60,
-          "RTA": 59,
-          "IP": 71,
           "SCM": 61,
-          "SVC": 57,
-          "ADP": 62,
+          "RTA": 59,
+          "SG": 60,
           "TBT": 55,
-          "AG": 63
+          "AG": 63,
+          "TPR": 48,
+          "ADP": 62,
+          "SVC": 57,
+          "IP": 71,
+          "SPS": 60,
+          "DS": 64
         },
-        "sha256": "2a9e5be72dbc33ff575e0da11b803fbd39f63439616e117cb853e51c4e56ee9e"
+        "sha256": "a9f052889d92617d9721e2ef9a29052853cc9e1365bb49095f78033463f7c15c"
       },
       "test": {
         "count": 706,
         "label_distribution": {
           "ADP": 65,
-          "TBT": 55,
           "SG": 60,
-          "IP": 62,
-          "DS": 71,
-          "RTA": 71,
+          "SPS": 60,
           "SVC": 62,
-          "TPR": 77,
+          "RTA": 71,
+          "IP": 62,
           "AG": 60,
+          "DS": 71,
           "SCM": 63,
-          "SPS": 60
+          "TPR": 77,
+          "TBT": 55
         },
-        "sha256": "3641c4935e9502b4905ec5b4349736836a2575b2ea013efc93cabc2979aafc80"
+        "sha256": "70e53bf9609355472d6158ed770b12bc76ebb1b381f7e58aa2c6054a176d2e21"
       }
     }
   },

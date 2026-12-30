@@ -15,6 +15,7 @@ from typing import Any
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
 from src.v2 import corpus, engine
+from src.v2.checkpoint_tracker import record_step
 from src.v2.local import CATEGORIES, Local, peak_memory_mb, schema
 
 DATASET_PATH = Path(__file__).resolve().parent / "benchmark_dataset.json"
@@ -621,6 +622,20 @@ def run_benchmark(limit: int | None = None, import_gpt: Path | None = None, run_
             save_atomic_json(nft_cache, {"result": nft_res, "metrics": nft_metrics})
         per_condition_rows["E_ablation_no_finetune"].append(
             json.loads(nft_cache.read_text(encoding="utf-8"))["metrics"]
+        )
+        done_count = len(per_condition_rows["E_complete_geoecon_v2"])
+        record_step(
+            "phase6_controlled_benchmark",
+            "Benchmark Terkontrol 16 Kasus Dwibahasa & Ablasi",
+            "completed" if done_count == len(all_cases) else "in_progress",
+            summary=f"Selesai {done_count}/{len(all_cases)} kasus (terakhir: {cid}). Setiap kasus tersimpan atomik di {run_dir.name}.",
+            artifacts=[f"data/processed/v2/benchmark_runs/{run_dir.name}/cases/{cid}", "evals/results/v2_controlled_benchmark.json"],
+            metrics={"completed_cases": done_count, "total_cases": len(all_cases), "last_case_id": cid},
+            next_resume_command=(
+                f"GEOECON_METAL=1 .venv-v2/bin/python -m evals.v2.benchmark --tag {run_tag}"
+                if done_count < len(all_cases)
+                else "./start_geoecon.command"
+            ),
         )
 
     aggregates: dict[str, Any] = {
