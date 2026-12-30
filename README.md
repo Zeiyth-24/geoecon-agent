@@ -2,6 +2,8 @@
 
 GeoEcon-Agent v2 adalah sistem **Multi-Agen NLP 9 Peran** yang berjalan sepenuhnya secara lokal (*offline-capable*) untuk analisis diplomasi ekonomi, kebijakan perdagangan internasional, regulasi World Trade Organization (WTO), serta perjanjian perdagangan preferensial (*Preferential Trade Agreements* / PTA). Sistem ini dirancang untuk menjawab pertanyaan riset kebijakan dalam Bahasa Indonesia dan Bahasa Inggris dengan sitasi tingkat klaim, pemeriksaan klausul pengecualian hukum, integrasi indikator ekonomi makro resmi, dan indikator ketidakpastian eksplisit pada biaya API **USD 0,00**.
 
+![Tampilan Beranda Ruang Kerja Editorial GeoEcon-Agent v2 dengan Logo Globe dan Neraca Hukum WTO](docs/screenshots/v2/00_home_redesigned_desktop.png)
+
 ![Dasbor Benchmark Terkontrol GeoEcon-Agent v2 vs GPT Tanpa Dataset](docs/screenshots/v2/12_benchmark_conditions_a_to_e_vs_gpt.png)
 
 ---

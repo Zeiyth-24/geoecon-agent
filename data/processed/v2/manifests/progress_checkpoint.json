@@ -1,8 +1,8 @@
 {
   "project": "GeoEcon v2",
   "workspace": "/Users/juppar/Documents/GitHub/geoecon-agent",
-  "updated_at_utc": "2026-12-30T18:32:16Z",
-  "current_stage": "phase14_ui_redesign_and_svg_logo: Perbaikan UI Editorial GeoEcon v2 & Logo SVG Kustom Globe + Neraca Hukum WTO (completed)",
+  "updated_at_utc": "2026-12-30T18:41:08Z",
+  "current_stage": "phase15_new_ui_screenshots_and_github_repush: Pengambilan Ulang Seluruh 18 Screenshot UI Baru (Sidebar Terbuka + Logo SVG) & Push Ulang GitHub (completed)",
   "next_resume_command": "./start_geoecon.command",
   "steps": [
     {
@@ -259,6 +259,23 @@
         "tests_passed": 20,
         "console_errors": 0,
         "mobile_min_touch_px": 44
+      }
+    },
+    {
+      "step_id": "phase15_new_ui_screenshots_and_github_repush",
+      "title": "Pengambilan Ulang Seluruh 18 Screenshot UI Baru (Sidebar Terbuka + Logo SVG) & Push Ulang GitHub",
+      "status": "completed",
+      "timestamp_utc": "2026-12-30T18:41:08Z",
+      "summary": "Seluruh 18 tangkapan layar UI editorial baru (beranda desktop/seluler + 16 kasus identik dengan README GitHub, sidebar selalu terbuka dengan logo Globe + Neraca WTO) telah diganti di docs/screenshots/v2/ dan diunggah ke origin/main.",
+      "artifacts": [
+        "docs/screenshots/v2/",
+        "README.md",
+        "assets/geoecon_logo.svg"
+      ],
+      "metrics": {
+        "screenshots_synced": 18,
+        "readme_embedded_images": 17,
+        "tests_passed": 20
       }
     }
   ]

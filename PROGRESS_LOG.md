@@ -1,7 +1,7 @@
 # GeoEcon v2 · Catatan Progres Langkah demi Langkah
 
-- **Pembaruan Terakhir (UTC)**: `2026-12-30T18:32:16Z`
-- **Tahap Aktif**: `phase14_ui_redesign_and_svg_logo: Perbaikan UI Editorial GeoEcon v2 & Logo SVG Kustom Globe + Neraca Hukum WTO (completed)`
+- **Pembaruan Terakhir (UTC)**: `2026-12-30T18:41:08Z`
+- **Tahap Aktif**: `phase15_new_ui_screenshots_and_github_repush: Pengambilan Ulang Seluruh 18 Screenshot UI Baru (Sidebar Terbuka + Logo SVG) & Push Ulang GitHub (completed)`
 - **File JSON Checkpoint**: `data/processed/v2/manifests/progress_checkpoint.json`
 
 ## Perintah Lanjut Cepat (Jika Terputus Sewaktu-waktu)
@@ -31,3 +31,4 @@ cd /Users/juppar/Documents/GitHub/geoecon-agent
 | `phase12_readme_comprehensive_upgrade` | Pembaruan Penuh README.md (Latar Belakang, 7 Kasus, 16 Screenshot, Keunggulan & Data vs GPT) | **completed** | `2026-12-30T11:15:40Z` | README.md diperbarui lengkap dengan latar belakang masalah, perbandingan kuantitatif & per-kasus melawan GPT tanpa dataset, keunggulan terukur, 7 studi kasus, dan 16 screenshot terverifikasi. (`README.md`, `docs/screenshots/v2/`) |
 | `phase13_github_push_readme` | Push README.md Lengkap (Latar Belakang, 7 Kasus, 16 Screenshot & Data vs GPT) ke GitHub | **completed** | `2026-12-30T11:17:26Z` | README.md lengkap beserta 16 tautan screenshot dan tabel perbandingan data melawan GPT tanpa dataset telah disinkronkan ke origin/main. (`README.md`, `PROGRESS_LOG.md`) |
 | `phase14_ui_redesign_and_svg_logo` | Perbaikan UI Editorial GeoEcon v2 & Logo SVG Kustom Globe + Neraca Hukum WTO | **completed** | `2026-12-30T18:32:16Z` | Logo kotak GE diganti dengan SVG geometris Globe + Neraca Hukum WTO (adaptif mode terang/gelap); UI diubah ke ruang kerja editorial 780px dengan seluruh fitur 100% utuh, 13/13 kontras WCAG AA lulus, 20/20 tes lulus, dan 0 overflow seluler (semua kontrol 44px). (`assets/geoecon_logo.svg`, `app/geoecon_v2.py`, `app/ui/theme.py`) |
+| `phase15_new_ui_screenshots_and_github_repush` | Pengambilan Ulang Seluruh 18 Screenshot UI Baru (Sidebar Terbuka + Logo SVG) & Push Ulang GitHub | **completed** | `2026-12-30T18:41:08Z` | Seluruh 18 tangkapan layar UI editorial baru (beranda desktop/seluler + 16 kasus identik dengan README GitHub, sidebar selalu terbuka dengan logo Globe + Neraca WTO) telah diganti di docs/screenshots/v2/ dan diunggah ke origin/main. (`docs/screenshots/v2/`, `README.md`, `assets/geoecon_logo.svg`) |
